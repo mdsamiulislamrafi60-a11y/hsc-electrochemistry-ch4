@@ -739,9 +739,54 @@
     }
     .lab-select:focus { border-color: var(--cyan); }
     .ctrl-group input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      accent-color: var(--cyan);
-      cursor: pointer;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan) 0%, var(--cyan) var(--slider-pct, 50%), rgba(148, 163, 184, 0.25) var(--slider-pct, 50%), rgba(148, 163, 184, 0.25) 100%);
+      outline: none;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      margin: 8px 0;
+    }
+    .ctrl-group input[type="range"]:active {
+      cursor: grabbing;
+    }
+    .ctrl-group input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 3px solid #06070a;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+      cursor: grab;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .ctrl-group input[type="range"]::-webkit-slider-thumb:hover,
+    .ctrl-group input[type="range"]:active::-webkit-slider-thumb {
+      transform: scale(1.18);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.95);
+      cursor: grabbing;
+    }
+    .ctrl-group input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 3px solid #06070a;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+      cursor: grab;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .ctrl-group input[type="range"]::-moz-range-thumb:hover,
+    .ctrl-group input[type="range"]:active::-moz-range-thumb {
+      transform: scale(1.18);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.95);
+      cursor: grabbing;
     }
     .btn-seg {
       display: flex;
@@ -1215,17 +1260,22 @@
       min-height: 240px;
       max-height: 50vh;
       overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding-right: 4px;
+      padding: 2px 4px 2px 2px;
     }
     .chat-msg {
       padding: 11px 13px;
       border-radius: 12px;
       font-size: 0.9rem;
       white-space: pre-line;
-      line-height: 1.55;
+      line-height: 1.58;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .chat-msg.user {
       align-self: flex-end;
@@ -1700,6 +1750,491 @@
       }
     }
 
+
+    /* ============================================================
+       MOBILE + PC COMPATIBILITY LAYER — STEP 1 (CORE LAYOUT & NOTES)
+       ============================================================ */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+    .main-container, .notes-layout, .notes-layout > *, .topic-content-card,
+    .note-section, .qa-card, .mcq-card, .mt-card, .hero-strip > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .formula-box, .cq-part-a, .cq-stem, .note-points li, .mcq-q, .qa-q {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .table-wrap {
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      /* Prevent iOS/Android auto-zoom on input focus */
+      input, textarea, select {
+        font-size: 16px !important;
+      }
+
+      /* Compact Mobile Header */
+      .header-inner {
+        padding: 10px 12px;
+        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .brand-left {
+        width: 100%;
+        gap: 10px;
+      }
+      .brand-title h1 {
+        font-size: 1rem;
+        line-height: 1.25;
+      }
+      .brand-meta {
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr auto;
+        gap: 6px;
+      }
+      .header-actions button {
+        padding: 8px 8px;
+        font-size: 0.78rem;
+        justify-content: center;
+        white-space: nowrap;
+      }
+
+      /* Swipeable Single-Row Navigation Tabs */
+      .nav-bar {
+        padding: 6px 10px 10px;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-bar::-webkit-scrollbar { display: none; }
+      .nav-btn {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      /* Main Container & Hero Strip */
+      .main-container {
+        padding: 12px 10px 88px;
+      }
+      .hero-strip {
+        padding: 14px;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .hero-strip h2 {
+        font-size: 1.15rem;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .stat-tile {
+        padding: 10px 8px;
+      }
+
+      /* Notes Sidebar -> Compact Horizontal Swipeable Topic Strip on Phone */
+      .notes-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .topic-sidebar {
+        position: static;
+        padding: 12px;
+      }
+      .topic-list {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+      .topic-item {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 220px;
+        padding: 9px 11px;
+        font-size: 0.82rem;
+        align-items: center;
+      }
+      .topic-content-card {
+        padding: 14px 12px;
+      }
+      .topic-title-row h2 {
+        font-size: 1.12rem;
+      }
+      .note-section {
+        padding: 13px 12px;
+      }
+      .formula-box {
+        font-size: 0.82rem;
+        padding: 9px 10px;
+      }
+      .study-table {
+        min-width: 420px;
+        font-size: 0.82rem;
+      }
+      .study-table th, .study-table td {
+        padding: 8px 9px;
+      }
+      .topic-pager {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pager-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Filter Bars & Search Inputs Full-Width on Mobile */
+      .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+      }
+      .filter-bar .search-box,
+      .filter-bar .lab-select {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .pill-group {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .pill-group::-webkit-scrollbar { display: none; }
+      .filter-pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand-logo { width: 34px; height: 34px; font-size: 1rem; }
+      .brand-title h1 { font-size: 0.92rem; }
+      .header-actions { grid-template-columns: 1fr 1fr; }
+      #lockNowBtn { grid-column: 1 / -1; }
+    }
+
+
+    /* ============================================================
+       MOBILE + PC COMPATIBILITY LAYER — STEP 2 (AI, LABS, MODEL TEST)
+       ============================================================ */
+    canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 768px) {
+      /* Full-screen Mobile AI Drawer using 100dvh (keyboard & URL bar safe) */
+      .ai-drawer {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100vh;
+        height: 100dvh;
+        border-left: none;
+      }
+      .ai-header {
+        padding: 12px 14px;
+      }
+      .ai-body {
+        padding: 12px;
+        padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+      .ai-input-row {
+        gap: 6px;
+      }
+      .ai-input-row .primary-btn {
+        padding: 10px 14px;
+        white-space: nowrap;
+      }
+      .chip-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .chip-row::-webkit-scrollbar { display: none; }
+      .quick-chip {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      /* Responsive 4 Interactive HTML5 Canvas Labs */
+      .lab-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .lab-toolbar .lab-select {
+        width: 100%;
+      }
+      .view-mode-toggle {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .view-mode-btn {
+        text-align: center;
+        padding: 9px 6px;
+        font-size: 0.8rem;
+      }
+      .lab-stage, .lab-grid, .lab-controls-grid {
+        grid-template-columns: 1fr !important;
+      }
+      #labStageContainer canvas {
+        width: 100% !important;
+        height: auto !important;
+        display: block;
+      }
+      #labStageContainer input[type="range"] {
+        height: 10px;
+        margin: 12px 0;
+        width: 100%;
+        touch-action: none;
+      }
+      #labStageContainer input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+      }
+      #labStageContainer input[type="range"]::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+      }
+
+      /* Videos, SQ, CQ, MCQ Touch-Friendly Cards */
+      .video-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .qa-head {
+        padding: 13px 12px;
+      }
+      .qa-body {
+        padding: 0 12px 14px;
+      }
+      .cq-part {
+        padding: 12px;
+      }
+      .mcq-card {
+        padding: 13px 12px;
+      }
+      .mcq-opts {
+        grid-template-columns: 1fr !important;
+        gap: 8px;
+      }
+      .mcq-opt, .mt-opt-exam {
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+
+      /* Pro MCQ Model Test Mobile Ergonomics */
+      .mt-mode-switch {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .mt-mode-btn {
+        padding: 9px 8px;
+        font-size: 0.8rem;
+        text-align: center;
+      }
+      .mt-card {
+        padding: 14px 12px;
+      }
+      .mt-setup-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .mt-exam-sticky {
+        top: 6px;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .mt-timer {
+        font-size: 1.05rem;
+        padding: 4px 10px;
+      }
+      .mt-pal-btn {
+        width: 38px;
+        height: 36px;
+        font-size: 0.82rem;
+      }
+      .mt-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .mt-stat-val {
+        font-size: 1.15rem;
+      }
+
+      /* Lock Screen & About Modal Mobile Safe Fit */
+      .lock-card, .modal-card {
+        width: calc(100vw - 24px);
+        max-width: 100%;
+        max-height: 90dvh;
+        overflow-y: auto;
+        padding: 20px 16px;
+      }
+      .app-footer {
+        padding: 16px 12px 76px;
+        font-size: 0.8rem;
+      }
+    }
+
+  
+    /* === STEP 2: AUTO-LEARNING SELF-GROWING KB === */
+    .learned-kb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(34, 211, 238, 0.25);
+      flex-wrap: wrap;
+    }
+    .learned-kb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .learned-kb-item {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .learned-kb-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--text-3);
+    }
+    .learned-src-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      background: rgba(250, 204, 21, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+    }
+    .learned-src-pill.live {
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+    .learned-kb-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .learned-mini-btn {
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .learned-mini-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .chat-learned-pill {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(34, 211, 238, 0.22);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+  
+    /* === STEP 3: LIVE BANK PROMOTION & JSON EXPORT/IMPORT === */
+    .chat-bank-btn {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      background: rgba(250, 204, 21, 0.1);
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .chat-bank-btn:hover {
+      background: rgba(250, 204, 21, 0.22);
+    }
+    .chat-bank-btn.added {
+      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(52, 211, 153, 0.14);
+      color: #34d399;
+      cursor: default;
+    }
+    .sync-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .sync-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-btn-row button {
+      flex: 1;
+      min-width: 110px;
+      font-size: 0.78rem;
+      padding: 7px 10px;
+    }
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 </head>
@@ -1866,7 +2401,7 @@
     <!-- VIEW 6: MCQ BANK + MODEL TEST SYSTEM -->
     <section id="view-mcq" class="view-section">
       <div class="mt-mode-switch">
-        <button type="button" class="mt-mode-btn active" data-mcq-tab="practice">📚 প্র্যাকটিস ব্যাংক (১৫০ MCQ)</button>
+        <button type="button" class="mt-mode-btn active" data-mcq-tab="practice">📚 প্র্যাকটিস ব্যাংক (<span id="mcqPracticeCountBn">১৭০</span> MCQ)</button>
         <button type="button" class="mt-mode-btn" data-mcq-tab="modeltest">⏱️ মডেল টেস্ট (HSC বোর্ড এক্সাম)</button>
       </div>
 
@@ -1894,7 +2429,7 @@
               <h3 style="color:var(--gold);font-size:1.15rem;margin:0">⏱️ HSC তড়িৎ রসায়ন — টাইমড MCQ মডেল টেস্ট</h3>
               <p style="color:var(--text-3);font-size:0.84rem;margin:4px 0 0">বোর্ড ও মেডিকেল স্ট্যান্ডার্ড র‍্যান্ডম প্রশ্নপত্রে নিজেকে যাচাই করুন (প্রতি প্রশ্নের জন্য ১ মিনিট)।</p>
             </div>
-            <span class="board-tag cyan">১৫০টি প্রশ্নব্যাংক থেকে র‍্যান্ডম সেট</span>
+            <span id="mtBankCountBadge" class="board-tag cyan">১৭০টি প্রশ্নব্যাংক থেকে র‍্যান্ডম সেট</span>
           </div>
 
           <div class="mt-setup-grid">
@@ -2030,7 +2565,7 @@
         </div>
 
         <div>
-          <label for="checkerTopicSel" style="font-size:0.84rem;color:var(--text-2);font-weight:600;display:block;margin-bottom:6px">যাচাইয়ের প্রশ্ন নির্বাচন করুন (৩৪ SQ + ৩০ CQ):</label>
+          <label id="checkerBankLabel" for="checkerTopicSel" style="font-size:0.84rem;color:var(--text-2);font-weight:600;display:block;margin-bottom:6px">যাচাইয়ের প্রশ্ন নির্বাচন করুন (৫০ SQ + ৩৬ CQ):</label>
           <select id="checkerTopicSel" class="ai-select"></select>
         </div>
 
@@ -2132,9 +2667,10 @@
           <input id="genCustomPrompt" class="ai-input" type="text" placeholder="যেমন: AgNO3 দিয়ে অঙ্ক দাও / Li-ion ব্যাটারি নিয়ে কঠিন প্রশ্ন..." />
         </div>
 
-        <div style="display:flex;gap:8px">
-          <button type="button" id="runGenBtn" class="primary-btn" style="flex:1">✨ নতুন অনুরূপ প্রশ্ন তৈরি করুন</button>
-          <button type="button" id="copyGenBtn" class="secondary-btn" style="display:none;padding:8px 11px">📋 কপি</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" id="runGenBtn" class="primary-btn" style="flex:1;min-width:150px">✨ নতুন অনুরূপ প্রশ্ন তৈরি করুন</button>
+          <button type="button" id="addGenToBankBtn" class="secondary-btn" style="display:none;padding:8px 10px;border-color:rgba(250,204,21,0.45);color:var(--gold)">➕ ব্যাংকে যোগ</button>
+          <button type="button" id="copyGenBtn" class="secondary-btn" style="display:none;padding:8px 10px">📋 কপি</button>
         </div>
 
         <div id="genResultBox"></div>
@@ -2150,6 +2686,26 @@
         </form>
         <div style="font-size:0.84rem;color:var(--gold);font-weight:700;margin-top:4px">সংরক্ষিত নোটসমূহ:</div>
         <div id="savedNotesList" style="display:flex;flex-direction:column;gap:8px"></div>
+
+        <!-- STEP 2: SELF-GROWING AI LEARNED MEMORY -->
+        <div class="learned-kb-header">
+          <div class="learned-kb-badge">🧠 AI-এর শেখা প্রশ্ন: <span id="learnedKbCount">0</span>টি</div>
+          <button type="button" id="clearLearnedKbBtn" class="del-note-btn" style="font-size:0.74rem">সব মুছুন</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-3);margin:0">লাইভ AI বা অটো-সলভার দিয়ে সমাধান করা নতুন প্রশ্নগুলো স্বয়ংক্রিয়ভাবে এখানে জমা হয় এবং ভবিষ্যতে অফলাইনেও সাথে সাথে উত্তর দেয়।</p>
+        <div class="sync-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--gold)">🔄 লাইভ ব্যাংক ও ব্যাকআপ সিঙ্ক</span>
+            <span id="customBanksSummary" style="font-size:0.72rem;color:var(--cyan)">+0 SQ · +0 CQ · +0 MCQ</span>
+          </div>
+          <div class="sync-btn-row">
+            <button type="button" id="exportAiKbBtn" class="secondary-btn">📤 এক্সপোর্ট (JSON)</button>
+            <button type="button" id="importAiKbBtn" class="secondary-btn">📥 ইমপোর্ট (JSON)</button>
+            <input type="file" id="importAiKbFile" accept=".json,application/json" style="display:none" />
+          </div>
+        </div>
+        <input id="learnedKbSearch" class="ai-input" type="text" placeholder="শেখা প্রশ্ন খুঁজুন..." style="margin-top:2px" />
+        <div id="learnedKbList" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
     </div>
   </aside>
@@ -2176,6 +2732,13 @@
           <input id="newOwnerPin" class="ai-input" type="text" placeholder="নতুন Owner PIN" />
         </div>
         <button type="button" id="saveCredsBtn" class="primary-btn" style="width:100%">পাসওয়ার্ড আপডেট করুন</button>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)">
+          <div style="color:var(--cyan);font-weight:700;font-size:0.84rem;margin-bottom:6px">🧠 Owner AI ডেটাবেজ ব্যাকআপ ও সিঙ্ক</div>
+          <div class="sync-btn-row">
+            <button type="button" id="ownerExportAiBtn" class="secondary-btn">📤 এক্সপোর্ট (JSON)</button>
+            <button type="button" id="ownerImportAiBtn" class="secondary-btn">📥 ইমপোর্ট (JSON)</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2200,7 +2763,9 @@
         mcqAnswers: "erc_yan_chem4_mcq_ans",
         mcqBookmarks: "erc_yan_chem4_mcq_bm",
         mcqWrong: "erc_yan_chem4_mcq_wrong",
-        customNotes: "erc_yan_chem4_custom_notes"
+        customNotes: "erc_yan_chem4_custom_notes",
+        learnedKb: "ercyan_chem4_learned_kb",
+        customBanks: "ercyan_chem4_custom_banks"
       };
 
       function safeGet(key, fallback) {
@@ -2271,6 +2836,207 @@
       const SQ_DATA = window.SQ_DATA || [];
       const CQ_DATA = window.CQ_DATA || [];
       const MCQ_DATA = window.MCQ_DATA || [];
+
+      // ==================== STEP 3: PERSISTENT LIVE CUSTOM BANKS ====================
+      let customBanks = safeGet(STORE_KEYS.customBanks, { sq: [], cq: [], mcq: [] });
+      if (!customBanks || typeof customBanks !== "object") customBanks = { sq: [], cq: [], mcq: [] };
+      if (!Array.isArray(customBanks.sq)) customBanks.sq = [];
+      if (!Array.isArray(customBanks.cq)) customBanks.cq = [];
+      if (!Array.isArray(customBanks.mcq)) customBanks.mcq = [];
+
+      function hydrateCustomBanks() {
+        const sqIds = new Set(SQ_DATA.map(x => x.id));
+        customBanks.sq.forEach(item => { if (item && item.id && !sqIds.has(item.id)) { SQ_DATA.push(item); sqIds.add(item.id); } });
+        const cqIds = new Set(CQ_DATA.map(x => x.id));
+        customBanks.cq.forEach(item => { if (item && item.id && !cqIds.has(item.id)) { CQ_DATA.push(item); cqIds.add(item.id); } });
+        const mcqIds = new Set(MCQ_DATA.map(x => x.id));
+        customBanks.mcq.forEach(item => { if (item && item.id && !mcqIds.has(item.id)) { MCQ_DATA.push(item); mcqIds.add(item.id); } });
+      }
+      hydrateCustomBanks();
+
+      function refreshAllBankCountsAndViews() {
+        const cSq = document.getElementById("cntSq");
+        const cCq = document.getElementById("cntCq");
+        const cMcq = document.getElementById("cntMcq");
+        if (cSq) cSq.textContent = SQ_DATA.length;
+        if (cCq) cCq.textContent = CQ_DATA.length;
+        if (cMcq) cMcq.textContent = MCQ_DATA.length;
+        const toBnNum = (n) => String(n).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+        const pracBn = document.getElementById("mcqPracticeCountBn");
+        if (pracBn) pracBn.textContent = toBnNum(MCQ_DATA.length);
+        const mtBadge = document.getElementById("mtBankCountBadge");
+        if (mtBadge) mtBadge.textContent = `${toBnNum(MCQ_DATA.length)}টি প্রশ্নব্যাংক থেকে র‍্যান্ডম সেট`;
+        const chkLbl = document.getElementById("checkerBankLabel");
+        if (chkLbl) chkLbl.textContent = `যাচাইয়ের প্রশ্ন নির্বাচন করুন (${toBnNum(SQ_DATA.length)} SQ + ${toBnNum(CQ_DATA.length)} CQ):`;
+        const sumEl = document.getElementById("customBanksSummary");
+        if (sumEl) sumEl.textContent = `+${customBanks.sq.length} SQ · +${customBanks.cq.length} CQ · +${customBanks.mcq.length} MCQ`;
+        if (typeof renderSq === "function") renderSq();
+        if (typeof renderCq === "function") renderCq();
+        if (typeof renderMcq === "function") renderMcq();
+      }
+
+      function addQuestionToLiveBank(bankType, itemObj) {
+        if (!itemObj || !["sq", "cq", "mcq"].includes(bankType)) return { added: false };
+        const targetArr = bankType === "sq" ? SQ_DATA : bankType === "cq" ? CQ_DATA : MCQ_DATA;
+        const customArr = customBanks[bankType];
+        const normKey = (obj) => String(obj.q || obj.stem || obj.title || "").trim().toLowerCase().slice(0, 120);
+        const newKey = normKey(itemObj);
+        if (!newKey) return { added: false };
+        if (targetArr.some(x => x.id === itemObj.id || normKey(x) === newKey)) {
+          return { added: false, duplicate: true, total: targetArr.length };
+        }
+        customArr.push(itemObj);
+        targetArr.push(itemObj);
+        safeSet(STORE_KEYS.customBanks, customBanks);
+        refreshAllBankCountsAndViews();
+        return { added: true, total: targetArr.length };
+      }
+
+      function buildBankItemFromQA(bankType, rawQ, rawA, topicLabel) {
+        const q = String(rawQ || "").trim();
+        const a = String(rawA || "").trim();
+        const uid = "ai_" + bankType + "_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        const topic = topicLabel || "AI সংযোজিত";
+
+        if (bankType === "sq") {
+          return {
+            id: uid,
+            type: "খ (অনুধাবন) · AI",
+            board: "AI সংযোজিত",
+            topic,
+            q: q.slice(0, 260),
+            a: a.slice(0, 2000)
+          };
+        }
+
+        if (bankType === "cq") {
+          // Try extracting উদ্দীপক, গ), ঘ) if generated in full CQ format
+          const stemMatch = a.match(/উদ্দীপক[:ঃ]\s*([\s\S]*?)(?=\n\s*(?:ক\)|খ\)|গ\)|$))/);
+          const gaMatch = a.match(/গ\)\s*([^\n]+)\n([\s\S]*?)(?=\n\s*ঘ\)|$)/);
+          const ghaMatch = a.match(/ঘ\)\s*([^\n]+)\n([\s\S]*)$/);
+          return {
+            id: uid,
+            board: "AI সংযোজিত",
+            topic,
+            title: (q || (stemMatch ? stemMatch[1] : "কাস্টম সৃজনশীল প্রশ্ন")).slice(0, 72),
+            stem: stemMatch ? stemMatch[1].trim() : q,
+            kaQ: "ক) উদ্দীপকের মূল তড়িৎ রাসায়নিক নীতি কোনটি?",
+            kaA: "অধ্যায় ৪ (তড়িৎ রসায়ন)-এর প্রাসঙ্গিক সূত্র ও নীতি (বিস্তারিত নিচে সমাধান অংশে দেখুন)।",
+            khaQ: "খ) সংশ্লিষ্ট বিক্রিয়া বা সূত্রটির তাৎপর্য ব্যাখ্যা করো।",
+            khaA: "তড়িৎ রাসায়নিক কোষ ও ফ্যারাডে/নার্নস্ট নীতি অনুযায়ী বিক্রিয়াটি ব্যাখ্যা করা হয়েছে।",
+            gaQ: gaMatch ? ("গ) " + gaMatch[1].trim()) : ("গ) " + q),
+            gaA: gaMatch ? gaMatch[2].trim() : a,
+            ghaQ: ghaMatch ? ("ঘ) " + ghaMatch[1].trim()) : "ঘ) প্রাপ্ত ফলাফলের গাণিতিক ও তাত্ত্বিক সিদ্ধান্ত বিশ্লেষণ করো।",
+            ghaA: ghaMatch ? ghaMatch[2].trim() : a
+          };
+        }
+
+        // bankType === "mcq": parse options (ক)/(খ)/(গ)/(ঘ) if present
+        const optMatches = [...a.matchAll(/\([কখগঘABCDabcd]\)\s*([^\n]+)/g)].map(m => m[1].trim());
+        const ansMatch = a.match(/(?:সঠিক উত্তর|উত্তর)[:ঃ]\s*\(?([কখগঘABCDabcd])\)?/);
+        const mapIdx = { "ক": 0, "খ": 1, "গ": 2, "ঘ": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+        let ansIdx = 0;
+        if (ansMatch) {
+          const ch = ansMatch[1].toLowerCase();
+          if (ch in mapIdx) ansIdx = mapIdx[ch];
+        }
+        const firstQLine = a.split("\n").find(l => /^\s*1[\.\)]\s+/.test(l)) || q;
+        const cleanMcqQ = firstQLine.replace(/^\s*1[\.\)]\s+/, "").trim();
+        const opts = optMatches.length >= 4
+          ? optMatches.slice(0, 4)
+          : ["সঠিক বিবৃতি (ব্যাখ্যা দেখুন)", "বিপরীত শর্ত", "কোনোটিই নয়", "সবগুলো"];
+        const expMatch = a.match(/(?:সঠিক উত্তর|ব্যাখ্যা)[:ঃ][^\n]*(?:—|-|:)\s*([^\n]+)/);
+        return {
+          id: uid,
+          topic,
+          board: "AI সংযোজিত",
+          q: cleanMcqQ.slice(0, 260),
+          options: opts,
+          ans: ansIdx,
+          exp: expMatch ? expMatch[1].trim() : a.slice(0, 240)
+        };
+      }
+
+      function exportAiGrowthJson() {
+        const payload = {
+          app: "ERC-YAN HSC Chemistry 2nd Paper Ch4",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          customNotes,
+          learnedKb,
+          customBanks
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ercyan_chem4_ai_growth_backup.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`📤 ব্যাকআপ ডাউনলোড হয়েছে! (${learnedKb.length}টি শেখা প্রশ্ন, +${customBanks.sq.length + customBanks.cq.length + customBanks.mcq.length}টি ব্যাংক প্রশ্ন)`);
+      }
+
+      function importAiGrowthJson(rawText) {
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (e) {
+          showToast("❌ অবৈধ JSON ফাইল!");
+          return { ok: false };
+        }
+        if (!data || typeof data !== "object") {
+          showToast("❌ সঠিক ব্যাকআপ ফরম্যাট নয়!");
+          return { ok: false };
+        }
+
+        let addedNotes = 0, addedLearned = 0, addedBanks = 0;
+
+        if (Array.isArray(data.customNotes)) {
+          const existingKeys = new Set(customNotes.map(n => String(n.key || "").toLowerCase()));
+          data.customNotes.forEach(n => {
+            if (n && n.key && n.val && !existingKeys.has(String(n.key).toLowerCase())) {
+              customNotes.push({ key: String(n.key), val: String(n.val) });
+              existingKeys.add(String(n.key).toLowerCase());
+              addedNotes++;
+            }
+          });
+          safeSet(STORE_KEYS.customNotes, customNotes);
+        }
+
+        if (Array.isArray(data.learnedKb)) {
+          const existingNorms = new Set(learnedKb.map(x => x.qNorm));
+          data.learnedKb.forEach(item => {
+            if (item && item.q && item.a && item.qNorm && !existingNorms.has(item.qNorm)) {
+              learnedKb.push(item);
+              existingNorms.add(item.qNorm);
+              addedLearned++;
+            }
+          });
+          if (learnedKb.length > 200) learnedKb = learnedKb.slice(0, 200);
+          safeSet(STORE_KEYS.learnedKb, learnedKb);
+        }
+
+        if (data.customBanks && typeof data.customBanks === "object") {
+          ["sq", "cq", "mcq"].forEach(bt => {
+            if (Array.isArray(data.customBanks[bt])) {
+              data.customBanks[bt].forEach(item => {
+                const res = addQuestionToLiveBank(bt, item);
+                if (res && res.added) addedBanks++;
+              });
+            }
+          });
+        }
+
+        if (typeof renderSavedNotes === "function") renderSavedNotes();
+        if (typeof renderLearnedKb === "function") renderLearnedKb();
+        refreshAllBankCountsAndViews();
+        showToast(`📥 সিঙ্ক সম্পন্ন! +${addedLearned} শেখা প্রশ্ন, +${addedBanks} ব্যাংক প্রশ্ন, +${addedNotes} নোট যোগ হয়েছে।`);
+        return { ok: true, addedNotes, addedLearned, addedBanks };
+      }
+      // ==================== END STEP 3 LIVE CUSTOM BANKS ====================
+
 
       // ============================================================
       // ACCESS LOCK SCREEN
@@ -2907,12 +3673,19 @@
       // ============================================================
       let ttsEnabled = false;
       let customNotes = safeGet(STORE_KEYS.customNotes, []);
+      let learnedKb = safeGet(STORE_KEYS.learnedKb, []);
 
       function speakBangla(text) {
         if (!ttsEnabled || !("speechSynthesis" in window)) return;
         try {
           window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text.slice(0, 420));
+          let speakText = String(text || "").trim();
+          if (speakText.length > 600) {
+            const cut = speakText.slice(0, 600);
+            const lastEnd = Math.max(cut.lastIndexOf("।"), cut.lastIndexOf("."), cut.lastIndexOf("\n"));
+            speakText = lastEnd > 180 ? cut.slice(0, lastEnd + 1) : cut;
+          }
+          const u = new SpeechSynthesisUtterance(speakText);
           const voices = window.speechSynthesis.getVoices();
           const bnVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("bn"));
           if (bnVoice) u.voice = bnVoice;
@@ -2931,37 +3704,98 @@
         log.scrollTop = log.scrollHeight;
       }
 
+      // ==================== STEP 3: ZERO-FLAW FUZZY SEMANTIC & TEXTBOOK CONCEPT ENGINE ====================
+      function levenshteinDist(a, b) {
+        if (a === b) return 0;
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        if (Math.abs(m - n) > 2) return 3;
+        let prev = new Array(n + 1);
+        let curr = new Array(n + 1);
+        for (let j = 0; j <= n; j++) prev[j] = j;
+        for (let i = 1; i <= m; i++) {
+          curr[0] = i;
+          let rowMin = i;
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+            if (curr[j] < rowMin) rowMin = curr[j];
+          }
+          if (rowMin > 2) return 3;
+          const tmp = prev; prev = curr; curr = tmp;
+        }
+        return prev[n];
+      }
+
+      function fuzzyWordMatch(token, key) {
+        if (!token || !key) return false;
+        if (token === key) return true;
+        if (token.length >= 4 && key.length >= 4 && (token.includes(key) || (key.includes(token) && token.length >= key.length - 1))) return true;
+        // ASCII/Latin typo tolerance via Levenshtein distance
+        if (/^[a-z0-9-]+$/.test(token) && /^[a-z0-9-]+$/.test(key)) {
+          const minLen = Math.min(token.length, key.length);
+          if (minLen >= 7 && levenshteinDist(token, key) <= 2) return true;
+          if (minLen >= 4 && levenshteinDist(token, key) <= 1) return true;
+        }
+        return false;
+      }
+
+      const GENERIC_CHEM_WORDS = new Set([
+        "cell", "cells", "ion", "ions", "battery", "batteries", "law", "laws", "acid", "base",
+        "reaction", "reactions", "formula", "equation", "electrode", "electrodes", "solution",
+        "potential", "metal", "metals", "gas", "water", "electric", "current", "charge", "process",
+        "কোষ", "আয়ন", "ব্যাটারি", "সূত্র", "বিক্রিয়া", "তড়িৎদ্বার", "দ্রবণ", "বিভব", "ধাতু", "গ্যাস", "পানি", "তড়িৎ"
+      ]);
+
       const BANGLISH_MAP = [
-        { keys: ["lithium", "li-ion", "liion", "lib", "ayon", "lithium battery", "lithium ayon", "লিথিয়াম"], tags: ["লিথিয়াম-আয়ন", "লিথিয়াম", "LiCoO₂", "LiPF₆", "ব্যাটারি"] },
-        { keys: ["intercalation", "ইন্টারক্যালেশন"], tags: ["ইন্টারক্যালেশন", "লিথিয়াম-আয়ন"] },
-        { keys: ["lead", "storage", "pbso4", "pbo2", "lead acid", "লেড"], tags: ["লেড-স্টোরেজ", "লেড-এসিড", "ডিসচার্জিং", "রিচার্জিং", "H₂SO₄"] },
-        { keys: ["fuel", "fuel cell", "pemfc", "sofc", "afc", "green cell", "poribesh", "bandhob", "ফুয়েল"], tags: ["ফুয়েল সেল", "পরিবেশবান্ধব", "হাইড্রোজেন ফুয়েল"] },
-        { keys: ["dry cell", "dry", "leclanche", "প্রাইমারি", "ড্রাই"], tags: ["ড্রাই সেল", "প্রাইমারি", "MnO₂"] },
-        { keys: ["battery", "batteries", "secondary", "primary", "ব্যাটারি"], tags: ["ব্যাটারি", "লিথিয়াম-আয়ন", "লেড-স্টোরেজ", "ফুয়েল সেল"] },
-        { keys: ["faraday", "farad", "1st law", "2nd law", "first law", "second law", "electroplating", "prolep", "tullyanko", "coulomb", "96500", "ফ্যারাডে"], tags: ["ফ্যারাডের", "তড়িৎ রাসায়নিক তুল্যাঙ্ক", "১ ফ্যারাডে", "তড়িৎ প্রলেপন"] },
-        { keys: ["nernst", "emf", "ecell", "e0cell", "potential", "bibhov", "নার্নস্ট", "কোষ বিভব"], tags: ["নার্নস্ট", "কোষ বিভব", "E°cell", "0.0591"] },
+        { keys: ["daniell", "danial", "daniel", "ডেনিয়েল", "ড্যানিয়েল"], tags: ["ডেনিয়েল কোষ", "Daniell Cell", "ZnSO₄", "CuSO₄", "1.10 V"] },
+        { keys: ["voltaic", "simple voltaic", "ভোল্টায়িক"], tags: ["সরল ভোল্টায়িক কোষ", "Voltaic Cell"] },
+        { keys: ["galvanic", "গ্যালভানিক", "তড়িৎ রাসায়নিক কোষ"], tags: ["গ্যালভানিক", "ডেনিয়েল কোষ", "লবণ সেতু"] },
+        { keys: ["salt bridge", "lobon setu", "lobon", "setu", "ljp", "junction", "agar", "লবণ সেতু", "তরল সংযোগ"], tags: ["লবণ সেতু", "তরল সংযোগ বিভব", "KCl", "KNO₃"] },
+        { keys: ["she", "standard hydrogen", "hydrogen electrode", "প্রমাণ হাইড্রোজেন"], tags: ["প্রমাণ হাইড্রোজেন তড়িৎদ্বার", "SHE", "0.00 V"] },
+        { keys: ["calomel", "kalomel", "hg2cl2", "ক্যালোমেল"], tags: ["ক্যালোমেল", "নির্দেশক তড়িৎদ্বার", "Hg₂Cl₂"] },
+        { keys: ["agcl", "silver chloride", "সিলভার ক্লোরাইড"], tags: ["সিলভার-সিলভার ক্লোরাইড", "গৌণ নির্দেশক তড়িৎদ্বার"] },
+        { keys: ["reference", "nirdeshok", "নির্দেশক"], tags: ["নির্দেশক তড়িৎদ্বার", "SHE", "ক্যালোমেল"] },
+        { keys: ["half cell", "half-cell", "ordhokosh", "অর্ধকোষ", "amalgam", "অ্যামালগাম"], tags: ["৫ প্রকার অর্ধকোষ", "অ্যামালগাম", "জারণ-বিজারণ অর্ধকোষ"] },
+        { keys: ["down", "downs", "down's", "ডাউন"], tags: ["ডাউন পদ্ধতি", "গলিত NaCl", "CaCl₂", "600°C"] },
+        { keys: ["nelson", "brine", "asbestos", "diaphragm", "নেলসন", "ব্রাইন", "অ্যাসবেস্টস"], tags: ["নেলসন কোষ", "ব্রাইন", "অ্যাসবেস্টস ডায়াফ্রাম", "NaOH"] },
+        { keys: ["dry cell", "leclanche", "ড্রাই সেল", "শুষ্ক কোষ", "লেক্ল্যান্স"], tags: ["শুষ্ক কোষ", "MnO₂", "1.5 V", "ডিপোলারাইজার"] },
+        { keys: ["lead acid", "lead storage", "pbso4", "pbo2", "লেড স্টোরেজ", "লেড এসিড", "লেড"], tags: ["লেড-স্টোরেজ", "H₂SO₄", "0.001 Ω", "1.21", "12 V"] },
+        { keys: ["pacemaker", "svo", "primary lithium", "পেসমেকার"], tags: ["প্রাইমারি লিথিয়াম", "হার্ট পেসমেকার", "Ag₂V₄O₁₁"] },
+        { keys: ["li-ion", "liion", "lithium", "intercalation", "lipf6", "licoo2", "লিথিয়াম", "ইন্টারক্যালেশন"], tags: ["লিথিয়াম-আয়ন", "3.7 V", "LiPF₆", "ইন্টারক্যালেশন"] },
+        { keys: ["fuel cell", "fuel", "pemfc", "dmfc", "afc", "pafc", "mcfc", "sofc", "bacon", "syngas", "reforming", "ফুয়েল সেল", "ফুয়েল", "সিনগ্যাস"], tags: ["হাইড্রোজেন ফুয়েল সেল", "PEMFC", "AFC", "SOFC", "75%", "1.23 V"] },
+        { keys: ["kohlrausch", "kolraush", "কোলরাউশ", "কোহলরাশ"], tags: ["কোলরাউশের সূত্র", "Λ₀", "426.16"] },
+        { keys: ["wheatstone", "হুইটস্টোন"], tags: ["হুইটস্টোন ব্রিজ", "AC", "পরিবাহিতা"] },
+        { keys: ["aqua regia", "রাজঅম্ল", "রাজ অম্ল", "haucl4", "nocl"], tags: ["রাজঅম্ল", "Aqua Regia", "HNO₃", "HCl", "সোনা"] },
+        { keys: ["rust", "rusting", "corrosion", "galvanizing", "stainless", "মরিচা", "ক্ষয়", "গ্যালভানাইজিং"], tags: ["মরিচা", "ধাতুর ক্ষয়", "গ্যালভানাইজিং", "Fe₂O₃·3H₂O"] },
+        { keys: ["semiconductor", "doping", "silicon", "germanium", "অর্ধপরিবাহী", "ডোপিং"], tags: ["অর্ধপরিবাহী", "সিলিকন", "জার্মেনিয়াম", "গ্রুপ IVA"] },
+        { keys: ["superconductor", "sondhi", "critical", "ybco", "nb3ge", "অতিপরিবাহী", "সুপার কন্ডাক্টর"], tags: ["অতিপরিবাহী", "সন্ধি তাপমাত্রা", "Nb₃Ge", "YBa₂Cu₃O₇"] },
+        { keys: ["glass electrode", "ph meter", "গ্লাস তড়িৎদ্বার", "গ্লাস ইলেকট্রোড", "ph মিটার"], tags: ["গ্লাস ইলেকট্রোড", "pH মিটার", "0.05 mm", "72% SiO₂"] },
+        { keys: ["ise", "ion selective", "আয়ন সিলেক্টিভ"], tags: ["আয়ন-সিলেক্টিভ ইলেকট্রোড", "ISE", "10⁻¹²"] },
+        { keys: ["decomposition", "বিয়োজন বিভব"], tags: ["বিয়োজন বিভব", "Decomposition Potential"] },
+        { keys: ["solution pressure", "osmotic pressure", "double layer", "দ্রবণ চাপ", "অসমোটিক চাপ", "দ্বিস্তর"], tags: ["দ্রবণ চাপ", "অসমোটিক চাপ", "তড়িৎ দ্বিস্তর"] },
+        { keys: ["faraday", "farad", "electroplating", "prolep", "tullyanko", "coulomb", "96500", "ফ্যারাডে", "তুল্যাঙ্ক"], tags: ["ফ্যারাডের", "তড়িৎ রাসায়নিক তুল্যাঙ্ক", "96500 C", "তড়িৎ প্রলেপন"] },
+        { keys: ["nernst", "emf", "ecell", "e0cell", "নার্নস্ট", "কোষ বিভব"], tags: ["নার্নস্ট সমীকরণ", "E°cell", "0.0592"] },
         { keys: ["vessel", "patro", "patre", "songrokkhon", "store", "rakha", "পাত্রে", "সংরক্ষণ"], tags: ["পাত্রে সংরক্ষণ", "স্বতঃস্ফূর্ত", "E°cell"] },
-        { keys: ["gibbs", "free energy", "mukto shokti", "delta g", "kc", "equilibrium", "সাম্যধ্রুবক"], tags: ["মুক্ত শক্তি", "ΔG°", "সাম্যধ্রুবক", "স্বতঃস্ফূর্ত"] },
-        { keys: ["salt bridge", "salt", "bridge", "lobon", "setu", "ljp", "junction", "agar", "kcl", "kno3", "লবণ সেতু"], tags: ["লবণ সেতু", "তরল সংযোগ বিভব", "আগার-আগার"] },
-        { keys: ["calomel", "kalomel", "hg2cl2", "ক্যালোমেল"], tags: ["ক্যালোমেল", "নির্দেশক তড়িৎদ্বার", "0.2435"] },
-        { keys: ["she", "hydrogen electrode", "reference", "nirdeshok", "নির্দেশক"], tags: ["নির্দেশক তড়িৎদ্বার", "প্রমাণ হাইড্রোজেন", "ক্যালোমেল"] },
-        { keys: ["glass", "ph meter", "ph", "গ্লাস"], tags: ["গ্লাস তড়িৎদ্বার", "pH মিটার", "ক্যালোমেল"] },
-        { keys: ["blister", "copper", "anode mud", "mud", "refining", "shodhon", "ব্লিস্টার"], tags: ["ব্লিস্টার কপার", "অ্যানোড মাড", "৯৯.৯৫%"] },
-        { keys: ["superconductor", "super", "tc", "sondhi", "সুপার"], tags: ["সুপার কন্ডাক্টর", "সন্ধি তাপমাত্রা"] },
-        { keys: ["conductor", "poribahi", "insulator", "oporibahi", "semiconductor", "electrolyte", "strong", "weak", "পরিবাহী"], tags: ["তড়িৎ পরিবাহী", "ইলেকট্রনীয়", "তড়িৎ বিশ্লেষ্য", "অপরিবাহী"] },
-        { keys: ["electrolysis", "bishleshon", "brine", "preferential", "ogradhikar", "discharge", "বিশ্লেষণ"], tags: ["তড়িৎ বিশ্লেষণ", "অগ্রাধিকার চার্জমুক্তি", "ব্রাইন", "জারণ-বিজারণ"] },
-        { keys: ["reactivity", "series", "sokriota", "nascbio", "সক্রিয়তা"], tags: ["সক্রিয়তা সিরিজ", "বিজারক", "জারক"] },
-        { keys: ["conductance", "poribahita", "specific", "apekkhik", "molar", "equivalent", "tullyo", "cell constant", "kosh dhrubok", "dhrubok", "kohlrausch", "পরিবাহিতা"], tags: ["পরিবাহিতা", "কোষ ধ্রুবক", "আপেক্ষিক পরিবাহিতা", "মোলার পরিবাহিতা", "তুল্য পরিবাহিতা", "কোহলরাশ"] },
-        { keys: ["anode", "cathode", "oxidation", "reduction", "jaron", "bijaron", "redox", "galvanic", "daniell", "daniel", "loan"], tags: ["অ্যানোড", "ক্যাথোড", "জারণ", "বিজারণ", "গ্যালভানিক", "ড্যানিয়েল"] },
-        { keys: ["concentration", "ghonomatra", "change", "poriborton", "ঘনমাত্রা"], tags: ["ঘনমাত্রা পরিবর্তন", "পরিবর্তিত ঘনমাত্রা"] },
-        { keys: ["suggestion", "board", "important", "qna", "সাজেশন"], tags: ["QNA বোর্ড সাজেশন", "বোর্ড ট্রেন্ড"] }
+        { keys: ["gibbs", "free energy", "mukto shokti", "delta g", "kc", "equilibrium", "মুক্ত শক্তি", "সাম্যধ্রুবক"], tags: ["মুক্ত শক্তি", "ΔG°", "সাম্যধ্রুবক"] },
+        { keys: ["blister", "anode mud", "refining", "ব্লিস্টার", "অ্যানোড মাড"], tags: ["ব্লিস্টার কপার", "অ্যানোড মাড", "99.95%"] },
+        { keys: ["dielectric", "ডাই-ইলেকট্রিক", "ডাই ইলেকট্রিক"], tags: ["ডাই-ইলেকট্রিক ধ্রুবক", "80", "30"] },
+        { keys: ["siemens", "mho", "সিমেন্স"], tags: ["সিমেন্স", "পরিবাহিতার একক", "1 S = 1 Ω⁻¹"] },
+        { keys: ["conductance", "poribahita", "specific", "molar", "equivalent", "cell constant", "পরিবাহিতা", "কোষ ধ্রুবক"], tags: ["পরিবাহিতা", "কোষ ধ্রুবক", "আপেক্ষিক পরিবাহিতা", "মোলার পরিবাহিতা", "তুল্য পরিবাহিতা"] },
+        { keys: ["conductor", "poribahi", "insulator", "electrolyte", "graphite", "diamond", "পরিবাহী", "গ্রাফাইট", "হীরক"], tags: ["তড়িৎ পরিবাহী", "ইলেকট্রনীয়", "তড়িৎ বিশ্লেষ্য", "গ্রাফাইট"] },
+        { keys: ["electrolysis", "bishleshon", "preferential", "discharge", "বিশ্লেষণ", "অগ্রাধিকার"], tags: ["তড়িৎ বিশ্লেষণ", "অগ্রাধিকার চার্জমুক্তি"] },
+        { keys: ["reactivity", "series", "sokriota", "nascbio", "সক্রিয়তা"], tags: ["সক্রিয়তা সিরিজ", "প্রমাণ বিজারণ বিভব", "Li", "Au"] },
+        { keys: ["anode", "cathode", "oxidation", "reduction", "jaron", "bijaron", "redox", "loan", "অ্যানোড", "ক্যাথোড", "জারণ", "বিজারণ"], tags: ["অ্যানোড", "ক্যাথোড", "জারণ", "বিজারণ"] },
+        { keys: ["concentration", "ghonomatra", "ঘনমাত্রা"], tags: ["ঘনমাত্রা পরিবর্তন", "পরিবর্তিত ঘনমাত্রা"] },
+        { keys: ["suggestion", "board", "qna", "সাজেশন"], tags: ["QNA বোর্ড সাজেশন"] }
       ];
 
       const FILLER_WORDS = new Set([
         "ki", "kake", "bole", "bolo", "bol", "what", "is", "are", "the", "a", "an", "of", "in", "to", "for",
         "how", "why", "explain", "define", "about", "tell", "me", "please", "pls", "er", "kaj", "keno",
-        "kivabe", "koto", "hoy", "hobe", "koro", "dao", "somporke", "niye", "bujhao", "solve", "math",
-        "কী", "কি", "কাকে", "বলে", "কেন", "কিভাবে", "কত", "হয়", "ব্যাখ্যা", "করো", "দাও", "বলো", "সম্পর্কে", "এর", "কাজ"
+        "kivabe", "koto", "hoy", "hobe", "koro", "dao", "somporke", "niye", "bujhao", "write", "note", "on", "short",
+        "কী", "কি", "কাকে", "বলে", "কেন", "কিভাবে", "কত", "হয়", "ব্যাখ্যা", "করো", "কর", "দাও", "বলো", "সম্পর্কে", "এর", "কাজ", "লেখ", "লিখ"
       ]);
 
       function expandQueryTerms(rawQuery) {
@@ -2970,13 +3804,1030 @@
         const expanded = new Set(baseTokens);
         BANGLISH_MAP.forEach(entry => {
           const hit = entry.keys.some(k => {
-            if (k.includes(" ")) return clean.includes(k);
-            return baseTokens.some(t => t === k || (t.length >= 4 && (t.includes(k) || k.includes(t))));
+            if (k.includes(" ")) {
+              if (clean.includes(k)) return true;
+              const kParts = k.split(" ");
+              return kParts.every(kp => baseTokens.some(bt => fuzzyWordMatch(bt, kp)));
+            }
+            return baseTokens.some(t => fuzzyWordMatch(t, k));
           });
           if (hit) entry.tags.forEach(tg => expanded.add(tg.toLowerCase()));
         });
         return { clean, baseTokens, expanded: Array.from(expanded) };
       }
+
+      // Direct-Hit Hazari Sir Chapter 4 Textbook Concept Dictionary (Zero-Flaw Precision)
+      const TEXTBOOK_CONCEPTS = [
+        {
+          id: "daniell-cell",
+          keys: ["daniell", "danial", "daniel", "ডেনিয়েল", "ড্যানিয়েল"],
+          answer: `🔋 ডেনিয়েল কোষ (Daniell Cell) — হাজারী স্যার (৪.১৪)
+
+সংজ্ঞা ও গঠন:
+ডেনিয়েল কোষ হলো একটি দুই-প্রকোষ্ঠবিশিষ্ট গ্যালভানিক কোষ, যেখানে রাসায়নিক শক্তি স্বতঃস্ফূর্তভাবে বিদ্যুৎ শক্তিতে রূপান্তরিত হয়।
+• অ্যানোড (−, বাম বিকার): 1.0 M ZnSO₄ দ্রবণে ডুবানো জিংক (Zn) দণ্ড।
+• ক্যাথোড (+, ডান বিকার): 1.0 M CuSO₄ দ্রবণে ডুবানো কপার (Cu) দণ্ড।
+• লবণ সেতু: U-আকৃতির কাচনলে KCl / KNO₃ / NH₄NO₃ + আগার-আগার জেল।
+
+কোষ বিক্রিয়া ও সংকেত:
+• অ্যানোড (জারণ): Zn(s) → Zn²⁺(aq) + 2e⁻
+• ক্যাথোড (বিজারণ): Cu²⁺(aq) + 2e⁻ → Cu(s)
+• সামগ্রিক বিক্রিয়া: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)
+• কোষ ডায়াগ্রাম: Zn(s) | ZnSO₄(aq, 1.0 M) || CuSO₄(aq, 1.0 M) | Cu(s)
+
+প্রমাণ কোষ বিভব (25°C):
+• E°cell = E°(Cu²⁺/Cu) − E°(Zn²⁺/Zn) = +0.34 − (−0.76) = +1.10 V
+• ইলেকট্রন প্রবাহ: অ্যানোড (Zn) → ক্যাথোড (Cu); তড়িৎ প্রবাহ: Cu → Zn।`
+        },
+        {
+          id: "simple-voltaic",
+          keys: ["voltaic", "ভোল্টায়িক"],
+          answer: `🔋 সরল ভোল্টায়িক কোষ (Simple Voltaic Cell) — হাজারী স্যার (৪.১৪)
+
+• গঠন: একটিমাত্র কাচের বিকারে লঘু H₂SO₄ দ্রবণে একটি Zn পাত (অ্যানোড, −) এবং একটি Cu পাত (ক্যাথোড, +) ডুবিয়ে তৈরি করা হয়।
+• অ্যানোড (জারণ): Zn(s) → Zn²⁺(aq) + 2e⁻
+• ক্যাথোড (বিজারণ): 2H⁺(aq) + 2e⁻ → H₂(g)
+• সামগ্রিক বিক্রিয়া: Zn(s) + 2H⁺(aq) → Zn²⁺(aq) + H₂(g)
+• সীমাবদ্ধতা: ক্যাথোডে H₂ গ্যাসের বুদবুদ জমে পোলারাইজেশন সৃষ্টি হওয়ায় এর EMF দ্রুত কমে যায় (তাই আধুনিক ব্যবহারে ডেনিয়েল কোষ বা শুষ্ক কোষ ব্যবহৃত হয়)।`
+        },
+        {
+          id: "salt-bridge",
+          keys: ["salt bridge", "lobon setu", "লবণ সেতু", "লবন সেতু", "liquid junction", "ljp", "তরল সংযোগ"],
+          answer: `🧪 লবণ সেতু (Salt Bridge) ও তরল সংযোগ বিভব — হাজারী স্যার (৪.১৪)
+
+সংজ্ঞা: গ্যালভানিক কোষের দুটি অর্ধকোষের দ্রবণকে যুক্ত করার জন্য নিষ্ক্রিয় তড়িৎ বিশ্লেষ্যের (KCl, KNO₃ বা NH₄NO₃) গাঢ় দ্রবণ ও আগার-আগার জেল ভর্তি U-আকৃতির কাচনলকে লবণ সেতু বলে।
+
+লবণ সেতুর ৩টি প্রধান কাজ:
+১) তড়িৎ নিরপেক্ষতা বজায় রাখা: অ্যানোডে অতিরিক্ত ক্যাটায়ন (Zn²⁺) প্রশমিত করতে Cl⁻ এবং ক্যাথোডে অতিরিক্ত অ্যানায়ন (SO₄²⁻) প্রশমিত করতে K⁺ সরবরাহ করে।
+২) অভ্যন্তরীণ বর্তনী পূর্ণ করা: আয়ন চলাচলের মাধ্যমে নিরবচ্ছিন্ন বিদ্যুৎ প্রবাহ নিশ্চিত করে।
+৩) তরল সংযোগ বিভব (LJP) কমানো: K⁺ ও Cl⁻ আয়নের গতিবেগ প্রায় সমান হওয়ায় দুটি দ্রবণের সংযোগস্থলে সৃষ্ট বিভব পার্থক্য ন্যূনতম রাখে।`
+        },
+        {
+          id: "she",
+          keys: ["she", "standard hydrogen", "hydrogen electrode", "প্রমাণ হাইড্রোজেন"],
+          answer: `⚗️ প্রমাণ হাইড্রোজেন তড়িৎদ্বার (SHE) — হাজারী স্যার (৪.১০)
+
+• শ্রেণি: মুখ্য নির্দেশক তড়িৎদ্বার (Primary Reference Electrode)।
+• গঠন: 25°C তাপমাত্রায় 1.0 M H⁺ দ্রবণে প্লাটিনাম ব্ল্যাক-আবৃত Pt পাতের ওপর দিয়ে 1 atm চাপে বিশুদ্ধ H₂ গ্যাস চালনা করা হয়।
+• কোষ সংকেত: Pt(s), H₂(g, 1 atm) | H⁺(aq, 1.0 M)
+• অর্ধবিক্রিয়া: 2H⁺(aq) + 2e⁻ ⇌ H₂(g)
+• প্রমাণ বিভব: সর্বদা E° = 0.00 V ধরা হয় এবং এর সাপেক্ষে অন্যান্য সব তড়িৎদ্বারের প্রমাণ বিভব নির্ণয় করা হয়।`
+        },
+        {
+          id: "calomel",
+          keys: ["calomel", "kalomel", "hg2cl2", "ক্যালোমেল", "agcl", "silver chloride"],
+          answer: `⚗️ গৌণ নির্দেশক তড়িৎদ্বার: ক্যালোমেল ও Ag/AgCl — হাজারী স্যার (৪.১১, MAT 17-18)
+
+১) ক্যালোমেল তড়িৎদ্বার (Calomel Electrode):
+• সংকেত: Hg(l), Hg₂Cl₂(s) | KCl(aq)
+• অর্ধবিক্রিয়া: Hg₂Cl₂(s) + 2e⁻ ⇌ 2Hg(l) + 2Cl⁻(aq)
+• প্রমাণ বিজারণ বিভব (25°C): সম্পৃক্ত KCl-এ +0.2415 V (বা +0.2435 V), 1 M KCl-এ +0.280 V, 0.1 M KCl-এ +0.334 V।
+
+২) সিলভার-সিলভার ক্লোরাইড তড়িৎদ্বার:
+• সংকেত: Ag(s), AgCl(s) | HCl/KCl(aq)
+• অর্ধবিক্রিয়া: AgCl(s) + e⁻ ⇌ Ag(s) + Cl⁻(aq)  |  E° = +0.2224 V।`
+        },
+        {
+          id: "five-half-cells",
+          keys: ["half cell", "half-cell", "ordhokosh", "অর্ধকোষ", "amalgam", "অ্যামালগাম"],
+          answer: `🔬 ৫ প্রকার অর্ধকোষ (5 Types of Half-Cells) — হাজারী স্যার (পৃ. ৫৯–৬০)
+
+১) ধাতু–ধাতব আয়ন অর্ধকোষ: Zn(s) | Zn²⁺(aq) ; Cu(s) | Cu²⁺(aq)
+২) ধাতু–অদ্রবণীয় লবণ অর্ধকোষ: Ag(s), AgCl(s) | Cl⁻(aq) ; Hg(l), Hg₂Cl₂(s) | Cl⁻(aq)
+৩) অ্যামালগাম (Amalgam) অর্ধকোষ: Na·Hg(l) | Na⁺(aq)
+৪) জারণ–বিজারণ (Redox) অর্ধকোষ: Pt(s) | Fe²⁺(aq), Fe³⁺(aq) ; Au(s) | Sn²⁺, Sn⁴⁺
+৫) গ্যাস তড়িৎদ্বার (Gas Half-Cell): Pt(s), H₂(g) | H⁺(aq) ; Pt(s), Cl₂(g) | Cl⁻(aq)`
+        },
+        {
+          id: "downs-process",
+          keys: ["downs", "down's", "down process", "ডাউন পদ্ধতি", "ডাউন কোষ"],
+          answer: `🏭 ডাউন পদ্ধতি (Down's Process — গলিত NaCl থেকে Na নিষ্কাশন) — হাজারী স্যার (৪.১৪)
+
+• তড়িৎ বিশ্লেষ্য: 42% NaCl + 58% CaCl₂-এর গলিত মিশ্রণ।
+• CaCl₂ মেশানোর কারণ: বিশুদ্ধ NaCl-এর উচ্চ গলনাঙ্ক 801°C থেকে কমিয়ে 600°C-এ নামিয়ে আনা।
+• অ্যানোড (কেন্দ্রীয় গ্রাফাইট): 2Cl⁻ → Cl₂(g) + 2e⁻ (Cl₂ গ্যাস উৎপন্ন হয়)
+• ক্যাথোড (বৃত্তাকার আয়রন/Fe): Na⁺ + e⁻ → Na(l) (তরল সোডিয়াম উৎপন্ন হয়)
+• সংরক্ষণ: বাতাস ও পানির সংস্পর্শে বিক্রিয়া রোধে উৎপন্ন Na-কে কেরোসিনে সংরক্ষণ করা হয়।`
+        },
+        {
+          id: "nelson-brine",
+          keys: ["nelson", "brine", "asbestos", "diaphragm", "নেলসন", "ব্রাইন", "অ্যাসবেস্টস"],
+          answer: `🏭 নেলসন কোষ ও ব্রাইন তড়িৎ বিশ্লেষণ (Nelson Cell / Brine) — হাজারী স্যার (৪.১৪)
+
+• তড়িৎ বিশ্লেষ্য: গাঢ় জলীয় NaCl দ্রবণ (ব্রাইন)।
+• অ্যানোড (গ্রাফাইট): Cl⁻ ঘনমাত্রা বেশি হওয়ায় O₂-এর পরিবর্তে Cl₂ গ্যাস উৎপন্ন হয় (2Cl⁻ → Cl₂ + 2e⁻)।
+• ক্যাথোড (ছিদ্রযুক্ত স্টিল): H⁺-এর বিজারণ বিভব Na⁺ অপেক্ষা বেশি হওয়ায় Na-এর পরিবর্তে H₂ গ্যাস উৎপন্ন হয় (2H⁺ + 2e⁻ → H₂)।
+• দ্রবণে উৎপাদ: অবশিষ্ট Na⁺ ও OH⁻ মিলে NaOH (কস্টিক সোডা) তৈরি করে।
+• অ্যাসবেস্টস ডায়াফ্রামের ভূমিকা: উৎপন্ন NaOH ও Cl₂ যেন মিশে 2NaOH + Cl₂ → NaCl + NaClO + H₂O না ঘটায়, সেজন্য অ্যাসবেস্টস ডায়াফ্রাম ব্যবহৃত হয়।`
+        },
+        {
+          id: "dry-cell",
+          keys: ["dry cell", "leclanche", "শুষ্ক কোষ", "ড্রাই সেল", "লেক্ল্যান্স"],
+          answer: `🔋 শুষ্ক কোষ / লেক্ল্যান্স কোষ (Dry Cell) — হাজারী স্যার (৪.১৪, DAT 18-19)
+
+• ধরন: প্রাইমারি কোষ (রিচার্জ করা যায় না) | EMF = 1.5 V।
+• অ্যানোড (−): জিংক (Zn) চোঙ | ক্যাথোড (+): কেন্দ্রীয় গ্রাফাইট (C) দণ্ড।
+• তড়িৎ বিশ্লেষ্য পেস্ট: NH₄Cl + ZnCl₂ + স্টার্চ + MnO₂ (ডিপোলারাইজার/ছাঁকনি)।
+• বিক্রিয়া:
+  • অ্যানোড: Zn → Zn²⁺ + 2e⁻
+  • ক্যাথোড: 2NH₄⁺ + 2e⁻ → 2NH₃ + H₂
+  • MnO₂-এর ভূমিকা: 2MnO₂ + H₂ → Mn₂O₃ + H₂O (H₂ সরিয়ে পোলারাইজেশন রোধ করে)।`
+        },
+        {
+          id: "lead-acid",
+          keys: ["lead acid", "lead storage", "লেড স্টোরেজ", "লেড এসিড", "pbso4", "লেড ব্যাটারি"],
+          answer: `🔋 লেড-স্টোরেজ ব্যাটারি (Lead-Acid Storage Battery) — হাজারী স্যার (৪.১৫, DAT 22-23, MAT 17-18)
+
+• গঠন: ৬টি কোষ শ্রেণিতে যুক্ত (6 × 2.0 V = 12 V), অভ্যন্তরীণ রোধ মাত্র 0.001 Ω।
+• অ্যানোড: স্পঞ্জি Pb | ক্যাথোড: PbO₂-প্রলিপ্ত Pb গ্রিড।
+• তড়িৎ বিশ্লেষ্য: 4.5 M (38% w/w) H₂SO₄ (পূর্ণ চার্জে আপেক্ষিক গুরুত্ব ~1.29 g/cm³)।
+• সামগ্রিক বিক্রিয়া: Pb + PbO₂ + 2H₂SO₄ ⇌ 2PbSO₄ + 2H₂O (বাম→ডান: ডিসচার্জ, ডান→বাম: রিচার্জ)।
+• আপেক্ষিক গুরুত্ব ও চার্জ (পৃ. ৭২): 100% (1.265–1.255), 75% (1.235–1.215), 50% (1.200–1.180), 25% (1.165–1.155), 0% (1.130–1.110)। বিভব 1.17 V বা আপেক্ষিক গুরুত্ব 1.21-এর নিচে নামলে রিচার্জ করতে হয়।
+• পরিবেশ দূষণ: বিষাক্ত লেড আয়ন (Pb²⁺)।`
+        },
+        {
+          id: "primary-lithium",
+          keys: ["pacemaker", "svo", "primary lithium", "পেসমেকার", "প্রাইমারি লিথিয়াম"],
+          answer: `🔋 প্রাইমারি লিথিয়াম ব্যাটারি ও হার্ট পেসমেকার — হাজারী স্যার (৪.১৬)
+
+• ধরন: নন-রিচার্জেবল প্রাইমারি কোষ, অভ্যন্তরীণ রোধ ~100 Ω।
+• অ্যানোড: ধাতব লিথিয়াম (Li) | তড়িৎ বিশ্লেষ্য: CH₃CN দ্রাবকে LiClO₄।
+• ক্যাথোড: সাধারণত MnO₂, তবে হার্ট পেসমেকারে (Heart Pacemaker) দীর্ঘস্থায়ী সিলভার ভ্যানাডিয়াম অক্সাইড SVO (Ag₂V₄O₁₁) ক্যাথোড ব্যবহৃত হয়।`
+        },
+        {
+          id: "li-ion",
+          keys: ["li-ion", "liion", "lithium ion", "lithium battery", "intercalation", "lipf6", "licoo2", "লিথিয়াম আয়ন", "ইন্টারক্যালেশন", "লিথিয়াম ব্যাটারি"],
+          answer: `🔋 সেকেন্ডারি লিথিয়াম-আয়ন (Li-ion) ব্যাটারি — হাজারী স্যার (৪.১৬)
+
+• ধরন: রিচার্জেবল সেকেন্ডারি কোষ | প্রমাণ বিভব E°cell = 3.7 V।
+• অ্যানোড: গ্রাফাইট স্তরে ইন্টারক্যালেটেড লিথিয়াম (LiₓC₆)।
+• ক্যাথোড: LiCoO₂ (অথবা LiMn₂O₄ / LiFePO₄)।
+• তড়িৎ বিশ্লেষ্য: অনার্দ্র জৈব দ্রাবকে (DMC/EMC) 1 M LiPF₆।
+• ডিসচার্জ বিক্রিয়া: অ্যানোড থেকে Li⁺ বের হয়ে ক্যাথোডে প্রবেশ করে (Intercalation) এবং Co⁴⁺ + e⁻ → Co³⁺ বিজারণ ঘটে।`
+        },
+        {
+          id: "fuel-cell",
+          keys: ["fuel cell", "pemfc", "dmfc", "afc", "pafc", "mcfc", "sofc", "bacon", "ফুয়েল সেল", "হাইড্রোজেন ফুয়েল", "স্টিম রিফর্মিং", "syngas"],
+          answer: `🌿 হাইড্রোজেন ফুয়েল সেল (৬ প্রকার) ও কর্মদক্ষতা — হাজারী স্যার (৪.১৭–৪.১৮, DAT 19-20)
+
+• কর্মদক্ষতা: ফুয়েল সেল 75% বনাম কয়লা বিদ্যুৎকেন্দ্র 40% বনাম গ্যাসোলিন ইঞ্জিন 25%।
+• AFC (অ্যালকালাইন/বেকন সেল, অ্যাপোলো মহাকাশযান): E°cell = E°ox(+0.83 V) + E°red(+0.40 V) = 1.23 V; উপজাত বিশুদ্ধ H₂O (পরিবেশবান্ধব)।
+• H₂ উৎপাদন (স্টিম রিফর্মিং): CH₄ + H₂O → CO + 3H₂ (সিনগ্যাস, 1100°C, Ni); ওয়াটার-গ্যাস শিফট: CO + H₂O → CO₂ + H₂ (400°C, CoO·Fe₂O₃)।
+
+৬ প্রকার ফুয়েল সেল (পৃ. ৭৯):
+১) PEMFC (80°C): সালফোনেটেড পারফ্লোরোইথিলিন মেমব্রেন (H⁺ বাহক), H₂/O₂, 1.23 V।
+২) DMFC (80°C): পলিমার মেমব্রেন, সরাসরি তরল CH₃OH জ্বালানি।
+৩) AFC (150°C): গাঢ় KOH (OH⁻ বাহক), H₂/O₂।
+৪) PAFC (180°C): তরল H₃PO₄ (H⁺ বাহক)।
+৫) MCFC (650°C): গলিত LiKCO₃ (CO₃²⁻ বাহক)।
+৬) SOFC (800–1000°C): কঠিন ZrO₂ সিরামিক (O²⁻ বাহক), Ni-সিরামিক অ্যানোড ও Li-Sr ম্যাঙ্গানাইট ক্যাথোড।`
+        },
+        {
+          id: "kohlrausch",
+          keys: ["kohlrausch", "kolraush", "কোলরাউশ", "কোহলরাশ"],
+          answer: `📈 কোলরাউশের সূত্র (Kohlrausch's Law) — হাজারী স্যার (৪.২)
+
+• সূত্র: অসীম লঘুতায় কোনো তড়িৎ বিশ্লেষ্যের তুল্য বা মোলার পরিবাহিতা (Λ₀) তার ক্যাটায়ন ও অ্যানায়নের নিজ নিজ আয়নিক পরিবাহিতার সমষ্টির সমান।
+• সমীকরণ: Λc = Λ₀ − b√C  এবং  Λ₀(CH₃COOH) = Λ₀(HCl) + Λ₀(CH₃COONa) − Λ₀(NaCl)
+• 25°C-এ Λ₀ মান (ohm⁻¹ cm² g.eqv⁻¹): HCl = 426.16 (সর্বাধিক), CH₃COOH = 391.00, KCl = 149.90, ½BaCl₂ = 139.98, AgNO₃ = 133.30, NaCl = 126.45।`
+        },
+        {
+          id: "wheatstone",
+          keys: ["wheatstone", "হুইটস্টোন"],
+          answer: `⚡ হুইটস্টোন ব্রিজ পদ্ধতিতে পরিবাহিতা পরিমাপ — হাজারী স্যার (৪.২)
+
+• সূত্র: R_cell = R × (100 − l) / l   ⇒   পরিবাহিতা L = 1 / R_cell = l / [R(100 − l)]
+• আপেক্ষিক পরিবাহিতা: κ = L × (l/A) [কোষ ধ্রুবক দিয়ে গুণ]
+• AC ব্যবহারের কারণ: DC ব্যবহার করলে তড়িৎ বিশ্লেষণ ও তড়িৎদ্বার পোলারাইজেশন ঘটে রোধ বদলে যায়; তাই উচ্চ-কম্পাঙ্কের AC (Alternating Current) উৎস ব্যবহার করা হয়।`
+        },
+        {
+          id: "aqua-regia",
+          keys: ["aqua regia", "রাজঅম্ল", "রাজ অম্ল", "haucl4"],
+          answer: `🧪 রাজঅম্ল (Aqua Regia) — হাজারী স্যার (৪.৬)
+
+• সংযুক্তি: ১ মোল গাঢ় HNO₃ + ৩ মোল গাঢ় HCl-এর মিশ্রণ (1 : 3)।
+• বিক্রিয়া: HNO₃ + 3HCl → NOCl (নাইট্রোসিল ক্লোরাইড) + 2[Cl] (জায়মান ক্লোরিন) + 2H₂O।
+• সোনা দ্রবীভূতকরণ: Au + 3[Cl] → AuCl₃; অতঃপর AuCl₃ + HCl → HAuCl₄ (ক্লোরোঅরিক এসিড)।`
+        },
+        {
+          id: "corrosion-rust",
+          keys: ["rust", "rusting", "corrosion", "galvanizing", "মরিচা", "ধাতুর ক্ষয়", "গ্যালভানাইজিং"],
+          answer: `🛡️ লোহায় মরিচা পড়া (Rusting) ও গ্যালভানাইজিং — হাজারী স্যার (৪.১২)
+
+• তড়িৎ রাসায়নিক প্রক্রিয়া: আর্দ্র বায়ুতে লোহা অ্যানোড হিসেবে জারিত হয় (Fe → Fe²⁺ + 2e⁻) এবং O₂ বিজারিত হয়ে OH⁻ তৈরি করে। চূড়ান্ত মরিচার সংকেত: Fe₂O₃·3H₂O বা 2Fe(OH)₃।
+• প্রতিরোধ:
+  ১) গ্যালভানাইজিং (Galvanizing): লোহার ওপর অধিক সক্রিয় Zn (E° = −0.76 V < Fe-এর −0.44 V) প্রলেপ দেওয়া; আঁচড় লাগলেও Zn নিজে অ্যানোড (Sacrificial Anode) হিসেবে ক্ষয় হয়ে লোহাকে রক্ষা করে।
+  ২) স্টেইনলেস স্টিল: লোহার সাথে Cr ও Ni-এর সংকর ধাতু তৈরি করা।`
+        },
+        {
+          id: "semiconductor",
+          keys: ["semiconductor", "অর্ধপরিবাহী", "doping", "ডোপিং"],
+          answer: `💻 অর্ধপরিবাহী (Semiconductors) — হাজারী স্যার (৪.১, DAT 20-21)
+
+• সংজ্ঞা: যেসব পদার্থের পরিবাহিতা সুপরিবাহী ও অপরিবাহীর মাঝামাঝি এবং তাপমাত্রা বাড়ালে বা ডোপিং করলে পরিবাহিতা দ্রুত বৃদ্ধি পায়।
+• উদাহরণ: পর্যায় সারণির গ্রুপ IVA (14)-এর মৌল সিলিকন (Si) ও জার্মেনিয়াম (Ge)।
+• ডোপিং: গ্রুপ IIIA (B, Al → p-type) বা গ্রুপ VA (P, As → n-type) মৌল সামান্য পরিমাণে মিশিয়ে পরিবাহিতা বহুগুণ বাড়ানো হয়।`
+        },
+        {
+          id: "superconductor",
+          keys: ["superconductor", "অতিপরিবাহী", "সুপার কন্ডাক্টর", "ybco", "nb3ge"],
+          answer: `❄️ অতিপরিবাহী (Superconductors) — হাজারী স্যার (৪.১)
+
+• সংজ্ঞা: নির্দিষ্ট সন্ধি বা ক্রান্তি তাপমাত্রার (Critical Temperature, Tc) নিচে যেসব পদার্থের রোধ সম্পূর্ণ শূন্য (R = 0) হয়ে যায় এবং কোনো শক্তি অপচয় ছাড়াই বিদ্যুৎ প্রবাহিত হয়।
+• উদাহরণ: Nb₃Ge (Tc = 23.2 K) এবং সিরামিক অতিপরিবাহী YBa₂Cu₃O₇ (Tc = 90 K)।
+• ব্যবহার: MRI মেশিন, ম্যাগলেভ ট্রেন ও সুপারকম্পিউটার।`
+        },
+        {
+          id: "glass-ise",
+          keys: ["glass electrode", "ph meter", "ion selective", "ise", "গ্লাস ইলেকট্রোড", "গ্লাস তড়িৎদ্বার", "pH মিটার", "আয়ন সিলেক্টিভ"],
+          answer: `🧪 গ্লাস ইলেকট্রোড pH মিটার ও আয়ন-সিলেক্টিভ ইলেকট্রোড (ISE) — হাজারী স্যার (৪.১৯)
+
+• গ্লাস ইলেকট্রোড: 0.05 mm পুরু বিশেষ কাচের বাল্ব (সংযুক্তি: 72% SiO₂ + 22% Na₂O + 6% CaO), ভেতরে 1 M HCl ও Ag/AgCl তার থাকে।
+• সম্পূর্ণ কোষ: Ag(s), AgCl(s) | HCl(1M) (গ্লাস) | অজানা pH দ্রবণ || KCl(1M) | Hg₂Cl₂(s), Hg(l)
+• সমীকরণ (25°C): E_cell = E°' + 0.0591 × pH
+• আয়ন-সিলেক্টিভ ইলেকট্রোড (ISE): 10⁻¹² থেকে 10⁻¹⁵ M পর্যন্ত অতি সূক্ষ্ম ঘনমাত্রা মাপতে পারে (H⁺, K⁺, F⁻, Br⁻, I⁻, NO₃⁻, NH₃/NH₄⁺, CO₂/HCO₃⁻)।`
+        },
+        {
+          id: "decomposition-potential",
+          keys: ["decomposition potential", "বিয়োজন বিভব"],
+          answer: `⚡ বিয়োজন বিভব (Decomposition Potential) — হাজারী স্যার (৪.৩)
+
+• সংজ্ঞা: কোনো তড়িৎ বিশ্লেষ্য দ্রবণে ক্রমাগত তড়িৎ বিশ্লেষণ শুরু ও চালু রাখার জন্য তড়িৎদ্বারদ্বয়ের মধ্যে ন্যূনতম যে বহিঃস্থ বিভব পার্থক্য প্রয়োগ করতে হয়, তাকে বিয়োজন বিভব বলে।`
+        },
+        {
+          id: "solution-osmotic",
+          keys: ["solution pressure", "osmotic pressure", "double layer", "দ্রবণ চাপ", "অসমোটিক চাপ", "দ্বিস্তর"],
+          answer: `⚖️ দ্রবণ চাপ বনাম অসমোটিক চাপ ও তড়িৎ দ্বিস্তর — হাজারী স্যার (৪.৭)
+
+• দ্রবণ চাপ (P): ধাতব দণ্ডের পরমাণু ইলেকট্রন ত্যাগ করে আয়ন হয়ে দ্রবণে যাওয়ার প্রবণতা।
+• অসমোটিক চাপ (π): দ্রবণের আয়ন ইলেকট্রন গ্রহণ করে ধাতব দণ্ডে জমা হওয়ার প্রবণতা।
+• P > π হলে: ধাতু ঋণাত্মক (−) চার্জযুক্ত অ্যানোড হয় (যেমন Zn); আর π > P হলে ধাতু ধনাত্মক (+) চার্জযুক্ত ক্যাথোড হয় (যেমন Cu)। উভয় ক্ষেত্রে আন্তঃতলে তড়িৎ দ্বিস্তর (Electrical Double Layer) ও তড়িৎদ্বার বিভব সৃষ্টি হয়।`
+        },
+        {
+          id: "blister-copper",
+          keys: ["blister", "anode mud", "ব্লিস্টার", "অ্যানোড মাড"],
+          answer: `🔶 ব্লিস্টার কপার (Blister Copper) তড়িৎ বিশোধন — কবির ও হাজারী স্যার
+
+• বিশুদ্ধতা: অবিশুদ্ধ ব্লিস্টার কপারে ~97–98% Cu থাকে; তড়িৎ বিশোধনে 99.95% বিশুদ্ধ Cu পাওয়া যায়।
+• অ্যানোড: অবিশুদ্ধ ব্লিস্টার কপার | ক্যাথোড: বিশুদ্ধ পাতলা Cu পাত | দ্রবণ: অম্লীয় CuSO₄।
+• অ্যানোড মাড (Anode Mud): অ্যানোডের নিচে তলানি হিসেবে জমা হওয়া মূল্যবান অপদ্রব্য (Ag, Au, Pt, Se, Te)।`
+        },
+        {
+          id: "dielectric-siemens",
+          keys: ["dielectric", "ডাই-ইলেকট্রিক", "ডাই ইলেকট্রিক", "siemens", "সিমেন্স"],
+          answer: `⚡ ডাই-ইলেকট্রিক ধ্রুবক ও পরিবাহিতার SI একক — হাজারী স্যার (৪.১, MAT 21-22)
+
+• ডাই-ইলেকট্রিক ধ্রুবক (ε): দ্রাবকের আয়নিক বন্ধন দুর্বল করার ক্ষমতা। পানির ε = 80 এবং মিথানলের ε = 30।
+• পরিবাহিতা (Conductance, L): L = 1/R; এর SI একক সিমেন্স (Siemens, S), যেখানে 1 S = 1 ohm⁻¹ = 1 Ω⁻¹ = 1 mho।`
+        }
+      ];
+
+      function matchTextbookConcept(rawQuery) {
+        const { clean, baseTokens } = expandQueryTerms(rawQuery);
+        if (!clean || clean.length < 2) return null;
+        // Skip direct concept override if user clearly typed numbers for a calculation
+        const hasMathData = /\d+(\.\d+)?\s*(amp|a\b|min|hr|hour|sec|s\b|g\b|gm|gram|mol|ml|l\b|m\b|v\b|volt|ohm|atm|c\b|f\b|ph|ঘণ্টা|মিনিট|সেকেন্ড|গ্রাম|মোল|লিটার|অ্যাম্পিয়ার|ভোল্ট)/i.test(bnToEnDigits(rawQuery));
+        if (hasMathData && baseTokens.length >= 4) return null;
+
+        let best = null, bestScore = 0;
+        for (const c of TEXTBOOK_CONCEPTS) {
+          let score = 0;
+          for (const k of c.keys) {
+            const kl = k.toLowerCase();
+            if (kl.includes(" ")) {
+              if (clean.includes(kl)) {
+                score = Math.max(score, 100);
+              } else {
+                const parts = kl.split(" ");
+                const matchedParts = parts.filter(p => baseTokens.some(bt => fuzzyWordMatch(bt, p)));
+                if (matchedParts.length === parts.length) score = Math.max(score, 90);
+              }
+            } else {
+              for (const bt of baseTokens) {
+                if (bt === kl) score = Math.max(score, 95);
+                else if (fuzzyWordMatch(bt, kl)) score = Math.max(score, 80);
+              }
+              if (clean === kl) score = Math.max(score, 100);
+            }
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            best = c;
+          }
+        }
+        return best && bestScore >= 80 ? best.answer : null;
+      }
+      // ==================== END STEP 3 FUZZY SEMANTIC ENGINE ====================
+
+      // ==================== STEP 1: UNSEEN ELECTROCHEMISTRY MATH & CONCEPT SOLVER ====================
+      const CHEM4_METALS = [
+        { sym: "Li", nameBn: "লিথিয়াম", M: 6.94, e: 1, e0Red: -3.04, ion: "Li⁺", salts: ["licl", "li2so4", "lino3", "lithium", "লিথিয়াম"] },
+        { sym: "K",  nameBn: "পটাশিয়াম", M: 39.0, e: 1, e0Red: -2.92, ion: "K⁺", salts: ["kcl", "kno3", "k2so4", "potassium", "পটাশিয়াম"] },
+        { sym: "Ca", nameBn: "ক্যালসিয়াম", M: 40.0, e: 2, e0Red: -2.87, ion: "Ca²⁺", salts: ["cacl2", "ca(no3)2", "caso4", "calcium", "ক্যালসিয়াম"] },
+        { sym: "Na", nameBn: "সোডিয়াম", M: 23.0, e: 1, e0Red: -2.71, ion: "Na⁺", salts: ["nacl", "na2so4", "nano3", "naoh", "sodium", "সোডিয়াম"] },
+        { sym: "Mg", nameBn: "ম্যাগনেসিয়াম", M: 24.0, e: 2, e0Red: -2.36, ion: "Mg²⁺", salts: ["mgso4", "mgcl2", "mg(no3)2", "magnesium", "ম্যাগনেসিয়াম"] },
+        { sym: "Al", nameBn: "অ্যালুমিনিয়াম", M: 27.0, e: 3, e0Red: -1.66, ion: "Al³⁺", salts: ["alcl3", "al2(so4)3", "al(no3)3", "al2o3", "aluminium", "aluminum", "অ্যালুমিনিয়াম"] },
+        { sym: "Zn", nameBn: "জিংক", M: 65.4, e: 2, e0Red: -0.76, ion: "Zn²⁺", salts: ["znso4", "zncl2", "zn(no3)2", "zinc", "জিংক", "দস্তা"] },
+        { sym: "Cr", nameBn: "ক্রোমিয়াম", M: 52.0, e: 3, e0Red: -0.74, ion: "Cr³⁺", salts: ["crcl3", "cr2(so4)3", "cr(no3)3", "chromium", "ক্রোমিয়াম"] },
+        { sym: "Fe", nameBn: "আয়রন", M: 55.85, e: 2, e0Red: -0.44, ion: "Fe²⁺", salts: ["feso4", "fecl2", "fecl3", "fe(no3)2", "fe2(so4)3", "iron", "আয়রন", "লোহা"] },
+        { sym: "Cd", nameBn: "ক্যাডমিয়াম", M: 112.4, e: 2, e0Red: -0.40, ion: "Cd²⁺", salts: ["cdso4", "cdcl2", "cd(no3)2", "cadmium", "ক্যাডমিয়াম"] },
+        { sym: "Co", nameBn: "কোবাল্ট", M: 58.93, e: 2, e0Red: -0.28, ion: "Co²⁺", salts: ["coso4", "cocl2", "co(no3)2", "cobalt", "কোবাল্ট"] },
+        { sym: "Ni", nameBn: "নিকেল", M: 58.7, e: 2, e0Red: -0.25, ion: "Ni²⁺", salts: ["niso4", "nicl2", "ni(no3)2", "nickel", "নিকেল"] },
+        { sym: "Sn", nameBn: "টিন", M: 118.7, e: 2, e0Red: -0.14, ion: "Sn²⁺", salts: ["sncl2", "snso4", "tin", "টিন"] },
+        { sym: "Pb", nameBn: "লেড", M: 207.2, e: 2, e0Red: -0.13, ion: "Pb²⁺", salts: ["pb(no3)2", "pbso4", "pbcl2", "lead", "লেড", "সিসা"] },
+        { sym: "H2", nameBn: "হাইড্রোজেন", M: 2.0, e: 2, e0Red: 0.00, ion: "H⁺", isGas: true, salts: ["h2", "hcl", "h2so4", "hydrogen", "হাইড্রোজেন"] },
+        { sym: "Cu", nameBn: "কপার", M: 63.5, e: 2, e0Red: 0.34, ion: "Cu²⁺", salts: ["cuso4", "cucl2", "cu(no3)2", "copper", "কপার", "তামা"] },
+        { sym: "Hg", nameBn: "মার্কারি", M: 200.59, e: 2, e0Red: 0.79, ion: "Hg₂²⁺", salts: ["hg2cl2", "hgcl2", "hg(no3)2", "mercury", "মার্কারি", "পারদ"] },
+        { sym: "Ag", nameBn: "সিলভার", M: 108.0, e: 1, e0Red: 0.80, ion: "Ag⁺", salts: ["agno3", "agcl", "ag2so4", "silver", "সিলভার", "রুপা"] },
+        { sym: "Au", nameBn: "গোল্ড", M: 197.0, e: 3, e0Red: 1.42, ion: "Au³⁺", salts: ["aucl3", "au(no3)3", "gold", "গোল্ড", "সোনা"] },
+        { sym: "Cl2", nameBn: "ক্লোরিন", M: 71.0, e: 2, e0Red: 1.36, ion: "Cl⁻", isGas: true, salts: ["cl2", "chlorine", "ক্লোরিন"] },
+        { sym: "O2", nameBn: "অক্সিজেন", M: 32.0, e: 4, e0Red: 1.23, ion: "O²⁻", isGas: true, salts: ["o2", "oxygen", "অক্সিজেন"] }
+      ];
+
+      function bnToEnDigits(str) {
+        const bn = "০১২৩৪৫৬৭৮৯";
+        return String(str || "")
+          .replace(/[০-৯]/g, d => String(bn.indexOf(d)))
+          .replace(/[−–—]/g, "-")
+          .replace(/×/g, "*");
+      }
+
+      function fmtNum(n, dec) {
+        if (!Number.isFinite(n)) return "0";
+        const d = typeof dec === "number" ? dec : 4;
+        return Number(n.toFixed(d)).toString();
+      }
+
+      function fmtSci(n) {
+        if (!Number.isFinite(n) || n === 0) return "0";
+        const abs = Math.abs(n);
+        if (abs >= 0.001 && abs < 1e5) return fmtNum(n, 4);
+        const exp = Math.floor(Math.log10(abs));
+        const mant = n / Math.pow(10, exp);
+        return `${mant.toFixed(3)} × 10^${exp}`;
+      }
+
+      function detectMetalsInQuery(text) {
+        const low = text.toLowerCase();
+        const found = [];
+        for (const m of CHEM4_METALS) {
+          let idx = -1;
+          for (const s of m.salts) {
+            const p = low.indexOf(s);
+            if (p !== -1) {
+              // Ensure ASCII salt/name is not a substring of a longer word
+              if (/^[a-z0-9()]+$/.test(s)) {
+                const re = new RegExp(`(?:^|[^a-z])${s.replace(/[()]/g, "\\$&")}(?=$|[^a-z])`, "i");
+                const match = re.exec(text);
+                if (match) { idx = match.index; break; }
+              } else {
+                idx = p; break;
+              }
+            }
+          }
+          if (idx === -1 && m.sym.length >= 2) {
+            const reSym = new RegExp(`(?:^|[^a-zA-Z])${m.sym}(?:[1-3]?[+⁺]|2\\+|3\\+)?(?=$|[^a-zA-Z])`, "i");
+            const match = reSym.exec(text);
+            if (match) idx = match.index;
+          } else if (idx === -1 && m.sym === "K") {
+            const reK = /(?:^|[^a-zA-Z])K(?:\+|⁺)?(?=$|[^a-zA-Z])/;
+            const match = reK.exec(text);
+            if (match) idx = match.index;
+          }
+          if (idx !== -1) {
+            const copy = Object.assign({}, m, { pos: idx });
+            if (m.sym === "Fe" && /fe3\+|fe³\+|fecl3|fe2\(so4\)3|ferric|ফেরিক/i.test(text)) {
+              copy.e = 3; copy.ion = "Fe³⁺"; copy.e0Red = -0.04;
+            }
+            if (m.sym === "Cu" && /cu\+|cu⁺|cuprous|কিউপ্রাস/i.test(text) && !/cu2\+|cu²\+|cuso4/i.test(text)) {
+              copy.e = 1; copy.ion = "Cu⁺";
+            }
+            found.push(copy);
+          }
+        }
+        found.sort((a, b) => a.pos - b.pos);
+        return found;
+      }
+
+      function solveUnseenChemMath(rawQuery) {
+        const text = bnToEnDigits(rawQuery).trim();
+        const low = text.toLowerCase();
+        if (!text || text.length < 4) return null;
+
+        const F = 96500;
+        const NA = 6.022e23;
+        const metals = detectMetalsInQuery(text);
+
+        // ---- 0A. WHEATSTONE BRIDGE RESISTANCE & CONDUCTANCE (HAZARI SIR 4.2) ----
+        if (/wheatstone|হুইটস্টোন|null\s*point|নিস্পন্দ/i.test(text)) {
+          const rM = text.match(/(?:r\s*=|রোধ\s*[=:]?)\s*([0-9]+(?:\.[0-9]+)?)/i)
+            || text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:ohm|Ω|ওহম)/i);
+          const lM = text.match(/(?:l\s*=|দৈর্ঘ্য\s*[=:]?)\s*([0-9]+(?:\.[0-9]+)?)\s*(?:cm|সেমি)?/i)
+            || text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:cm|সেমি)/i);
+          if (rM && lM) {
+            const R = parseFloat(rM[1]);
+            const l = parseFloat(lM[1]);
+            if (R > 0 && l > 0 && l < 100) {
+              const rCell = R * (100 - l) / l;
+              const L = 1 / rCell;
+              const gM = text.match(/(?:g\*|cell constant|কোষ ধ্রুবক)\s*(?:=|হলো|is)?\s*([0-9]+(?:\.[0-9]+)?)/i)
+                || text.match(/([0-9]+(?:\.[0-9]+)?)\s*cm(?:-1|⁻¹)/i);
+              const gStar = gM ? parseFloat(gM[1]) : null;
+              const kappaLine = gStar ? `\n৩) আপেক্ষিক পরিবাহিতা, κ = L × G* = ${fmtSci(L)} × ${gStar} = ${fmtSci(L * gStar)} S cm⁻¹` : "";
+              return [
+                `⚡ স্বয়ংক্রিয় সমাধান — হুইটস্টোন ব্রিজ পদ্ধতি (হাজারী স্যার ৪.২)`,
+                `প্রদত্ত তথ্য:\n• জানা রোধ, R = ${R} Ω\n• নিস্পন্দ বিন্দুর দৈর্ঘ্য, l = ${l} cm (অবশিষ্ট 100 − l = ${fmtNum(100 - l, 2)} cm)${gStar ? `\n• কোষ ধ্রুবক, G* = ${gStar} cm⁻¹` : ""}`,
+                `সূত্র:\nR_cell = R × (100 − l) / l   এবং   L = 1 / R_cell`,
+                `ধাপে ধাপে হিসাব:\n১) কোষের রোধ, R_cell = ${R} × (${fmtNum(100 - l, 2)} / ${l}) = ${fmtNum(rCell, 3)} Ω\n২) পরিবাহিতা, L = 1 / ${fmtNum(rCell, 3)} = ${fmtSci(L)} S (বা Ω⁻¹)${kappaLine}`,
+                `✅ চূড়ান্ত উত্তর: কোষের রোধ R_cell = ${fmtNum(rCell, 3)} Ω এবং পরিবাহিতা L = ${fmtSci(L)} S।`
+              ].join("\n\n");
+            }
+          }
+        }
+
+        // ---- 0B. H2-O2 FUEL CELL STP/SATP CURRENT & METAL DEPOSITION (HAZARI SIR 4.37–4.38) ----
+        if (/fuel\s*cell|ফুয়েল\s*সেল/i.test(text)) {
+          const volM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(ml|mL|l|L|লিটার|মিলি)(?=$|[^a-zA-Z])/i);
+          if (volM) {
+            const vRaw = parseFloat(volM[1]);
+            const isMl = /ml|মিলি/i.test(volM[2]);
+            const vL = isMl ? vRaw / 1000 : vRaw;
+            const isSatp = /satp|25\s*°?c|298\s*k/i.test(text);
+            const molVol = isSatp ? 24.789 : 22.4;
+            const isO2 = /(?:^|[^a-z])o2(?=$|[^a-z])|অক্সিজেন/i.test(text) && !/(?:^|[^a-z])h2(?=$|[^a-z])|হাইড্রোজেন/i.test(text);
+            const gasName = isO2 ? "O₂" : "H₂";
+            const eGas = isO2 ? 4 : 2;
+            const nGas = vL / molVol;
+            const Q = nGas * eGas * F;
+
+            const tHrM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:hr|hour|ঘণ্টা|ঘন্টা)/i);
+            const tMinM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:min|minute|মিনিট)/i);
+            const tSecM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:sec|second|সেকেন্ড|\bs\b)/i);
+            let tSec = null, tLabel = "";
+            if (tHrM) { tSec = parseFloat(tHrM[1]) * 3600; tLabel = `${tHrM[1]} ঘণ্টা = ${tSec} s`; }
+            else if (tMinM) { tSec = parseFloat(tMinM[1]) * 60; tLabel = `${tMinM[1]} মিনিট = ${tSec} s`; }
+            else if (tSecM) { tSec = parseFloat(tSecM[1]); tLabel = `${tSec} s`; }
+
+            const targetMetal = metals.find(m => !m.isGas);
+            const steps = [
+              `১) ${isSatp ? "SATP" : "STP"}-তে ${gasName}-এর মোল সংখ্যা, n = ${fmtNum(vL, 4)} / ${molVol} = ${fmtNum(nGas, 5)} mol`,
+              `২) মোট উৎপন্ন চার্জ, Q = n × e × F = ${fmtNum(nGas, 5)} × ${eGas} × 96500 = ${fmtNum(Q, 2)} C`
+            ];
+            let ansSummary = `মোট চার্জ Q = ${fmtNum(Q, 2)} C`;
+            if (tSec && tSec > 0) {
+              const Icalc = Q / tSec;
+              steps.push(`৩) উৎপন্ন তড়িৎ প্রবাহ, I = Q / t = ${fmtNum(Q, 2)} / ${tSec} = ${fmtNum(Icalc, 3)} A`);
+              ansSummary = `তড়িৎ প্রবাহ I = ${fmtNum(Icalc, 3)} A`;
+            }
+            if (targetMetal) {
+              const wMetal = (targetMetal.M * Q) / (targetMetal.e * F);
+              steps.push(`${steps.length + 1}) ${targetMetal.sym} সঞ্চয় (e=${targetMetal.e}, M=${targetMetal.M}): W = (${targetMetal.M} × ${fmtNum(Q, 2)}) / (${targetMetal.e} × 96500) = ${fmtNum(wMetal, 3)} g`);
+              ansSummary += ` এবং সঞ্চিত ${targetMetal.sym} = ${fmtNum(wMetal, 3)} g`;
+            }
+            return [
+              `🌿 স্বয়ংক্রিয় সমাধান — হাইড্রোজেন ফুয়েল সেল গণনা (হাজারী স্যার ৪.৩৭–৪.৩৮)`,
+              `প্রদত্ত তথ্য:\n• ${gasName} গ্যাসের আয়তন (${isSatp ? "SATP" : "STP"}), V = ${vRaw} ${volM[2]} = ${fmtNum(vL, 4)} L${tSec ? `\n• সময়, t = ${tLabel}` : ""}${targetMetal ? `\n• সঞ্চিত ধাতু: ${targetMetal.nameBn} (${targetMetal.sym})` : ""}`,
+              `ধাপে ধাপে হিসাব:\n${steps.join("\n")}`,
+              `✅ চূড়ান্ত উত্তর: ${ansSummary}।`
+            ].join("\n\n");
+          }
+        }
+
+        // ---- 0C. GAS-PRESSURE NERNST EQUATION (P_H2 in atm — HAZARI SIR 4.34) ----
+        const atmM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*atm/i);
+        if (atmM && /(?:h2|h\+|হাইড্রোজেন)/i.test(text)) {
+          const pH2 = parseFloat(atmM[1]);
+          const nonGasMetal = metals.find(m => !m.isGas);
+          const molarities = [...text.matchAll(/([0-9]+(?:\.[0-9]+)?)\s*M(?=$|[^a-zA-Z])/g)].map(m => parseFloat(m[1]));
+          if (nonGasMetal && molarities.length >= 2 && pH2 > 0) {
+            const cMetal = molarities[0];
+            const cH = molarities[1];
+            const e0Cell = 0.00 - nonGasMetal.e0Red;
+            const n = nonGasMetal.e === 1 ? 2 : nonGasMetal.e;
+            const Q = nonGasMetal.e === 2
+              ? (cMetal * pH2) / (cH * cH)
+              : (Math.pow(cMetal, 2) * Math.pow(pH2, nonGasMetal.e)) / Math.pow(cH, 2 * nonGasMetal.e);
+            const eCell = e0Cell - (0.0592 / n) * Math.log10(Q);
+            return [
+              `🔋 স্বয়ংক্রিয় সমাধান — গ্যাস-চাপযুক্ত নার্নস্ট সমীকরণ (হাজারী স্যার ৪.৩৪)`,
+              `প্রদত্ত তথ্য:\n• অ্যানোড ধাতু: ${nonGasMetal.nameBn} (${nonGasMetal.sym}), E°(${nonGasMetal.ion}/${nonGasMetal.sym}) = ${nonGasMetal.e0Red} V\n• [${nonGasMetal.ion}] = ${cMetal} M | [H⁺] = ${cH} M | P(H₂) = ${pH2} atm\n• তাপমাত্রা = 25°C (298 K)`,
+              `ধাপে ধাপে হিসাব:\n১) প্রমাণ কোষ বিভব, E°cell = E°(H⁺/H₂) − E°(${nonGasMetal.ion}/${nonGasMetal.sym}) = 0.00 − (${nonGasMetal.e0Red}) = ${fmtNum(e0Cell, 3)} V\n২) বিক্রিয়া কোশেন্ট, Q = ([${nonGasMetal.ion}] × P_H2) / [H⁺]² = (${cMetal} × ${pH2}) / (${cH})² = ${fmtNum(Q, 4)}\n৩) নার্নস্ট সমীকরণ: E_cell = E°cell − (0.0592 / ${n}) × log Q\n   = ${fmtNum(e0Cell, 3)} − ${fmtNum(0.0592 / n, 4)} × log(${fmtNum(Q, 4)})\n   = ${fmtNum(e0Cell, 3)} − (${fmtNum((0.0592 / n) * Math.log10(Q), 4)})\n   = ${fmtNum(eCell, 4)} V`,
+              `✅ চূড়ান্ত উত্তর: 25°C তাপমাত্রায় কোষ বিভব E_cell = ${fmtNum(eCell, 4)} V।`
+            ].join("\n\n");
+          }
+        }
+
+        // ---- 0D. ACIDIFIED WATER ELECTROLYSIS (H2O MASS & H2/O2 STP VOLUMES — HAZARI SIR 4.11) ----
+        const isWaterElec = (/water|h2o|পানি|অম্লীয়/i.test(text)) && (/electrolys|তড়িৎ\s*বিশ্লেষণ|বিয়োজিত|h2|o2|হাইড্রোজেন|অক্সিজেন/i.test(text));
+        const hasMetalSalt = metals.some(m => !m.isGas);
+        if (isWaterElec && !hasMetalSalt) {
+          const iM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:amp|ampere|অ্যাম্পিয়ার|a(?=$|[^a-zA-Z]))/i);
+          const tHrM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:hr|hour|ঘণ্টা|ঘন্টা)/i);
+          const tMinM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:min|minute|মিনিট)/i);
+          const tSecM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:sec|second|সেকেন্ড|\bs\b)/i);
+          const qM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:coulomb|কুলম্ব|c(?=$|[^a-zA-Z]))/i);
+          const fM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:faraday|ফ্যারাডে|f(?=$|[^a-zA-Z]))/i);
+
+          let Q = null, qDesc = "";
+          if (iM && (tHrM || tMinM || tSecM)) {
+            const I = parseFloat(iM[1]);
+            const tSec = tHrM ? parseFloat(tHrM[1]) * 3600 : tMinM ? parseFloat(tMinM[1]) * 60 : parseFloat(tSecM[1]);
+            Q = I * tSec;
+            qDesc = `I × t = ${I} × ${tSec} = ${fmtNum(Q, 2)} C`;
+          } else if (qM) {
+            Q = parseFloat(qM[1]);
+            qDesc = `${fmtNum(Q, 2)} C`;
+          } else if (fM) {
+            Q = parseFloat(fM[1]) * F;
+            qDesc = `${fM[1]} F = ${fmtNum(Q, 2)} C`;
+          }
+
+          if (Q && Q > 0) {
+            const wH2O = (18 * Q) / (2 * F);
+            const vH2 = (Q / (2 * F)) * 22.4;
+            const vO2 = (Q / (4 * F)) * 22.4;
+            return [
+              `💧 স্বয়ংক্রিয় সমাধান — অম্লীয় পানির তড়িৎ বিশ্লেষণ (হাজারী স্যার ৪.১১)`,
+              `প্রদত্ত তথ্য:\n• মোট প্রবাহিত চার্জ, Q = ${qDesc}\n• বিক্রিয়া: 2H₂O(l) → 2H₂(g) [ক্যাথোড] + O₂(g) [অ্যানোড]`,
+              `ধাপে ধাপে হিসাব:\n১) বিয়োজিত পানির ভর: W(H₂O) = (18 × Q) / (2 × 96500) = (18 × ${fmtNum(Q, 2)}) / 193000 = ${fmtNum(wH2O, 4)} g\n২) ক্যাথোডে H₂ গ্যাস (STP): V(H₂) = (Q / 193000) × 22.4 = ${fmtNum(vH2, 4)} L (${fmtNum(vH2 * 1000, 1)} mL)\n৩) অ্যানোডে O₂ গ্যাস (STP): V(O₂) = (Q / 386000) × 22.4 = ${fmtNum(vO2, 4)} L (${fmtNum(vO2 * 1000, 1)} mL)\n৪) আয়তন অনুপাত: V(H₂) : V(O₂) = 2 : 1`,
+              `✅ চূড়ান্ত উত্তর: বিয়োজিত পানি = ${fmtNum(wH2O, 4)} g, H₂ = ${fmtNum(vH2, 4)} L এবং O₂ = ${fmtNum(vO2, 4)} L (STP)।`
+            ].join("\n\n");
+          }
+        }
+
+        // ---- 0E. FARADAY'S 2ND LAW / SERIES CELLS (HAZARI SIR 4.15) ----
+        const isSeries = /series|শ্রেণি|শ্রেণী|2nd\s*law|second\s*law|২য়\s*সূত্র|একই\s*বিদ্যুৎ|same\s*electricity/i.test(text);
+        const solidMetals = metals.filter(m => !m.isGas);
+        if (isSeries && solidMetals.length >= 2) {
+          const wM = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:gm|gram|গ্রাম|g(?=$|[^a-zA-Z]))/i);
+          if (wM) {
+            const w1 = parseFloat(wM[1]);
+            const m1 = solidMetals[0];
+            const m2 = solidMetals[1];
+            const E1 = m1.M / m1.e;
+            const E2 = m2.M / m2.e;
+            const w2 = w1 * (E2 / E1);
+            return [
+              `⚡ স্বয়ংক্রিয় সমাধান — ফ্যারাডের ২য় সূত্র / শ্রেণি সমবায় কোষ (হাজারী স্যার ৪.১৫)`,
+              `প্রদত্ত তথ্য:\n• ১ম ধাতু: ${m1.nameBn} (${m1.sym}), ভর W₁ = ${w1} g, তুল্য ভর E₁ = ${m1.M}/${m1.e} = ${fmtNum(E1, 3)}\n• ২য় ধাতু: ${m2.nameBn} (${m2.sym}), তুল্য ভর E₂ = ${m2.M}/${m2.e} = ${fmtNum(E2, 3)}`,
+              `সূত্র (ফ্যারাডের ২য় সূত্র):\nW₁ / W₂ = E₁ / E₂  ⇒  W₂ = W₁ × (E₂ / E₁)`,
+              `হিসাব:\nW₂(${m2.sym}) = ${w1} × (${fmtNum(E2, 3)} / ${fmtNum(E1, 3)}) = ${fmtNum(w2, 4)} g`,
+              `✅ চূড়ান্ত উত্তর: শ্রেণি সমবায়ে ২য় কোষে সঞ্চিত ${m2.sym}-এর ভর = ${fmtNum(w2, 4)} g।`
+            ].join("\n\n");
+          }
+        }
+
+        // ---- 1. pH METER / HYDROGEN-CALOMEL CELL ----
+        const hasPhWord = /(?:^|[^a-z])ph(?=$|[^a-z])/i.test(text);
+        if (hasPhWord && (/calomel|ক্যালোমেল|ecell|e_cell|কোষ বিভব|volt|ভোল্ট|\d\s*v(?:\b|$)/i.test(text))) {
+          let eCal = 0.2435;
+          const calMatch = text.match(/(?:e_?calomel|e\s*calomel|(?:calomel|ক্যালোমেল)\s*(?:বিভব)?\s*[=:])\s*([0-9]+(?:\.[0-9]+)?)/i);
+          if (calMatch) {
+            const cand = parseFloat(calMatch[1]);
+            if (cand >= 0.20 && cand <= 0.35) eCal = cand;
+          }
+          const eCellMatch = text.match(/(?:ecell|e_cell|e\s*cell|বিভব|emf)\s*(?:=|হলো|হল|is|:)?\s*([0-9]+(?:\.[0-9]+)?)\s*v?/i)
+            || text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:v|volt|ভোল্ট)(?=$|[^a-z])/i);
+          const phValMatch = text.match(/ph\s*(?:=|হলো|হল|is|:)?\s*([0-9]+(?:\.[0-9]+)?)/i);
+
+          if (eCellMatch && (!phValMatch || /ph\s*(?:কত|নির্ণয়|koto|find|calculate|\?)/i.test(text))) {
+            const eCell = parseFloat(eCellMatch[1]);
+            if (eCell > 0 && eCell < 2 && Math.abs(eCell - eCal) > 1e-4) {
+              const ph = (eCell - eCal) / 0.0592;
+              return [
+                `🧪 স্বয়ংক্রিয় সমাধান — pH মিটার ও ক্যালোমেল কোষ`,
+                `প্রদত্ত তথ্য:\n• কোষ বিভব, E_cell = ${fmtNum(eCell, 4)} V\n• সম্পৃক্ত ক্যালোমেল তড়িৎদ্বারের বিভব, E_calomel = ${eCal} V (25°C)`,
+                `সূত্র:\nE_cell = E_calomel + 0.0592 × pH\n⇒ pH = (E_cell − E_calomel) / 0.0592`,
+                `হিসাব:\npH = (${fmtNum(eCell, 4)} − ${eCal}) / 0.0592\n   = ${fmtNum(eCell - eCal, 4)} / 0.0592\n   = ${fmtNum(ph, 2)}`,
+                `✅ চূড়ান্ত উত্তর: দ্রবণটির pH = ${fmtNum(ph, 2)} (${ph < 7 ? "অম্লীয় দ্রবণ" : ph > 7 ? "ক্ষারীয় দ্রবণ" : "নিরপেক্ষ দ্রবণ"})।`
+              ].join("\n\n");
+            }
+          } else if (phValMatch) {
+            const ph = parseFloat(phValMatch[1]);
+            if (ph >= 0 && ph <= 14) {
+              const eCell = eCal + 0.0592 * ph;
+              return [
+                `🧪 স্বয়ংক্রিয় সমাধান — pH থেকে কোষ বিভব (E_cell) নির্ণয়`,
+                `প্রদত্ত তথ্য:\n• দ্রবণের pH = ${ph}\n• E_calomel = ${eCal} V`,
+                `সূত্র:\nE_cell = E_calomel + 0.0592 × pH`,
+                `হিসাব:\nE_cell = ${eCal} + (0.0592 × ${ph})\n       = ${eCal} + ${fmtNum(0.0592 * ph, 4)}\n       = ${fmtNum(eCell, 4)} V`,
+                `✅ চূড়ান্ত উত্তর: কোষ বিভব E_cell = ${fmtNum(eCell, 4)} V।`
+              ].join("\n\n");
+            }
+          }
+        }
+
+        // ---- 2. CONDUCTANCE / CELL CONSTANT / SPECIFIC & MOLAR CONDUCTANCE ----
+        const isCondQuery = /ohm|Ω|ওহম|resistance|রোধ|cell constant|কোষ ধ্রুবক|পরিবাহিতা|conductance|kappa|κ|cm-1|cm⁻¹/i.test(text);
+        if (isCondQuery) {
+          const rMatch = text.match(/(?:r\s*=|রোধ\s*(?:=|হলো)?)\s*([0-9]+(?:\.[0-9]+)?)/i)
+            || text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:ohm|Ω|ওহম)/i);
+          const lMatch = text.match(/(?:l\s*=|দূরত্ব\s*(?:=|হলো)?)\s*([0-9]+(?:\.[0-9]+)?)\s*(cm|m|সেমি)?/i)
+            || text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:cm|সেমি)(?!\s*[²2^-])/i);
+          const aMatch = text.match(/(?:a\s*=|ক্ষেত্রফল\s*(?:=|হলো)?)\s*([0-9]+(?:\.[0-9]+)?)\s*(cm2|cm²|বর্গ)?/i)
+            || text.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:cm2|cm²|sq\s*cm|বর্গ\s*সেমি)/i);
+          const gMatch = text.match(/(?:g\*|cell constant|কোষ ধ্রুবক)\s*(?:=|হলো|is)?\s*([0-9]+(?:\.[0-9]+)?)/i)
+            || text.match(/([0-9]+(?:\.[0-9]+)?)\s*cm(?:-1|⁻¹)/i);
+          const kMatch = text.match(/(?:kappa|κ|আপেক্ষিক পরিবাহিতা)\s*(?:=|হলো|is)?\s*([0-9]+(?:\.[0-9]+)?(?:e[+-]?\d+)?)/i);
+          const mMatch = text.match(/([0-9]+(?:\.[0-9]+)?)\s*M(?=$|[^a-zA-Z])/);
+          const nMatch = text.match(/([0-9]+(?:\.[0-9]+)?)\s*N(?=$|[^a-zA-Z])/);
+
+          let R = rMatch ? parseFloat(rMatch[1]) : null;
+          let l = lMatch ? parseFloat(lMatch[1]) : null;
+          if (lMatch && lMatch[2] && lMatch[2].toLowerCase() === "m") l = l * 100;
+          let A = aMatch ? parseFloat(aMatch[1]) : null;
+          let Gstar = gMatch ? parseFloat(gMatch[1]) : (l && A ? l / A : null);
+          let kappa = kMatch ? parseFloat(kMatch[1]) : (R && Gstar ? Gstar / R : null);
+          const M = mMatch ? parseFloat(mMatch[1]) : null;
+          const N = nMatch ? parseFloat(nMatch[1]) : null;
+
+          if ((R && Gstar) || (l && A) || (kappa && (M || N))) {
+            const given = [];
+            const steps = [];
+            if (l && A) given.push(`• দূরত্ব l = ${l} cm, প্রস্থচ্ছেদের ক্ষেত্রফল A = ${A} cm²`);
+            if (Gstar && !(l && A)) given.push(`• কোষ ধ্রুবক G* = ${Gstar} cm⁻¹`);
+            if (R) given.push(`• রোধ R = ${R} Ω`);
+            if (kMatch) given.push(`• আপেক্ষিক পরিবাহিতা κ = ${kappa} S cm⁻¹`);
+            if (M) given.push(`• মোলার ঘনমাত্রা M = ${M} M`);
+            if (N) given.push(`• নরমাল ঘনমাত্রা N = ${N} N`);
+
+            if (l && A) steps.push(`১) কোষ ধ্রুবক, G* = l / A = ${l} / ${A} = ${fmtNum(Gstar, 4)} cm⁻¹`);
+            if (R) steps.push(`${steps.length + 1}) পরিবাহিতা, L = 1 / R = 1 / ${R} = ${fmtSci(1 / R)} S (বা Ω⁻¹)`);
+            if (R && Gstar && !kMatch) steps.push(`${steps.length + 1}) আপেক্ষিক পরিবাহিতা, κ = (1 / R) × (l / A) = (1 / ${R}) × ${fmtNum(Gstar, 4)} = ${fmtSci(kappa)} S cm⁻¹`);
+            if (kappa && M) {
+              const lamM = (1000 * kappa) / M;
+              steps.push(`${steps.length + 1}) মোলার পরিবাহিতা, Λm = (1000 × κ) / M = (1000 × ${fmtSci(kappa)}) / ${M} = ${fmtNum(lamM, 2)} S cm² mol⁻¹`);
+            }
+            if (kappa && N) {
+              const lamEq = (1000 * kappa) / N;
+              steps.push(`${steps.length + 1}) তুল্য পরিবাহিতা, Λeq = (1000 × κ) / N = (1000 × ${fmtSci(kappa)}) / ${N} = ${fmtNum(lamEq, 2)} S cm² eq⁻¹`);
+            }
+            return [
+              `⚡ স্বয়ংক্রিয় সমাধান — তড়িৎ পরিবাহিতা ও কোষ ধ্রুবক`,
+              `প্রদত্ত তথ্য:\n${given.join("\n")}`,
+              `ধাপে ধাপে হিসাব:\n${steps.join("\n")}`,
+              `✅ বোর্ড টিপস: আপেক্ষিক পরিবাহিতার একক S cm⁻¹ এবং মোলার পরিবাহিতার একক S cm² mol⁻¹।`
+            ].join("\n\n");
+          }
+        }
+
+        // ---- 3. VESSEL / CONTAINER STORAGE FEASIBILITY ----
+        const isVesselQuery = /পাত্র|সংরক্ষণ|রাখা যাবে|patro|patre|songrokkhon|rakha|store|vessel|container/i.test(text);
+        if (isVesselQuery) {
+          const voltMatches = [...text.matchAll(/([+-]?\s*[0-9]+(?:\.[0-9]+)?)\s*(?:v|volt|ভোল্ট)(?=$|[^a-z])/gi)]
+            .map(m => parseFloat(m[1].replace(/\s+/g, "")));
+          let vessel = null, sol = null;
+          if (metals.length >= 2) {
+            // Detect which metal is the salt/solution vs vessel using local windows
+            const m0After = text.slice(metals[0].pos, metals[0].pos + 16);
+            const m1After = text.slice(metals[1].pos, metals[1].pos + 16);
+            const m0Salt = /(?:so4|cl2|cl3|no3|দ্রবণ|drobon|solution)/i.test(m0After);
+            const m1Salt = /(?:so4|cl2|cl3|no3|দ্রবণ|drobon|solution)/i.test(m1After);
+            const m0Vessel = /(?:পাত্র|patre|patro|vessel|container)/i.test(m0After);
+            const m1Vessel = /(?:পাত্র|patre|patro|vessel|container)/i.test(m1After);
+            if ((m0Salt && !m1Salt) || (m1Vessel && !m0Vessel)) {
+              sol = metals[0]; vessel = metals[1];
+            } else {
+              vessel = metals[0]; sol = metals[1];
+            }
+            const eVesselRed = voltMatches.length >= 2 ? voltMatches[0] : vessel.e0Red;
+            const eSolRed = voltMatches.length >= 2 ? voltMatches[1] : sol.e0Red;
+            const eOxVessel = -eVesselRed;
+            const eCell = eOxVessel + eSolRed;
+            const canStore = eCell <= 0;
+            return [
+              `🧪 স্বয়ংক্রিয় সমাধান — পাত্রে দ্রবণ সংরক্ষণ যাচাই`,
+              `প্রদত্ত তথ্য:\n• পাত্র (অ্যানোড হিসেবে বিবেচিত): ${vessel.nameBn} (${vessel.sym}), E°(${vessel.ion}/${vessel.sym}) = ${eVesselRed >= 0 ? "+" : ""}${eVesselRed} V\n• দ্রবণ (ক্যাথোড হিসেবে বিবেচিত): ${sol.nameBn} (${sol.ion}) দ্রবণ, E°(${sol.ion}/${sol.sym}) = ${eSolRed >= 0 ? "+" : ""}${eSolRed} V`,
+              `সূত্র ও হিসাব:\nE°_cell = E°_ox(পাত্র) + E°_red(দ্রবণ)\n        = (${eOxVessel >= 0 ? "+" : ""}${fmtNum(eOxVessel, 2)}) + (${eSolRed >= 0 ? "+" : ""}${fmtNum(eSolRed, 2)})\n        = ${eCell >= 0 ? "+" : ""}${fmtNum(eCell, 2)} V`,
+              `সিদ্ধান্ত:\nযেহেতু E°_cell = ${eCell >= 0 ? "+" : ""}${fmtNum(eCell, 2)} V ${canStore ? "(≤ 0, ঋণাত্মক)" : "(> 0, ধনাত্মক)"}, তাই ${vessel.sym} পাত্র ও ${sol.ion} দ্রবণের মধ্যে স্বতঃস্ফূর্ত বিক্রিয়া ${canStore ? "ঘটবে না" : "ঘটবে এবং পাত্রটি ক্ষয়প্রাপ্ত হয়ে ছিদ্র হয়ে যাবে"}।`,
+              `✅ চূড়ান্ত উত্তর: ${vessel.nameBn} (${vessel.sym}) পাত্রে ${sol.nameBn} (${sol.ion}) দ্রবণ ${canStore ? "নিরাপদে সংরক্ষণ করা যাবে" : "সংরক্ষণ করা যাবে না"}।`
+            ].join("\n\n");
+          } else if (voltMatches.length >= 2) {
+            const eVesselRed = voltMatches[0];
+            const eSolRed = voltMatches[1];
+            const eCell = (-eVesselRed) + eSolRed;
+            const canStore = eCell <= 0;
+            return [
+              `🧪 স্বয়ংক্রিয় সমাধান — পাত্রে দ্রবণ সংরক্ষণ যাচাই`,
+              `প্রদত্ত তথ্য:\n• পাত্রের প্রমাণ বিজারণ বিভব, E°_red(পাত্র) = ${eVesselRed} V\n• দ্রবণের প্রমাণ বিজারণ বিভব, E°_red(দ্রবণ) = ${eSolRed} V`,
+              `সূত্র ও হিসাব:\nE°_cell = E°_ox(পাত্র) + E°_red(দ্রবণ)\n        = (${fmtNum(-eVesselRed, 2)}) + (${fmtNum(eSolRed, 2)})\n        = ${eCell >= 0 ? "+" : ""}${fmtNum(eCell, 2)} V`,
+              `✅ চূড়ান্ত উত্তর: যেহেতু E°_cell ${canStore ? "ঋণাত্মক (বিক্রিয়া স্বতঃস্ফূর্ত নয়)" : "ধনাত্মক (স্বতঃস্ফূর্ত বিক্রিয়া ঘটবে ও পাত্র ক্ষয় হবে)"}, তাই দ্রবণটি পাত্রে ${canStore ? "সংরক্ষণ করা যাবে" : "সংরক্ষণ করা যাবে না"}।`
+            ].join("\n\n");
+          }
+        }
+
+        // ---- 4. GIBBS FREE ENERGY (ΔG°) & EQUILIBRIUM CONSTANT (Kc) ----
+        const isGibbsQuery = /gibbs|delta\s*g|Δg|মুক্ত শক্তি|সাম্যধ্রুবক|(?:^|[^a-z])kc(?=$|[^a-z])/i.test(text);
+        if (isGibbsQuery) {
+          const eMatch = text.match(/([+-]?\s*[0-9]+(?:\.[0-9]+)?)\s*(?:v|volt|ভোল্ট)(?=$|[^a-z])/i);
+          const dgMatch = text.match(/([+-]?\s*[0-9]+(?:\.[0-9]+)?)\s*(kj|j|কিলোজুল|জুল)/i);
+          const nMatch = text.match(/(?:^|[^a-z])n\s*=\s*([1-6])/i);
+          let n = nMatch ? parseInt(nMatch[1], 10) : 2;
+          if (!nMatch && metals.length >= 2) {
+            const gcd = (a, b) => b ? gcd(b, a % b) : a;
+            n = (metals[0].e * metals[1].e) / gcd(metals[0].e, metals[1].e);
+          } else if (!nMatch && metals.length === 1) {
+            n = metals[0].e;
+          }
+
+          if (eMatch) {
+            const E = parseFloat(eMatch[1].replace(/\s+/g, ""));
+            const dgJ = -n * F * E;
+            const dgKJ = dgJ / 1000;
+            const logKc = (n * E) / 0.0592;
+            const kcStr = Math.abs(logKc) < 250
+              ? `${Math.pow(10, logKc - Math.floor(logKc)).toFixed(2)} × 10^${Math.floor(logKc)}`
+              : `10^(${fmtNum(logKc, 2)})`;
+            return [
+              `⚡ স্বয়ংক্রিয় সমাধান — গিবস মুক্ত শক্তি (ΔG°) ও সাম্যধ্রুবক (Kc)`,
+              `প্রদত্ত তথ্য:\n• কোষ বিভব, E°_cell = ${E} V\n• স্থানান্তরিত ইলেকট্রন, n = ${n}\n• ফ্যারাডে ধ্রুবক, F = 96500 C mol⁻¹`,
+              `১) মুক্ত শক্তির পরিবর্তন (ΔG°):\nΔG° = −nFE°\n    = −(${n} × 96500 × ${E}) J\n    = ${fmtNum(dgJ, 1)} J = ${fmtNum(dgKJ, 2)} kJ/mol`,
+              `২) সাম্যধ্রুবক (Kc) [25°C তাপমাত্রায়]:\nlog₁₀(Kc) = (n × E°) / 0.0592 = (${n} × ${E}) / 0.0592 = ${fmtNum(logKc, 3)}\n⇒ Kc = ${kcStr}`,
+              `✅ চূড়ান্ত উত্তর: ΔG° = ${fmtNum(dgKJ, 2)} kJ/mol (${dgKJ < 0 ? "ঋণাত্মক, তাই বিক্রিয়া স্বতঃস্ফূর্ত" : "ধনাত্মক, তাই বিক্রিয়া স্বতঃস্ফূর্ত নয়"}) এবং Kc = ${kcStr}।`
+            ].join("\n\n");
+          } else if (dgMatch) {
+            let dgJ = parseFloat(dgMatch[1].replace(/\s+/g, ""));
+            if (/kj|কিলোজুল/i.test(dgMatch[2])) dgJ *= 1000;
+            const E = -dgJ / (n * F);
+            return [
+              `⚡ স্বয়ংক্রিয় সমাধান — ΔG° থেকে E°_cell নির্ণয়`,
+              `প্রদত্ত তথ্য:\n• ΔG° = ${fmtNum(dgJ / 1000, 2)} kJ/mol (${dgJ} J)\n• n = ${n}, F = 96500 C`,
+              `সূত্র:\nΔG° = −nFE° ⇒ E° = −ΔG° / (nF)\nE° = −(${dgJ}) / (${n} × 96500) = ${fmtNum(E, 4)} V`,
+              `✅ চূড়ান্ত উত্তর: প্রমাণ কোষ বিভব E° = ${fmtNum(E, 4)} V।`
+            ].join("\n\n");
+          }
+        }
+
+        // ---- 5. NERNST EQUATION & STANDARD / NON-STANDARD CELL EMF ----
+        const hasCellNotation = /\|\|/.test(text);
+        const isNernstQuery = hasCellNotation || /nernst|নার্নস্ট|emf|ecell|e0cell|e°|কোষ বিভব|তড়িচ্চালক/i.test(text);
+        const molarMatches = [...text.matchAll(/([0-9]+(?:\.[0-9]+)?)\s*M(?=$|[^a-zA-Z])/g)].map(m => parseFloat(m[1]));
+        const voltMatchesAll = [...text.matchAll(/([+-]?\s*[0-9]+(?:\.[0-9]+)?)\s*(?:v|volt|ভোল্ট)(?=$|[^a-z])/gi)]
+          .map(m => parseFloat(m[1].replace(/\s+/g, "")));
+
+        if (isNernstQuery && (metals.length >= 2 || voltMatchesAll.length >= 1)) {
+          let anode = null, cathode = null, e0Cell = null, n = 2;
+          const nMatch = text.match(/(?:^|[^a-z])n\s*=\s*([1-6])/i);
+          if (metals.length >= 2) {
+            if (hasCellNotation) {
+              anode = metals[0];
+              cathode = metals[1];
+            } else {
+              // Spontaneous galvanic cell: lower E0Red is anode, higher is cathode
+              if (metals[0].e0Red <= metals[1].e0Red) { anode = metals[0]; cathode = metals[1]; }
+              else { anode = metals[1]; cathode = metals[0]; }
+            }
+            const eAnodeRed = voltMatchesAll.length >= 2 ? (hasCellNotation ? voltMatchesAll[0] : Math.min(voltMatchesAll[0], voltMatchesAll[1])) : anode.e0Red;
+            const eCathodeRed = voltMatchesAll.length >= 2 ? (hasCellNotation ? voltMatchesAll[1] : Math.max(voltMatchesAll[0], voltMatchesAll[1])) : cathode.e0Red;
+            e0Cell = voltMatchesAll.length === 1 && /e0|e°|প্রমাণ/i.test(text) ? voltMatchesAll[0] : (eCathodeRed - eAnodeRed);
+            const gcd = (a, b) => b ? gcd(b, a % b) : a;
+            n = nMatch ? parseInt(nMatch[1], 10) : (anode.e * cathode.e) / gcd(anode.e, cathode.e);
+          } else if (voltMatchesAll.length >= 2) {
+            const eMin = Math.min(voltMatchesAll[0], voltMatchesAll[1]);
+            const eMax = Math.max(voltMatchesAll[0], voltMatchesAll[1]);
+            e0Cell = eMax - eMin;
+            n = nMatch ? parseInt(nMatch[1], 10) : 2;
+          } else if (voltMatchesAll.length === 1 && molarMatches.length >= 2) {
+            e0Cell = voltMatchesAll[0];
+            n = nMatch ? parseInt(nMatch[1], 10) : 2;
+          }
+
+          if (e0Cell !== null) {
+            // Check temperature
+            let tempK = 298;
+            let tempLabel = "25°C (298 K)";
+            const cTemp = text.match(/([0-9]+(?:\.[0-9]+)?)\s*°?\s*c(?=$|[^a-z])/i);
+            const kTemp = text.match(/([0-9]+(?:\.[0-9]+)?)\s*k(?=$|[^a-z])/i);
+            if (cTemp) { const tc = parseFloat(cTemp[1]); tempK = tc + 273; tempLabel = `${tc}°C (${tempK} K)`; }
+            else if (kTemp && parseFloat(kTemp[1]) > 200) { tempK = parseFloat(kTemp[1]); tempLabel = `${tempK} K`; }
+
+            const headerInfo = anode && cathode
+              ? `• অ্যানোড (জারণ): ${anode.sym} → ${anode.ion} + ${anode.e}e⁻ [E°(${anode.ion}/${anode.sym}) = ${anode.e0Red >= 0 ? "+" : ""}${anode.e0Red} V]\n• ক্যাথোড (বিজারণ): ${cathode.ion} + ${cathode.e}e⁻ → ${cathode.sym} [E°(${cathode.ion}/${cathode.sym}) = ${cathode.e0Red >= 0 ? "+" : ""}${cathode.e0Red} V]\n• স্থানান্তরিত ইলেকট্রন, n = ${n}`
+              : `• প্রমাণ কোষ বিভব, E°_cell = ${fmtNum(e0Cell, 4)} V\n• স্থানান্তরিত ইলেকট্রন, n = ${n}`;
+
+            if (molarMatches.length >= 2) {
+              const cAnode = molarMatches[0];
+              const cCathode = molarMatches[1];
+              const pAnode = anode ? n / anode.e : 1;
+              const pCathode = cathode ? n / cathode.e : 1;
+              const Q = Math.pow(cAnode, pAnode) / Math.pow(cCathode, pCathode);
+              const factor = Math.abs(tempK - 298) < 1 ? 0.0592 : (2.303 * 8.314 * tempK) / F;
+              const logQ = Math.log10(Q);
+              const eCell = e0Cell - (factor / n) * logQ;
+              return [
+                `🔋 স্বয়ংক্রিয় সমাধান — নার্নস্ট সমীকরণ (E_cell নির্ণয়)`,
+                `প্রদত্ত তথ্য:\n${headerInfo}\n• [অ্যানোড আয়ন] = ${cAnode} M, [ক্যাথোড আয়ন] = ${cCathode} M\n• তাপমাত্রা, T = ${tempLabel}`,
+                `১) প্রমাণ কোষ বিভব:\nE°_cell = E°_cathode − E°_anode = ${fmtNum(e0Cell, 4)} V`,
+                `২) নার্নস্ট সমীকরণ:\nE_cell = E°_cell − (${fmtNum(factor, 4)} / n) × log₁₀([অ্যানোড]${pAnode > 1 ? "^" + pAnode : ""} / [ক্যাথোড]${pCathode > 1 ? "^" + pCathode : ""})\n       = ${fmtNum(e0Cell, 4)} − (${fmtNum(factor, 4)} / ${n}) × log₁₀(${fmtSci(Q)})\n       = ${fmtNum(e0Cell, 4)} − (${fmtNum(factor / n, 4)} × ${fmtNum(logQ, 4)})\n       = ${fmtNum(eCell, 4)} V`,
+                `✅ চূড়ান্ত উত্তর: কোষ বিভব E_cell = ${fmtNum(eCell, 4)} V (${eCell > 0 ? "স্বতঃস্ফূর্ত কোষ বিক্রিয়া" : "স্বতঃস্ফূর্ত নয়"})।`
+              ].join("\n\n");
+            } else {
+              return [
+                `🔋 স্বয়ংক্রিয় সমাধান — প্রমাণ কোষ বিভব (E°_cell)`,
+                `প্রদত্ত তথ্য:\n${headerInfo}`,
+                `সূত্র ও হিসাব:\nE°_cell = E°_ox(অ্যানোড) + E°_red(ক্যাথোড)\n        = E°_red(ক্যাথোড) − E°_red(অ্যানোড)\n        = ${fmtNum(e0Cell, 4)} V`,
+                `✅ চূড়ান্ত উত্তর: প্রমাণ কোষ বিভব E°_cell = ${fmtNum(e0Cell, 4)} V (${e0Cell > 0 ? "কোষ বিক্রিয়াটি স্বতঃস্ফূর্ত" : "স্বতঃস্ফূর্ত নয়"})।`
+              ].join("\n\n");
+            }
+          }
+        }
+
+        // ---- 6. FARADAY'S 1ST LAW & CONCENTRATION CHANGE AFTER ELECTROLYSIS ----
+        const iMatch = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(ma|ampere|amp|অ্যাম্পিয়ার|a)(?=$|[^a-zA-Z])/i)
+          || text.match(/(?:^|[^a-z])i\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*(ma|a)?/i);
+        const tMatch = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(hr|hour|hours|ঘণ্টা|ঘন্টা|min|minute|minutes|মিনিট|sec|second|seconds|সেকেন্ড|s)(?=$|[^a-zA-Z])/i)
+          || text.match(/(?:^|[^a-z])t\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*(hr|min|s)?/i);
+        const wMatch = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(kg|কেজি|gm|gram|grams|গ্রাম|g)(?=$|[^a-zA-Z])/i)
+          || text.match(/(?:^|[^a-z])w\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*(kg|g)?/i);
+        const qMatch = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(coulomb|কুলম্ব|c(?=$|[^a-zA-Z])|faraday|ফ্যারাডে|f(?=$|[^a-zA-Z]))/i);
+        const vMatch = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(ml|মিলি|l|লিটার)(?=$|[^a-zA-Z])/i);
+        const mExplicit = text.match(/(?:^|[^a-z])M\s*=\s*([0-9]+(?:\.[0-9]+)?)/);
+        const eExplicit = text.match(/(?:^|[^a-z])(?:e|n)\s*=\s*([1-6])/);
+
+        let I = null;
+        if (iMatch) {
+          I = parseFloat(iMatch[1]);
+          if (iMatch[2] && iMatch[2].toLowerCase() === "ma") I /= 1000;
+        }
+        let tSec = null, tRawLabel = "";
+        if (tMatch) {
+          const tv = parseFloat(tMatch[1]);
+          const tu = (tMatch[2] || "s").toLowerCase();
+          if (/hr|hour|ঘ/.test(tu)) { tSec = tv * 3600; tRawLabel = `${tv} ঘণ্টা = ${tSec} s`; }
+          else if (/min|মি/.test(tu)) { tSec = tv * 60; tRawLabel = `${tv} মিনিট = ${tSec} s`; }
+          else { tSec = tv; tRawLabel = `${tv} s`; }
+        }
+        let W = null;
+        if (wMatch) {
+          W = parseFloat(wMatch[1]);
+          if (wMatch[2] && /kg|কেজি/i.test(wMatch[2])) W *= 1000;
+        }
+        let Q = null, qLabel = "";
+        if (qMatch && !(iMatch && tMatch)) {
+          const qv = parseFloat(qMatch[1]);
+          const qu = qMatch[2].toLowerCase();
+          // Guard against "25 C" temperature being mistaken for Coulomb
+          const isTempC = /°|তাপমাত্রা|temp/i.test(text.slice(Math.max(0, qMatch.index - 12), qMatch.index + 12));
+          if (!isTempC) {
+            if (/faraday|ফ্যারাডে|^f$/i.test(qu)) { Q = qv * F; qLabel = `${qv} F = ${Q} C`; }
+            else { Q = qv; qLabel = `${qv} C`; }
+          }
+        }
+        if (I !== null && tSec !== null) {
+          Q = I * tSec;
+          qLabel = `${I} A × ${tSec} s = ${fmtNum(Q, 2)} C`;
+        }
+
+        const primaryMetal = metals[0] || null;
+        const Mval = mExplicit ? parseFloat(mExplicit[1]) : (primaryMetal ? primaryMetal.M : null);
+        const evalNum = eExplicit ? parseInt(eExplicit[1], 10) : (primaryMetal ? primaryMetal.e : null);
+        const metalLabel = primaryMetal ? `${primaryMetal.nameBn} (${primaryMetal.sym}, M = ${Mval}, e = ${evalNum})` : (Mval ? `পদার্থ (M = ${Mval}, e = ${evalNum || 2})` : null);
+
+        // 6A: Concentration change after electrolysis
+        if (vMatch && molarMatches.length >= 1 && Q !== null && (evalNum || /ঘনমাত্রা|concentration|মোলারিটি/i.test(text))) {
+          const eUse = evalNum || 2;
+          const vRaw = parseFloat(vMatch[1]);
+          const vL = /ml|মিলি/i.test(vMatch[2]) ? vRaw / 1000 : vRaw;
+          const S0 = molarMatches[0];
+          const nInit = S0 * vL;
+          const nDep = Q / (eUse * F);
+          const nRem = Math.max(0, nInit - nDep);
+          const Snew = nRem / vL;
+          const wDep = Mval ? nDep * Mval : null;
+          return [
+            `🧪 স্বয়ংক্রিয় সমাধান — তড়িৎ বিশ্লেষণের পর পরিবর্তিত ঘনমাত্রা নির্ণয়`,
+            `প্রদত্ত তথ্য:\n• দ্রবণের আয়তন, V = ${vRaw} ${vMatch[2]} = ${fmtNum(vL, 4)} L\n• প্রারম্ভিক ঘনমাত্রা, S₁ = ${S0} M\n• চার্জ, Q = ${qLabel}\n• যোজ্যতা / ইলেকট্রন সংখ্যা, e = ${eUse}${metalLabel ? "\n• তড়িৎ বিশ্লেষ্য: " + metalLabel : ""}`,
+            `ধাপে ধাপে হিসাব:\n১) প্রারম্ভিক মোল সংখ্যা, n₁ = S₁ × V(L) = ${S0} × ${fmtNum(vL, 4)} = ${fmtNum(nInit, 5)} mol\n২) ক্যাথোডে সঞ্চিত মোল সংখ্যা, n_dep = Q / (e × F) = ${fmtNum(Q, 2)} / (${eUse} × 96500) = ${fmtNum(nDep, 5)} mol${wDep !== null ? ` (ভর W = ${fmtNum(wDep, 4)} g)` : ""}\n৩) অবশিষ্ট মোল সংখ্যা, n₂ = n₁ − n_dep = ${fmtNum(nInit, 5)} − ${fmtNum(nDep, 5)} = ${fmtNum(nRem, 5)} mol\n৪) পরিবর্তিত ঘনমাত্রা, S₂ = n₂ / V(L) = ${fmtNum(nRem, 5)} / ${fmtNum(vL, 4)} = ${fmtNum(Snew, 4)} M`,
+            `✅ চূড়ান্ত উত্তর: তড়িৎ বিশ্লেষণের পর দ্রবণের পরিবর্তিত ঘনমাত্রা = ${fmtNum(Snew, 4)} M।`
+          ].join("\n\n");
+        }
+
+        // 6B: Find Mass W, Moles n, Atoms N (given Q or I & t, and metal/M)
+        if (Q !== null && W === null && Mval !== null && evalNum !== null) {
+          const wCalc = (Mval * Q) / (evalNum * F);
+          const nMol = wCalc / Mval;
+          const atoms = nMol * NA;
+          const gasLine = primaryMetal && primaryMetal.isGas ? `\n• STP-তে গ্যাসের আয়তন, V = n × 22.4 L = ${fmtNum(nMol * 22.4, 4)} L` : "";
+          return [
+            `⚡ স্বয়ংক্রিয় সমাধান — ফ্যারাডের ১ম সূত্র (সঞ্চিত ভর ও পরমাণু সংখ্যা)`,
+            `প্রদত্ত তথ্য:\n• পদার্থ: ${metalLabel}\n${I !== null ? `• তড়িৎ প্রবাহ, I = ${I} A\n• সময়, t = ${tRawLabel}\n` : ""}• মোট চার্জ, Q = ${qLabel}\n• ফ্যারাডে ধ্রুবক, F = 96500 C`,
+            `সূত্র:\nW = (M × Q) / (e × F) = (M × I × t) / (e × 96500)`,
+            `ধাপে ধাপে হিসাব:\n• সঞ্চিত ভর, W = (${Mval} × ${fmtNum(Q, 2)}) / (${evalNum} × 96500) = ${fmtNum(wCalc, 4)} g\n• মোল সংখ্যা, n = W / M = ${fmtNum(nMol, 5)} mol\n• সঞ্চিত পরমাণু/অণু সংখ্যা, N = n × N_A = ${fmtNum(nMol, 5)} × 6.022×10²³ = ${fmtSci(atoms)} টি${gasLine}`,
+            `✅ চূড়ান্ত উত্তর: সঞ্চিত ভর = ${fmtNum(wCalc, 4)} g এবং পরমাণু সংখ্যা = ${fmtSci(atoms)} টি।`
+          ].join("\n\n");
+        }
+
+        // 6C: Find Time t (given W, I, and metal/M)
+        if (W !== null && I !== null && tSec === null && Mval !== null && evalNum !== null) {
+          const tCalc = (W * evalNum * F) / (Mval * I);
+          const tMin = tCalc / 60;
+          const tHr = tCalc / 3600;
+          return [
+            `⏱️ স্বয়ংক্রিয় সমাধান — ফ্যারাডের ১ম সূত্র (প্রয়োজনীয় সময় t নির্ণয়)`,
+            `প্রদত্ত তথ্য:\n• পদার্থ: ${metalLabel}\n• সঞ্চিত ভর, W = ${W} g\n• তড়িৎ প্রবাহ, I = ${I} A`,
+            `সূত্র:\nW = (M × I × t) / (e × 96500)\n⇒ t = (W × e × 96500) / (M × I)`,
+            `হিসাব:\nt = (${W} × ${evalNum} × 96500) / (${Mval} × ${I})\n  = ${fmtNum(W * evalNum * F, 2)} / ${fmtNum(Mval * I, 2)}\n  = ${fmtNum(tCalc, 2)} সেকেন্ড = ${fmtNum(tMin, 2)} মিনিট = ${fmtNum(tHr, 3)} ঘণ্টা`,
+            `✅ চূড়ান্ত উত্তর: প্রয়োজনীয় সময় t = ${fmtNum(tCalc, 2)} s (বা ${fmtNum(tMin, 2)} মিনিট)।`
+          ].join("\n\n");
+        }
+
+        // 6D: Find Current I (given W, t, and metal/M)
+        if (W !== null && tSec !== null && I === null && Mval !== null && evalNum !== null) {
+          const iCalc = (W * evalNum * F) / (Mval * tSec);
+          return [
+            `⚡ স্বয়ংক্রিয় সমাধান — ফ্যারাডের ১ম সূত্র (তড়িৎ প্রবাহ I নির্ণয়)`,
+            `প্রদত্ত তথ্য:\n• পদার্থ: ${metalLabel}\n• সঞ্চিত ভর, W = ${W} g\n• সময়, t = ${tRawLabel}`,
+            `সূত্র:\nI = (W × e × 96500) / (M × t)`,
+            `হিসাব:\nI = (${W} × ${evalNum} × 96500) / (${Mval} × ${tSec})\n  = ${fmtNum(W * evalNum * F, 2)} / ${fmtNum(Mval * tSec, 2)}\n  = ${fmtNum(iCalc, 3)} A`,
+            `✅ চূড়ান্ত উত্তর: প্রয়োজনীয় তড়িৎ প্রবাহ I = ${fmtNum(iCalc, 3)} A।`
+          ].join("\n\n");
+        }
+
+        // 6E: Find Charge Q & Faradays (given W and metal/M alone)
+        if (W !== null && I === null && tSec === null && Mval !== null && evalNum !== null && /চার্জ|charge|কুলম্ব|coulomb|ফ্যারাডে|faraday|বিদ্যুৎ|electricity|কত|koto/i.test(text)) {
+          const qCalc = (W * evalNum * F) / Mval;
+          const faradays = qCalc / F;
+          return [
+            `⚡ স্বয়ংক্রিয় সমাধান — প্রয়োজনীয় চার্জ (Q) ও ফ্যারাডে নির্ণয়`,
+            `প্রদত্ত তথ্য:\n• পদার্থ: ${metalLabel}\n• সঞ্চিত ভর, W = ${W} g`,
+            `সূত্র:\nQ = (W × e × 96500) / M`,
+            `হিসাব:\nQ = (${W} × ${evalNum} × 96500) / ${Mval} = ${fmtNum(qCalc, 2)} C\nফ্যারাডে সংখ্যা = Q / 96500 = ${fmtNum(faradays, 4)} F`,
+            `✅ চূড়ান্ত উত্তর: প্রয়োজনীয় চার্জ = ${fmtNum(qCalc, 2)} C (বা ${fmtNum(faradays, 4)} ফ্যারাডে)।`
+          ].join("\n\n");
+        }
+
+        return null;
+      }
+      // ==================== END STEP 1 SOLVER ====================
+
+
+      // ==================== STEP 2: AUTO-LEARNING & SELF-GROWING KB ====================
+      function saveToLearnedKb(question, answer, source) {
+        const qClean = String(question || "").trim();
+        const aClean = String(answer || "").trim();
+        if (qClean.length < 3 || aClean.length < 20) return { saved: false };
+        if (aClean.includes("অফলাইন নোটব্যাংকে মেলেনি") || aClean.startsWith("⚠️ লাইভ AI সংযোগ ব্যর্থ")) {
+          return { saved: false };
+        }
+        const { clean, expanded } = expandQueryTerms(qClean);
+        const qNorm = bnToEnDigits(clean).toLowerCase().trim();
+        if (!qNorm) return { saved: false };
+
+        const existingIdx = learnedKb.findIndex(item => item.qNorm === qNorm);
+        const entry = {
+          id: existingIdx !== -1 ? learnedKb[existingIdx].id : ("lkb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+          q: qClean,
+          qNorm,
+          tokens: expanded.slice(0, 24),
+          a: aClean.slice(0, 3500),
+          source: source || "live-ai",
+          createdAt: new Date().toISOString()
+        };
+
+        const isUpdate = existingIdx !== -1;
+        if (isUpdate) learnedKb.splice(existingIdx, 1);
+        learnedKb.unshift(entry);
+        if (learnedKb.length > 200) learnedKb = learnedKb.slice(0, 200);
+        safeSet(STORE_KEYS.learnedKb, learnedKb);
+        if (typeof renderLearnedKb === "function") renderLearnedKb();
+        return { saved: true, isUpdate, count: learnedKb.length, entry };
+      }
+
+      function searchLearnedKb(rawQuery) {
+        if (!Array.isArray(learnedKb) || !learnedKb.length) return null;
+        const { clean, baseTokens, expanded } = expandQueryTerms(rawQuery);
+        const qNorm = bnToEnDigits(clean).toLowerCase().trim();
+        if (!qNorm) return null;
+
+        let best = null, bestScore = 0;
+        for (const item of learnedKb) {
+          if (!item || !item.qNorm || !item.a) continue;
+          if (item.qNorm === qNorm) {
+            return { item, score: 100 };
+          }
+          let score = 0;
+          if (qNorm.length >= 6 && (item.qNorm.includes(qNorm) || qNorm.includes(item.qNorm))) {
+            score += 22;
+          }
+          const itemTokens = new Set((item.tokens || []).concat(item.qNorm.split(" ")));
+          const qTokens = baseTokens.length ? baseTokens : expanded;
+          let hits = 0;
+          for (const tk of qTokens) {
+            if (tk.length >= 2 && itemTokens.has(tk)) hits++;
+          }
+          if (qTokens.length > 0 && hits > 0) {
+            const ratio = hits / qTokens.length;
+            if (hits >= 2 && ratio >= 0.6) score += Math.round(ratio * 20) + hits * 2;
+            else if (qTokens.length === 1 && hits === 1 && qTokens[0].length >= 5) score += 14;
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            best = item;
+          }
+        }
+        return best && bestScore >= 14 ? { item: best, score: bestScore } : null;
+      }
+      // ==================== END STEP 2 AUTO-LEARNING ====================
 
       function answerQuery(rawQuery) {
         const q = rawQuery.trim().toLowerCase();
@@ -2989,34 +4840,56 @@
           }
         }
 
+        // 2. Check built-in Unseen Electrochemistry Math & Concept Solver
+        const mathSolution = solveUnseenChemMath(rawQuery);
+        if (mathSolution) {
+          return mathSolution;
+        }
+
+        // 2.5 Check Direct Hazari Sir Textbook Concept Engine (Zero-Flaw Typo-Tolerant Match)
+        const directConcept = matchTextbookConcept(rawQuery);
+        if (directConcept) {
+          return directConcept;
+        }
+
+        // 3. Check AI's Auto-Learned Self-Growing Knowledge Base
+        const learnedHit = searchLearnedKb(rawQuery);
+        if (learnedHit && learnedHit.item) {
+          const srcTag = learnedHit.item.source === "live-ai" ? "🌐 লাইভ AI" : "🧮 অটো-সলভার";
+          return `🧠 AI-এর শেখা মেমোরি থেকে উত্তর (${srcTag}):\n\n${learnedHit.item.a}`;
+        }
+
         const { clean, baseTokens, expanded } = expandQueryTerms(rawQuery);
         const searchTerms = expanded.length ? expanded : [clean];
         const wantsMath = /math|cq|solve|নির্ণয়|অঙ্ক|সৃজনশীল|ম্যাথ|গ\)|ঘ\)/.test(clean);
+        const termWeight = (tk) => GENERIC_CHEM_WORDS.has(tk) ? 0.35 : 1.0;
 
-        // Score SQ_DATA
+        // Score SQ_DATA (with generic-word down-weighting)
         let bestSq = null, bestSqScore = 0;
         SQ_DATA.forEach(s => {
           const hay = (s.q + " " + s.topic + " " + s.a).toLowerCase();
           let score = 0;
-          if (clean.length >= 3 && hay.includes(clean)) score += 10;
+          if (clean.length >= 3 && hay.includes(clean)) score += 12;
           searchTerms.forEach(tk => {
-            if (s.q.toLowerCase().includes(tk)) score += 7;
-            else if (hay.includes(tk)) score += 2.5;
+            const w = termWeight(tk);
+            if (s.q.toLowerCase().includes(tk)) score += 7 * w;
+            else if (hay.includes(tk)) score += 2.5 * w;
           });
           if (score > bestSqScore) { bestSqScore = score; bestSq = s; }
         });
 
-        // Score CHAPTER_TOPICS sections
+        // Score CHAPTER_TOPICS sections (with generic-word down-weighting)
         let bestSec = null, bestSecScore = 0;
         TOPICS.forEach(t => {
           (t.sections || []).forEach(sec => {
             const tblText = sec.table && sec.table.rows ? sec.table.rows.map(r => r.join(" ")).join(" ") : "";
             const hay = [t.title, t.enTitle, t.summary, sec.heading, ...(sec.points || []), ...(sec.formulas || []), tblText].join(" ").toLowerCase();
             let score = 0;
-            if (clean.length >= 3 && hay.includes(clean)) score += 10;
+            if (clean.length >= 3 && hay.includes(clean)) score += 12;
             searchTerms.forEach(tk => {
-              if ((sec.heading + " " + t.title + " " + (t.enTitle || "")).toLowerCase().includes(tk)) score += 5;
-              else if (hay.includes(tk)) score += 2.5;
+              const w = termWeight(tk);
+              if ((sec.heading + " " + t.title + " " + (t.enTitle || "")).toLowerCase().includes(tk)) score += 5.5 * w;
+              else if (hay.includes(tk)) score += 2.5 * w;
             });
             if (score > bestSecScore) { bestSecScore = score; bestSec = { t, sec }; }
           });
@@ -3048,9 +4921,14 @@
         });
         matchedMcqs.sort((a, b) => b.score - a.score);
 
-        // Pick best rich answer
+        // Pick best rich answer (complete — zero mid-sentence truncation)
         if (wantsMath && bestCq && bestCqScore >= 6) {
-          return `📄 বোর্ড সৃজনশীল সমাধান (${bestCq.board}) — ${bestCq.title}\n\nউদ্দীপক: ${stripHtml(bestCq.stem)}\n\n${bestCq.gaQ}\n${stripHtml(bestCq.gaA).slice(0, 550)}`;
+          return [
+            `📄 বোর্ড সৃজনশীল সমাধান (${bestCq.board}) — ${bestCq.title}`,
+            `উদ্দীপক: ${stripHtml(bestCq.stem)}`,
+            `${bestCq.gaQ}\n${stripHtml(bestCq.gaA)}`,
+            `${bestCq.ghaQ}\n${stripHtml(bestCq.ghaA)}`
+          ].join("\n\n");
         }
 
         const outParts = [];
@@ -3058,19 +4936,18 @@
           const { t, sec } = bestSec;
           outParts.push(`📘 ${t.title} — ${sec.heading}`);
           if (sec.formulas && sec.formulas.length) {
-            outParts.push("মূল সূত্র:\n" + sec.formulas.slice(0, 4).map(f => "• " + stripHtml(f)).join("\n"));
+            outParts.push("মূল সূত্র:\n" + sec.formulas.map(f => "• " + stripHtml(f)).join("\n"));
           }
           if (sec.points && sec.points.length) {
-            // Prioritize points that match the query terms
             const scoredPts = sec.points.map(p => {
               const pl = p.toLowerCase();
               const hits = searchTerms.reduce((acc, tk) => acc + (pl.includes(tk) ? 1 : 0), 0);
               return { p, hits };
             }).sort((a, b) => b.hits - a.hits);
-            outParts.push("বিস্তারিত তথ্য:\n" + scoredPts.slice(0, 4).map(x => "• " + stripHtml(x.p)).join("\n"));
+            outParts.push("বিস্তারিত তথ্য:\n" + scoredPts.map(x => "• " + stripHtml(x.p)).join("\n"));
           }
-          if (sec.table && sec.table.rows && sec.table.rows.length && (!sec.points || !sec.points.length)) {
-            outParts.push("সারসংক্ষেপ:\n" + sec.table.rows.slice(0, 4).map(r => "• " + r.map(stripHtml).join(" — ")).join("\n"));
+          if (sec.table && sec.table.rows && sec.table.rows.length) {
+            outParts.push("সারণি / সারসংক্ষেপ:\n" + sec.table.rows.map(r => "• " + r.map(stripHtml).join(" — ")).join("\n"));
           }
           if (bestSq && bestSqScore >= 5) {
             outParts.push(`📝 সম্পর্কিত বোর্ড প্রশ্ন: ${bestSq.q}\nউত্তর: ${bestSq.a}`);
@@ -3119,6 +4996,119 @@
             safeSet(STORE_KEYS.customNotes, customNotes);
             renderSavedNotes();
             showToast("নোট মুছে ফেলা হয়েছে");
+          });
+        });
+      }
+
+
+      let clearLearnedConfirmTimer = null;
+      function renderLearnedKb() {
+        const countEl = document.getElementById("learnedKbCount");
+        const box = document.getElementById("learnedKbList");
+        if (countEl) countEl.textContent = String(learnedKb.length);
+        if (!box) return;
+
+        const searchEl = document.getElementById("learnedKbSearch");
+        const filterQ = searchEl ? searchEl.value.trim().toLowerCase() : "";
+        const filtered = learnedKb.filter(item =>
+          !filterQ || (item.q || "").toLowerCase().includes(filterQ) || (item.a || "").toLowerCase().includes(filterQ)
+        );
+
+        if (!filtered.length) {
+          box.innerHTML = `<div style="color:var(--text-3);font-size:0.82rem">${learnedKb.length ? "কোনো মিল পাওয়া যায়নি।" : "এখনো কোনো নতুন প্রশ্ন অটো-সেভ হয়নি। চ্যাটে অজানা অঙ্ক বা লাইভ AI প্রশ্ন করলে নিজে থেকেই এখানে জমা হবে!"}</div>`;
+          return;
+        }
+
+        box.innerHTML = filtered.map(item => {
+          const isLive = item.source === "live-ai";
+          const dt = item.createdAt ? new Date(item.createdAt).toLocaleDateString("bn-BD") : "";
+          const preview = item.a.length > 180 ? item.a.slice(0, Math.max(120, item.a.slice(0, 180).lastIndexOf(" "))).trim() + "…" : item.a;
+          return `
+            <div class="learned-kb-item" data-lkb-id="${escapeHtml(item.id)}">
+              <div class="learned-kb-meta">
+                <span class="learned-src-pill ${isLive ? "live" : ""}">${isLive ? "🌐 লাইভ AI" : "🧮 অটো-সলভার"}</span>
+                <span>${escapeHtml(dt)}</span>
+              </div>
+              <div style="color:var(--gold);font-weight:700;font-size:0.85rem">প্রশ্ন: ${escapeHtml(item.q)}</div>
+              <div class="lkb-ans-view" style="color:var(--text-2);font-size:0.8rem;white-space:pre-line;line-height:1.45">${escapeHtml(preview)}</div>
+              <div class="learned-kb-actions">
+                <button type="button" class="learned-mini-btn" data-lkb-view="${escapeHtml(item.id)}">💬 চ্যাটে দেখুন</button>
+                <button type="button" class="chat-bank-btn" data-lkb-bank="sq" data-lkb-id="${escapeHtml(item.id)}">+ SQ</button>
+                <button type="button" class="chat-bank-btn" data-lkb-bank="cq" data-lkb-id="${escapeHtml(item.id)}">+ CQ</button>
+                <button type="button" class="learned-mini-btn" data-lkb-edit="${escapeHtml(item.id)}">✏️ এডিট</button>
+                <button type="button" class="del-note-btn" data-lkb-del="${escapeHtml(item.id)}">মুছুন</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        box.querySelectorAll("[data-lkb-view]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.lkbView;
+            const item = learnedKb.find(x => x.id === id);
+            if (!item) return;
+            const qaTab = document.querySelector('.ai-tab-btn[data-ai-tab="qa"]');
+            if (qaTab) qaTab.click();
+            appendChat("user", item.q);
+            appendChat("bot", `🧠 AI-এর শেখা মেমোরি:\n\n${item.a}`);
+          });
+        });
+
+        box.querySelectorAll("[data-lkb-edit]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.lkbEdit;
+            const item = learnedKb.find(x => x.id === id);
+            const card = btn.closest(".learned-kb-item");
+            if (!item || !card || card.querySelector(".lkb-edit-area")) return;
+            const viewEl = card.querySelector(".lkb-ans-view");
+            const wrap = document.createElement("div");
+            wrap.className = "lkb-edit-area";
+            wrap.style.cssText = "display:flex;flex-direction:column;gap:6px;margin-top:4px";
+            wrap.innerHTML = `
+              <textarea class="ai-textarea" rows="4" style="font-size:0.82rem">${escapeHtml(item.a)}</textarea>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="primary-btn lkb-save-edit" style="padding:5px 10px;font-size:0.78rem">💾 সেভ</button>
+                <button type="button" class="secondary-btn lkb-cancel-edit" style="padding:5px 10px;font-size:0.78rem">বাতিল</button>
+              </div>
+            `;
+            if (viewEl) viewEl.style.display = "none";
+            card.appendChild(wrap);
+            wrap.querySelector(".lkb-cancel-edit").addEventListener("click", () => {
+              wrap.remove();
+              if (viewEl) viewEl.style.display = "";
+            });
+            wrap.querySelector(".lkb-save-edit").addEventListener("click", () => {
+              const newVal = wrap.querySelector("textarea").value.trim();
+              if (!newVal) return;
+              item.a = newVal;
+              safeSet(STORE_KEYS.learnedKb, learnedKb);
+              renderLearnedKb();
+              showToast("শেখা উত্তর আপডেট হয়েছে ✅");
+            });
+          });
+        });
+
+        box.querySelectorAll("[data-lkb-bank]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const bt = btn.dataset.lkbBank;
+            const id = btn.dataset.lkbId;
+            const item = learnedKb.find(x => x.id === id);
+            if (!item) return;
+            const res = addQuestionToLiveBank(bt, buildBankItemFromQA(bt, item.q, item.a, item.source === "live-ai" ? "🌐 লাইভ AI" : "🧮 অটো-সলভার"));
+            btn.classList.add("added");
+            btn.disabled = true;
+            btn.textContent = res.duplicate ? `✓ আছে` : `✓ যুক্ত`;
+            showToast(res.duplicate ? `প্রশ্নটি ইতিমধ্যেই ${bt.toUpperCase()} ব্যাংকে আছে` : `✅ লাইভ ${bt.toUpperCase()} ব্যাংকে যোগ হয়েছে! (মোট ${res.total}টি)`);
+          });
+        });
+
+        box.querySelectorAll("[data-lkb-del]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.lkbDel;
+            learnedKb = learnedKb.filter(x => x.id !== id);
+            safeSet(STORE_KEYS.learnedKb, learnedKb);
+            renderLearnedKb();
+            showToast("শেখা প্রশ্ন মুছে ফেলা হয়েছে");
           });
         });
       }
@@ -3636,19 +5626,76 @@
           if (!resp.ok || data.error) {
             throw new Error((data && data.error && data.error.message) || "Gemini API error");
           }
-          const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
-            ? data.candidates[0].content.parts.map(p => p.text || "").join("\n").trim()
+          const cand = data && data.candidates && data.candidates[0];
+          let text = cand && cand.content && cand.content.parts
+            ? cand.content.parts.map(p => p.text || "").join("\n").trim()
             : "";
+          // Append grounded Google Search citations when available
+          const chunks = cand && cand.groundingMetadata && Array.isArray(cand.groundingMetadata.groundingChunks)
+            ? cand.groundingMetadata.groundingChunks.filter(c => c && c.web && c.web.uri).slice(0, 3)
+            : [];
+          if (text && chunks.length) {
+            const citeLines = chunks.map(c => `• ${c.web.title || "Web Source"} (${c.web.uri})`).join("\n");
+            text += `\n\n🌐 অনলাইন যাচাইকৃত উৎস (Google Search):\n${citeLines}`;
+          }
           return text || null;
+        }
+
+        function attachOnlineSearchHelper(botBubble, userText, isFallback) {
+          if (!botBubble) return;
+          const bar = document.createElement("div");
+          bar.className = "chat-learned-pill";
+          bar.style.marginTop = "8px";
+          const qEnc = encodeURIComponent(userText + " HSC Chemistry Electrochemistry");
+          bar.innerHTML = `${isFallback ? `<span>🌐 বইয়ের বাইরের প্রশ্ন? এক ক্লিকে খুঁজুন:</span>` : `<span>🌐 আরও বিস্তারিত চান?</span>`}<a href="https://www.google.com/search?q=${qEnc}" target="_blank" rel="noopener noreferrer" class="chat-bank-btn" style="text-decoration:none">🔎 Google-এ খুঁজুন</a><button type="button" class="chat-bank-btn" data-focus-livekey="1">⚡ লাইভ AI চালু</button>`;
+          const focusBtn = bar.querySelector("[data-focus-livekey]");
+          if (focusBtn) {
+            focusBtn.addEventListener("click", () => {
+              const inp = document.getElementById("liveAiKeyInput");
+              if (inp) {
+                inp.scrollIntoView({ behavior: "smooth", block: "center" });
+                inp.focus();
+                showToast("উপরে আপনার ফ্রি Gemini API Key দিয়ে 'সেভ' করলে Google Search সহ লাইভ AI চালু হবে!");
+              }
+            });
+          }
+          botBubble.appendChild(bar);
         }
 
         async function handleAiQuestion(userText) {
           appendChat("user", userText);
+          const mathAutoSol = solveUnseenChemMath(userText);
+          const directConcept = matchTextbookConcept(userText);
           const offlineAns = answerQuery(userText);
+          const isFallback = offlineAns.includes("অফলাইন নোটব্যাংকে মেলেনি");
           const apiKey = getSharedGeminiKey();
 
           if (!apiKey) {
             appendChat("bot", offlineAns);
+            const logEl = document.getElementById("aiChatLog");
+            const lastBot = logEl ? logEl.lastElementChild : null;
+            if (mathAutoSol) {
+              const savedRes = saveToLearnedKb(userText, mathAutoSol, "math");
+              if (savedRes && savedRes.saved && lastBot) {
+                const pill = document.createElement("div");
+                pill.className = "chat-learned-pill";
+                pill.innerHTML = `<span>🧠 AI মেমোরিতে সেভ (${savedRes.count}টি)</span><button type="button" class="chat-bank-btn" data-promote="sq">+ SQ ব্যাংকে</button><button type="button" class="chat-bank-btn" data-promote="cq">+ CQ ব্যাংকে</button>`;
+                pill.querySelectorAll("[data-promote]").forEach(pb => {
+                  pb.addEventListener("click", () => {
+                    const bt = pb.dataset.promote;
+                    const res = addQuestionToLiveBank(bt, buildBankItemFromQA(bt, userText, mathAutoSol, "AI অটো-সলভার"));
+                    pb.classList.add("added");
+                    pb.disabled = true;
+                    pb.textContent = res.duplicate ? `✓ ${bt.toUpperCase()}-তে আছে` : `✓ ${bt.toUpperCase()} যোগ হয়েছে`;
+                    showToast(res.duplicate ? `প্রশ্নটি ইতিমধ্যেই ${bt.toUpperCase()} ব্যাংকে আছে` : `✅ লাইভ ${bt.toUpperCase()} ব্যাংকে যোগ হয়েছে! (মোট ${res.total}টি)`);
+                  });
+                });
+                lastBot.appendChild(pill);
+              }
+            }
+            if (isFallback || !mathAutoSol) {
+              attachOnlineSearchHelper(lastBot, userText, isFallback);
+            }
             speakBangla(offlineAns);
             return;
           }
@@ -3657,29 +5704,50 @@
           const log = document.getElementById("aiChatLog");
           const typingDiv = document.createElement("div");
           typingDiv.className = "chat-msg bot";
-          typingDiv.textContent = "🌐 লাইভ AI উত্তর তৈরি করছে...";
+          typingDiv.textContent = "🌐 লাইভ AI (হাজারী স্যার পাঠ্যবই + Google Search) উত্তর তৈরি করছে...";
           log.appendChild(typingDiv);
           log.scrollTop = log.scrollHeight;
 
           try {
             const historySnippet = aiChatHistory.slice(-6).map(h => `${h.role === "user" ? "শিক্ষার্থী" : "শিক্ষক"}: ${h.text}`).join("\n");
-            const useSearch = !!(document.getElementById("liveAiWebSearchToggle") && document.getElementById("liveAiWebSearchToggle").checked);
-            const fullPrompt = `তুমি 'ERC-YAN শিক্ষক AI' — বাংলাদেশের HSC রসায়ন ২য় পত্র, অধ্যায় ৪ (তড়িৎ রসায়ন / Electrochemistry)-এর একজন অভিজ্ঞ বোর্ড ও মেডিকেল শিক্ষক।
-শিক্ষার্থী বাংলা, English বা Banglish যে ভাষাতেই প্রশ্ন করুক না কেন, তুমি পরিষ্কার, সহজ ও বোর্ড-মানসম্মত বাংলায় (প্রয়োজনীয় ইংরেজি বৈজ্ঞানিক পরিভাষা ও সূত্রসহ) উত্তর দাও।
+            const toggleEl = document.getElementById("liveAiWebSearchToggle");
+            const useSearch = toggleEl ? toggleEl.checked : true;
+            const ctxBlocks = [];
+            if (mathAutoSol) ctxBlocks.push("【যাচাইকৃত অটো-সলভার গণনা — সংখ্যাসূচক মান অপরিবর্তিত রাখো】\n" + mathAutoSol);
+            if (directConcept && directConcept !== offlineAns) ctxBlocks.push("【হাজারী স্যার পাঠ্যবই মূল ধারণা】\n" + directConcept);
+            if (!isFallback) ctxBlocks.push("【অ্যাপের পাঠ্যবই ও প্রশ্নব্যাংক তথ্য】\n" + offlineAns.slice(0, 2200));
 
-অ্যাপের নোটব্যাংক থেকে প্রাসঙ্গিক তথ্য (যদি থাকে):
-${offlineAns.slice(0, 1200)}
+            const fullPrompt = `তুমি 'ERC-YAN শিক্ষক AI' — বাংলাদেশের HSC রসায়ন ২য় পত্র, অধ্যায় ৪ (তড়িৎ রসায়ন / Electrochemistry, হাজারী ও নাগ স্যার NCTB পাঠ্যবই)-এর একজন অভিজ্ঞ বোর্ড ও মেডিকেল শিক্ষক।
+শিক্ষার্থী বাংলা, English বা Banglish যে ভাষাতেই প্রশ্ন করুক না কেন, তুমি নিখুঁত, সহজ ও বোর্ড-মানসম্মত বাংলায় (প্রয়োজনীয় ইংরেজি বৈজ্ঞানিক পরিভাষা, বিক্রিয়া ও সূত্রসহ) উত্তর দাও।
 
-${historySnippet ? "আগের কথোপকথন:\n" + historySnippet + "\n\n" : ""}শিক্ষার্থীর বর্তমান প্রশ্ন: ${userText}
+${ctxBlocks.length ? ctxBlocks.join("\n\n") + "\n\n" : ""}${historySnippet ? "আগের কথোপকথন:\n" + historySnippet + "\n\n" : ""}শিক্ষার্থীর বর্তমান প্রশ্ন: ${userText}
 
 নির্দেশনা:
-- সরাসরি মূল উত্তর, বিক্রিয়া ও সূত্র দাও।
-- গাণিতিক প্রশ্ন হলে ধাপে ধাপে সমাধান দেখাও।
-- অযথা লম্বা ভূমিকা না লিখে স্পষ্টভাবে বোঝাও।`;
+- প্রদত্ত হাজারী স্যার পাঠ্যবই ও যাচাইকৃত গাণিতিক তথ্যের সাথে ১০০% সামঞ্জস্য রেখে উত্তর দাও।
+- যদি প্রশ্নটি পাঠ্যবইয়ের বাইরের, অতিরিক্ত বা সাম্প্রতিক তথ্য সম্পর্কিত হয়, তবে Google Search ব্যবহার করে নির্ভরযোগ্য উত্তর দাও।
+- গাণিতিক প্রশ্ন হলে ধাপে ধাপে সূত্র, মান ও এককসহ সমাধান দেখাও।
+- অযথা লম্বা ভূমিকা না লিখে সরাসরি মূল উত্তর দাও।`;
 
             const liveReply = await callGeminiLive(fullPrompt, useSearch, null);
             if (liveReply) {
               typingDiv.textContent = liveReply;
+              const savedRes = saveToLearnedKb(userText, liveReply, "live-ai");
+              if (savedRes && savedRes.saved) {
+                const pill = document.createElement("div");
+                pill.className = "chat-learned-pill";
+                pill.innerHTML = `<span>🧠 AI মেমোরিতে সেভ (${savedRes.count}টি)</span><button type="button" class="chat-bank-btn" data-promote="sq">+ SQ ব্যাংকে</button><button type="button" class="chat-bank-btn" data-promote="cq">+ CQ ব্যাংকে</button>`;
+                pill.querySelectorAll("[data-promote]").forEach(pb => {
+                  pb.addEventListener("click", () => {
+                    const bt = pb.dataset.promote;
+                    const res = addQuestionToLiveBank(bt, buildBankItemFromQA(bt, userText, liveReply, "🌐 লাইভ AI"));
+                    pb.classList.add("added");
+                    pb.disabled = true;
+                    pb.textContent = res.duplicate ? `✓ ${bt.toUpperCase()}-তে আছে` : `✓ ${bt.toUpperCase()} যোগ হয়েছে`;
+                    showToast(res.duplicate ? `প্রশ্নটি ইতিমধ্যেই ${bt.toUpperCase()} ব্যাংকে আছে` : `✅ লাইভ ${bt.toUpperCase()} ব্যাংকে যোগ হয়েছে! (মোট ${res.total}টি)`);
+                  });
+                });
+                typingDiv.appendChild(pill);
+              }
               aiChatHistory.push({ role: "user", text: userText });
               aiChatHistory.push({ role: "bot", text: liveReply.slice(0, 600) });
               if (aiChatHistory.length > 10) aiChatHistory = aiChatHistory.slice(-10);
@@ -3712,7 +5780,7 @@ ${historySnippet ? "আগের কথোপকথন:\n" + historySnippet + "\
           handleAiQuestion(q);
         });
 
-        // Checker Topic Dropdown (All 34 SQs + All 30 CQs)
+        // Checker Topic Dropdown (All SQs + All CQs)
         const checkerSel = document.getElementById("checkerTopicSel");
         const checkerBank = [];
         const sqGroupOpts = [];
@@ -4262,6 +6330,7 @@ ${historySnippet ? "আগের কথোপকথন:\n" + historySnippet + "\
         }
 
         let lastGeneratedText = "";
+        let lastGeneratedMeta = { type: "cq", topicLabel: "AI সংযোজিত" };
         document.getElementById("runGenBtn").addEventListener("click", async () => {
           const type = document.getElementById("genTypeSel").value;
           const level = document.getElementById("genLevelSel").value;
@@ -4276,8 +6345,11 @@ ${historySnippet ? "আগের কথোপকথন:\n" + historySnippet + "\
           if (!apiKey) {
             const offlineText = generateOfflineCustomQuestion(type, topicKey, level);
             lastGeneratedText = offlineText;
+            lastGeneratedMeta = { type, topicLabel };
             outBox.innerHTML = `<div class="check-result-box" style="white-space:pre-line;line-height:1.65;font-size:0.83rem">${escapeHtml(offlineText)}</div>`;
             copyBtn.style.display = "inline-block";
+            const addBankBtn1 = document.getElementById("addGenToBankBtn");
+            if (addBankBtn1) { addBankBtn1.style.display = "inline-block"; addBankBtn1.disabled = false; addBankBtn1.textContent = `➕ ${type.toUpperCase()} ব্যাংকে যোগ`; }
             showToast("✨ অফলাইন জেনারেটর দিয়ে নতুন অনুরূপ প্রশ্ন তৈরি হয়েছে!");
             return;
           }
@@ -4306,14 +6378,20 @@ ${customNote ? "• শিক্ষার্থীর বিশেষ নির�
             const liveOut = await callGeminiLive(genPrompt, false, null);
             const finalTxt = liveOut || generateOfflineCustomQuestion(type, topicKey, level);
             lastGeneratedText = finalTxt;
+            lastGeneratedMeta = { type, topicLabel };
             outBox.innerHTML = `<div class="check-result-box" style="border-color:var(--gold);white-space:pre-line;line-height:1.65;font-size:0.83rem">${escapeHtml(finalTxt)}</div>`;
             copyBtn.style.display = "inline-block";
+            const addBankBtn2 = document.getElementById("addGenToBankBtn");
+            if (addBankBtn2) { addBankBtn2.style.display = "inline-block"; addBankBtn2.disabled = false; addBankBtn2.textContent = `➕ ${type.toUpperCase()} ব্যাংকে যোগ`; }
             showToast("✨ লাইভ AI নতুন কাস্টম প্রশ্ন তৈরি করেছে!");
           } catch (err) {
             const fallback = generateOfflineCustomQuestion(type, topicKey, level);
             lastGeneratedText = fallback;
+            lastGeneratedMeta = { type, topicLabel };
             outBox.innerHTML = `<div class="check-result-box" style="white-space:pre-line;line-height:1.65;font-size:0.83rem"><div style="color:var(--gold);margin-bottom:6px">⚠️ লাইভ AI ব্যস্ত — অফলাইন জেনারেটর দিয়ে তৈরি করা হয়েছে:</div>${escapeHtml(fallback)}</div>`;
             copyBtn.style.display = "inline-block";
+            const addBankBtn3 = document.getElementById("addGenToBankBtn");
+            if (addBankBtn3) { addBankBtn3.style.display = "inline-block"; addBankBtn3.disabled = false; addBankBtn3.textContent = `➕ ${type.toUpperCase()} ব্যাংকে যোগ`; }
           } finally {
             btn.disabled = false;
             btn.textContent = "✨ নতুন অনুরূপ প্রশ্ন তৈরি করুন";
@@ -4348,6 +6426,73 @@ ${customNote ? "• শিক্ষার্থীর বিশেষ নির�
         });
 
         renderSavedNotes();
+        renderLearnedKb();
+        refreshAllBankCountsAndViews();
+
+        const addGenToBankBtn = document.getElementById("addGenToBankBtn");
+        if (addGenToBankBtn) {
+          addGenToBankBtn.addEventListener("click", () => {
+            if (!lastGeneratedText) return;
+            const bt = lastGeneratedMeta.type || "cq";
+            const item = buildBankItemFromQA(bt, lastGeneratedMeta.topicLabel + " — কাস্টম প্রশ্ন", lastGeneratedText, lastGeneratedMeta.topicLabel);
+            const res = addQuestionToLiveBank(bt, item);
+            addGenToBankBtn.disabled = true;
+            addGenToBankBtn.textContent = res.duplicate ? `✓ ইতিমধ্যেই আছে` : `✅ ${bt.toUpperCase()} যুক্ত`;
+            showToast(res.duplicate ? `প্রশ্নটি ইতিমধ্যেই ${bt.toUpperCase()} ব্যাংকে আছে` : `✅ লাইভ ${bt.toUpperCase()} ব্যাংকে যোগ হয়েছে! (মোট ${res.total}টি)`);
+          });
+        }
+
+        const expBtn = document.getElementById("exportAiKbBtn");
+        const impBtn = document.getElementById("importAiKbBtn");
+        const impFile = document.getElementById("importAiKbFile");
+        const ownExpBtn = document.getElementById("ownerExportAiBtn");
+        const ownImpBtn = document.getElementById("ownerImportAiBtn");
+
+        if (expBtn) expBtn.addEventListener("click", exportAiGrowthJson);
+        if (ownExpBtn) ownExpBtn.addEventListener("click", exportAiGrowthJson);
+        if (impBtn && impFile) impBtn.addEventListener("click", () => impFile.click());
+        if (ownImpBtn && impFile) ownImpBtn.addEventListener("click", () => impFile.click());
+        if (impFile) {
+          impFile.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              importAiGrowthJson(String(reader.result || ""));
+              impFile.value = "";
+            };
+            reader.readAsText(file, "utf-8");
+          });
+        }
+
+        const lkbSearch = document.getElementById("learnedKbSearch");
+        if (lkbSearch) lkbSearch.addEventListener("input", renderLearnedKb);
+
+        const clearLkbBtn = document.getElementById("clearLearnedKbBtn");
+        if (clearLkbBtn) {
+          clearLkbBtn.addEventListener("click", () => {
+            if (!learnedKb.length) {
+              showToast("মুছার মতো কোনো শেখা প্রশ্ন নেই");
+              return;
+            }
+            if (clearLkbBtn.dataset.armed === "1") {
+              clearLkbBtn.dataset.armed = "0";
+              clearLkbBtn.textContent = "সব মুছুন";
+              if (clearLearnedConfirmTimer) clearTimeout(clearLearnedConfirmTimer);
+              learnedKb = [];
+              safeSet(STORE_KEYS.learnedKb, learnedKb);
+              renderLearnedKb();
+              showToast("AI-এর সব শেখা মেমোরি মুছে ফেলা হয়েছে");
+            } else {
+              clearLkbBtn.dataset.armed = "1";
+              clearLkbBtn.textContent = "নিশ্চিত করুন?";
+              clearLearnedConfirmTimer = setTimeout(() => {
+                clearLkbBtn.dataset.armed = "0";
+                clearLkbBtn.textContent = "সব মুছুন";
+              }, 3500);
+            }
+          });
+        }
       }
 
       // ============================================================

@@ -141,19 +141,19 @@
           </div>
           <div class="ctrl-row">
             <div class="ctrl-group">
-              <label>[${mA.ion}] ঘনমাত্রা: <strong id="valConcA">${state.concAnode} M</strong></label>
-              <input type="range" id="labConcA" min="0.01" max="2.0" step="0.05" value="${state.concAnode}">
+              <label>[${mA.ion}] ঘনমাত্রা: <strong id="valConcA">${state.concAnode.toFixed(2)} M</strong></label>
+              <input type="range" id="labConcA" class="smooth-slider" min="0.01" max="2.00" step="0.01" value="${state.concAnode}">
             </div>
             <div class="ctrl-group">
-              <label>[${mC.ion}] ঘনমাত্রা: <strong id="valConcC">${state.concCathode} M</strong></label>
-              <input type="range" id="labConcC" min="0.01" max="2.0" step="0.05" value="${state.concCathode}">
+              <label>[${mC.ion}] ঘনমাত্রা: <strong id="valConcC">${state.concCathode.toFixed(2)} M</strong></label>
+              <input type="range" id="labConcC" class="smooth-slider" min="0.01" max="2.00" step="0.01" value="${state.concCathode}">
             </div>
           </div>
           <div class="lab-readout-cards">
-            <div class="readout-pill gold"><span>E°cell (25°C):</span><strong>${E0 >= 0 ? "+" : ""}${E0} V</strong></div>
-            <div class="readout-pill cyan"><span>নার্নস্ট Ecell:</span><strong>${Ecell >= 0 ? "+" : ""}${Ecell} V</strong></div>
-            <div class="readout-pill pink"><span>ΔG° = −nFE:</span><strong>${dG} kJ/mol</strong></div>
-            <div class="readout-pill"><span>অবস্থা:</span><strong>${status}</strong></div>
+            <div class="readout-pill gold"><span>E°cell (25°C):</span><strong id="galvReadoutE0">${E0 >= 0 ? "+" : ""}${E0} V</strong></div>
+            <div class="readout-pill cyan"><span>নার্নস্ট Ecell:</span><strong id="galvReadoutEcell">${Ecell >= 0 ? "+" : ""}${Ecell} V</strong></div>
+            <div class="readout-pill pink"><span>ΔG° = −nFE:</span><strong id="galvReadoutDG">${dG} kJ/mol</strong></div>
+            <div class="readout-pill"><span>অবস্থা:</span><strong id="galvReadoutStatus">${status}</strong></div>
           </div>
         </div>`;
     }
@@ -175,18 +175,18 @@
               <select id="labFaradayMetal" class="lab-select">${mOpts}</select>
             </div>
             <div class="ctrl-group">
-              <label>তড়িৎ প্রবাহ (I): <strong>${state.faradayI} A</strong></label>
-              <input type="range" id="labFaradayI" min="0.5" max="30" step="0.5" value="${state.faradayI}">
+              <label>তড়িৎ প্রবাহ (I): <strong id="valFaradayI">${state.faradayI.toFixed(1)} A</strong></label>
+              <input type="range" id="labFaradayI" class="smooth-slider" min="0.5" max="30" step="0.1" value="${state.faradayI}">
             </div>
             <div class="ctrl-group">
-              <label>সময় (t): <strong>${state.faradayMin} মিনিট</strong></label>
-              <input type="range" id="labFaradayT" min="5" max="120" step="5" value="${state.faradayMin}">
+              <label>সময় (t): <strong id="valFaradayT">${state.faradayMin} মিনিট</strong></label>
+              <input type="range" id="labFaradayT" class="smooth-slider" min="1" max="120" step="1" value="${state.faradayMin}">
             </div>
           </div>
           <div class="lab-readout-cards">
-            <div class="readout-pill gold"><span>সঞ্চিত ভর (W = MIt/eF):</span><strong>${W.toFixed(3)} g</strong></div>
-            <div class="readout-pill cyan"><span>মোট চার্জ (Q = It):</span><strong>${Q.toFixed(0)} C (${faradays.toFixed(3)} F)</strong></div>
-            <div class="readout-pill pink"><span>মোল সংখ্যা (n):</span><strong>${moles.toFixed(4)} mol</strong></div>
+            <div class="readout-pill gold"><span>সঞ্চিত ভর (W = MIt/eF):</span><strong id="farReadoutW">${W.toFixed(3)} g</strong></div>
+            <div class="readout-pill cyan"><span>মোট চার্জ (Q = It):</span><strong id="farReadoutQ">${Q.toFixed(0)} C (${faradays.toFixed(3)} F)</strong></div>
+            <div class="readout-pill pink"><span>মোল সংখ্যা (n):</span><strong id="farReadoutN">${moles.toFixed(4)} mol</strong></div>
           </div>
         </div>`;
     }
@@ -734,6 +734,69 @@
     }
   }
 
+  function syncSliderTrackFill(inputEl) {
+    if (!inputEl) return;
+    const min = parseFloat(inputEl.min) || 0;
+    const max = parseFloat(inputEl.max) || 100;
+    const val = parseFloat(inputEl.value) || 0;
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    inputEl.style.setProperty("--slider-pct", `${Math.max(0, Math.min(100, pct)).toFixed(2)}%`);
+  }
+
+  function updateLabLiveReadouts() {
+    if (currentLab === "galvanic") {
+      const mA = METALS[state.galvAnode];
+      const mC = METALS[state.galvCathode];
+      const E0 = +(mC.Ered - mA.Ered).toFixed(3);
+      const n = (mA.n === mC.n) ? mA.n : (mA.n * mC.n);
+      const pA = n / mA.n;
+      const pC = n / mC.n;
+      const Q = Math.pow(state.concAnode, pA) / Math.pow(state.concCathode, pC);
+      const Ecell = +(E0 - (0.0592 / n) * Math.log10(Q)).toFixed(3);
+      const dG = +((-n * 96500 * Ecell) / 1000).toFixed(2);
+      const status = Ecell > 0 ? "স্বতঃস্ফূর্ত (পাত্র ক্ষয় হবে / রাখা যাবে না)" : (Ecell < 0 ? "অস্বতঃস্ফূর্ত (পাত্রে রাখা যাবে)" : "মৃত কোষ (Dead Cell)");
+
+      const elA = document.getElementById("valConcA");
+      const elC = document.getElementById("valConcC");
+      const elE0 = document.getElementById("galvReadoutE0");
+      const elEc = document.getElementById("galvReadoutEcell");
+      const elDG = document.getElementById("galvReadoutDG");
+      const elSt = document.getElementById("galvReadoutStatus");
+      if (elA) elA.textContent = `${state.concAnode.toFixed(2)} M`;
+      if (elC) elC.textContent = `${state.concCathode.toFixed(2)} M`;
+      if (elE0) elE0.textContent = `${E0 >= 0 ? "+" : ""}${E0} V`;
+      if (elEc) elEc.textContent = `${Ecell >= 0 ? "+" : ""}${Ecell} V`;
+      if (elDG) elDG.textContent = `${dG} kJ/mol`;
+      if (elSt) elSt.textContent = status;
+      syncSliderTrackFill(document.getElementById("labConcA"));
+      syncSliderTrackFill(document.getElementById("labConcC"));
+    } else if (currentLab === "faraday") {
+      const pm = PLATING_METALS[state.faradayMetal];
+      const Q = state.faradayI * state.faradayMin * 60;
+      const W = (pm.M * Q) / (pm.e * 96500);
+      const moles = Q / (pm.e * 96500);
+      const faradays = Q / 96500;
+
+      const elI = document.getElementById("valFaradayI");
+      const elT = document.getElementById("valFaradayT");
+      const elW = document.getElementById("farReadoutW");
+      const elQ = document.getElementById("farReadoutQ");
+      const elN = document.getElementById("farReadoutN");
+      if (elI) elI.textContent = `${state.faradayI.toFixed(1)} A`;
+      if (elT) elT.textContent = `${state.faradayMin} মিনিট`;
+      if (elW) elW.textContent = `${W.toFixed(3)} g`;
+      if (elQ) elQ.textContent = `${Q.toFixed(0)} C (${faradays.toFixed(3)} F)`;
+      if (elN) elN.textContent = `${moles.toFixed(4)} mol`;
+      syncSliderTrackFill(document.getElementById("labFaradayI"));
+      syncSliderTrackFill(document.getElementById("labFaradayT"));
+    }
+
+    if (viewMode === "2d") {
+      const svgHost = document.getElementById("lab2dSvgHost");
+      if (svgHost) svgHost.innerHTML = render2DExamSVG();
+    }
+  }
+
   function renderLab() {
     const container = document.getElementById("labStageContainer");
     if (!container) return;
@@ -741,10 +804,11 @@
     const controlsHTML = buildLabControlsHTML();
     const stageHTML = viewMode === "animated"
       ? `<div class="canvas-wrap"><canvas id="labCanvas" width="680" height="340"></canvas></div>`
-      : render2DExamSVG();
+      : `<div id="lab2dSvgHost">${render2DExamSVG()}</div>`;
 
     container.innerHTML = `${controlsHTML}${stageHTML}`;
     bindLabEvents();
+    container.querySelectorAll('input[type="range"]').forEach(syncSliderTrackFill);
     if (viewMode === "animated") {
       startCanvasAnimation();
     } else {
@@ -762,15 +826,15 @@
     const cC = document.getElementById("labConcC");
     if (gA) gA.addEventListener("change", (e) => { state.galvAnode = e.target.value; renderLab(); });
     if (gC) gC.addEventListener("change", (e) => { state.galvCathode = e.target.value; renderLab(); });
-    if (cA) cA.addEventListener("input", (e) => { state.concAnode = parseFloat(e.target.value); renderLab(); });
-    if (cC) cC.addEventListener("input", (e) => { state.concCathode = parseFloat(e.target.value); renderLab(); });
+    if (cA) cA.addEventListener("input", (e) => { state.concAnode = parseFloat(e.target.value); updateLabLiveReadouts(); });
+    if (cC) cC.addEventListener("input", (e) => { state.concCathode = parseFloat(e.target.value); updateLabLiveReadouts(); });
 
     const fM = document.getElementById("labFaradayMetal");
     const fI = document.getElementById("labFaradayI");
     const fT = document.getElementById("labFaradayT");
     if (fM) fM.addEventListener("change", (e) => { state.faradayMetal = e.target.value; renderLab(); });
-    if (fI) fI.addEventListener("input", (e) => { state.faradayI = parseFloat(e.target.value); renderLab(); });
-    if (fT) fT.addEventListener("input", (e) => { state.faradayMin = parseInt(e.target.value, 10); renderLab(); });
+    if (fI) fI.addEventListener("input", (e) => { state.faradayI = parseFloat(e.target.value); updateLabLiveReadouts(); });
+    if (fT) fT.addEventListener("input", (e) => { state.faradayMin = parseInt(e.target.value, 10); updateLabLiveReadouts(); });
 
     document.querySelectorAll("[data-bat]").forEach(btn => {
       btn.addEventListener("click", () => { state.batteryType = btn.dataset.bat; renderLab(); });
