@@ -1,0 +1,3849 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>তড়িৎ রসায়ন — HSC রসায়ন ২য় পত্র (অধ্যায় ৪) | MADE BY ERC-YAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #06070a;
+      --bg-1: #0c1018;
+      --bg-2: #121826;
+      --bg-3: #192236;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-bright: rgba(34, 211, 238, 0.35);
+      --text-1: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+      --gold: #facc15;
+      --gold-dim: rgba(250, 204, 21, 0.14);
+      --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.14);
+      --pink: #ec4899;
+      --pink-dim: rgba(236, 72, 153, 0.14);
+      --green: #34d399;
+      --green-dim: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-dim: rgba(248, 113, 113, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-bn);
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(34, 211, 238, 0.09), transparent 60%),
+        radial-gradient(800px 460px at 90% 0%, rgba(250, 204, 21, 0.08), transparent 55%),
+        radial-gradient(700px 450px at 50% 100%, rgba(236, 72, 153, 0.06), transparent 60%),
+        var(--bg-0);
+      color: var(--text-1);
+      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-0); }
+    ::-webkit-scrollbar-thumb { background: #263147; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374766; }
+
+    /* Lock Screen */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(600px 400px at 20% 20%, rgba(34, 211, 238, 0.15), transparent 60%),
+        radial-gradient(600px 400px at 80% 80%, rgba(250, 204, 21, 0.12), transparent 60%),
+        rgba(6, 7, 10, 0.96);
+      backdrop-filter: blur(18px);
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .lock-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, rgba(18, 24, 38, 0.96), rgba(10, 13, 21, 0.98));
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 20px;
+      padding: 28px 26px 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 36px rgba(34, 211, 238, 0.12);
+      text-align: center;
+    }
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .lock-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .lock-sub {
+      font-size: 0.9rem;
+      color: var(--text-3);
+      margin-bottom: 20px;
+    }
+    .lock-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-0);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .lock-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-family: var(--font-bn);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lock-tab.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(250, 204, 21, 0.14));
+      color: var(--text-1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .lock-input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .lock-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-0);
+      color: var(--text-1);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 0.12em;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .lock-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+    }
+    .lock-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #22d3ee, #06b6d4 55%, #facc15);
+      color: #06070a;
+      font-family: var(--font-bn);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.28);
+    }
+    .lock-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(34, 211, 238, 0.38); }
+    .lock-error {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--red);
+      font-weight: 600;
+    }
+    .lock-footer {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--text-3);
+      letter-spacing: 0.05em;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 7, 10, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(250, 204, 21, 0.22));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-1);
+    }
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+    .erc-pill {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: var(--gold-dim);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+    .owner-pill {
+      color: var(--pink);
+      font-weight: 700;
+      background: var(--pink-dim);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      display: none;
+    }
+    .owner-pill.show { display: inline-block; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-family: var(--font-bn);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .icon-btn.ai-trigger {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(34, 211, 238, 0.18));
+      border-color: rgba(236, 72, 153, 0.48);
+      color: #fff;
+    }
+    .icon-btn.ai-trigger:hover {
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.35);
+      border-color: var(--pink);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(18, 24, 38, 0.72);
+      color: var(--text-2);
+      font-family: var(--font-bn);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { border-color: rgba(34, 211, 238, 0.45); color: var(--text-1); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(250, 204, 21, 0.14));
+      border-color: var(--cyan);
+      color: var(--text-1);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.18);
+    }
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 18px 70px;
+    }
+    .view-section { display: none; animation: fadeIn 0.25s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Stats Banner */
+    .hero-strip {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(18, 24, 38, 0.95), rgba(12, 16, 24, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+    }
+    .hero-card h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-1);
+    }
+    .hero-card p {
+      color: var(--text-2);
+      font-size: 0.94rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1.1;
+    }
+    .stat-val.gold { color: var(--gold); }
+    .stat-val.pink { color: var(--pink); }
+    .stat-val.green { color: var(--green); }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-3);
+      margin-top: 3px;
+    }
+
+    /* Notes View */
+    .notes-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .topic-sidebar {
+      position: sticky;
+      top: 126px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-0);
+      color: var(--text-1);
+      font-family: var(--font-bn);
+      font-size: 0.9rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .search-box:focus { border-color: var(--cyan); }
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .topic-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      font-family: var(--font-bn);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: all 0.2s ease;
+    }
+    .topic-item:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-1); }
+    .topic-item.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(250, 204, 21, 0.08));
+      border-color: rgba(34, 211, 238, 0.4);
+      color: var(--text-1);
+    }
+    .topic-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--gold);
+      background: var(--gold-dim);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .topic-content-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .topic-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .topic-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .topic-title-row h2 {
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+    .en-sub {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .board-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--gold);
+    }
+    .board-tag.cyan {
+      background: var(--cyan-dim);
+      border-color: rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+    }
+    .board-tag.pink {
+      background: var(--pink-dim);
+      border-color: rgba(236, 72, 153, 0.35);
+      color: #f472b6;
+    }
+    .topic-summary {
+      background: rgba(34, 211, 238, 0.08);
+      border-left: 3px solid var(--cyan);
+      padding: 12px 15px;
+      border-radius: 0 10px 10px 0;
+      color: var(--text-1);
+      font-size: 0.95rem;
+    }
+
+    .note-section {
+      margin-bottom: 22px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+    }
+    .note-section h3 {
+      font-size: 1.12rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .note-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .note-points li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text-2);
+      font-size: 0.95rem;
+    }
+    .note-points li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .formula-grid {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .formula-box {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      background: #080b12;
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-left: 4px solid var(--gold);
+      color: #fef08a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+    table.study-table th {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    table.study-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      color: var(--text-2);
+      vertical-align: top;
+    }
+    table.study-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Flowchart */
+    .flowchart-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(6, 7, 10, 0.7);
+      border: 1px dashed rgba(34, 211, 238, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .flow-node {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(18, 24, 38, 0.95), rgba(25, 34, 54, 0.95));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--text-1);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .flow-arrow {
+      color: var(--gold);
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    /* Labs View */
+    .lab-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: var(--radius);
+    }
+    .lab-tabs, .view-toggle {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lab-tab-btn, .view-mode-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-2);
+      font-family: var(--font-bn);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lab-tab-btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .view-mode-btn.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    #labStageContainer {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .lab-controls-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+    }
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ctrl-group label {
+      font-size: 0.84rem;
+      color: var(--text-2);
+      font-weight: 600;
+    }
+    .lab-select {
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-0);
+      color: var(--text-1);
+      font-family: var(--font-bn);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .lab-select:focus { border-color: var(--cyan); }
+    .ctrl-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+    .btn-seg {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-0);
+      color: var(--text-2);
+      font-family: var(--font-bn);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .lab-readout-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .readout-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-1);
+    }
+    .readout-pill.cyan { background: var(--cyan-dim); border-color: rgba(34, 211, 238, 0.4); color: var(--cyan); }
+    .readout-pill.gold { background: var(--gold-dim); border-color: rgba(250, 204, 21, 0.4); color: var(--gold); }
+    .readout-pill.pink { background: var(--pink-dim); border-color: rgba(236, 72, 153, 0.4); color: #f472b6; }
+    .canvas-wrap {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      background: #070a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .canvas-wrap canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .exam-drawing-box {
+      background: #080c14;
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .exam-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .exam-svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Filter Bar (Videos, SQ, CQ, MCQ) */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: var(--radius);
+    }
+    .pill-group {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-2);
+      font-family: var(--font-bn);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill:hover { border-color: var(--cyan); color: var(--text-1); }
+    .filter-pill.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .filter-pill.gold.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .filter-pill.pink.active {
+      background: var(--pink-dim);
+      border-color: var(--pink);
+      color: #f472b6;
+    }
+
+    /* Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    
+    .video-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #080b12;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .video-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .video-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .video-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1.4;
+    }
+    .video-meta {
+      font-size: 0.82rem;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .watch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(236, 72, 153, 0.16));
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .watch-btn:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
+
+    /* SQ & CQ Cards */
+    .qa-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .qa-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .qa-head {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      color: var(--text-1);
+      font-family: var(--font-bn);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .qa-head:hover { background: rgba(255, 255, 255, 0.02); }
+    .qa-q {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-top: 6px;
+    }
+    .qa-chevron {
+      color: var(--cyan);
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .qa-card.open .qa-chevron { transform: rotate(180deg); }
+    .qa-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+      background: rgba(6, 7, 10, 0.4);
+    }
+    .qa-card.open .qa-body { display: block; }
+    .qa-answer {
+      padding-top: 14px;
+      color: var(--text-2);
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
+    .cq-stem {
+      margin: 10px 0 12px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: rgba(250, 204, 21, 0.07);
+      border-left: 3px solid var(--gold);
+      color: var(--text-1);
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
+    .cq-part {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+    }
+    .cq-part-q {
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cq-part-a {
+      color: var(--text-2);
+      font-size: 0.93rem;
+      white-space: pre-line;
+    }
+
+    /* MCQ Cards */
+    .mcq-scoreboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mcq-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .mcq-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-3);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-family: var(--font-bn);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bookmark-btn.saved {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .mcq-q {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 12px;
+    }
+    .mcq-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+    }
+    .mcq-opt {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-2);
+      font-family: var(--font-bn);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--cyan); color: var(--text-1); }
+    .mcq-opt.correct {
+      background: var(--green-dim);
+      border-color: var(--green);
+      color: #a7f3d0;
+      font-weight: 700;
+    }
+    .mcq-opt.wrong {
+      background: var(--red-dim);
+      border-color: var(--red);
+      color: #fecaca;
+    }
+    .mcq-exp {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.08);
+      border-left: 3px solid var(--cyan);
+      color: var(--text-2);
+      font-size: 0.9rem;
+    }
+
+    /* ERC-YAN AI Assistant Drawer */
+    .ai-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 400;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 72, 153, 0.55);
+      background: linear-gradient(135deg, #0c1018, #1f1230);
+      color: #fff;
+      font-family: var(--font-bn);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.32);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 440px;
+      max-width: 100vw;
+      z-index: 500;
+      background: #090c14;
+      border-left: 1px solid rgba(34, 211, 238, 0.3);
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.28s ease;
+    }
+    .ai-drawer.open { transform: translateX(0); }
+    .ai-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(236, 72, 153, 0.14));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ai-header h3 { font-size: 1.04rem; color: var(--text-1); }
+    .ai-header p { font-size: 0.76rem; color: var(--text-3); }
+    .ai-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-1);
+    }
+    .ai-tab {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-2);
+      font-family: var(--font-bn);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ai-tab.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .ai-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ai-panel { display: none; flex-direction: column; gap: 12px; height: 100%; }
+    .ai-panel.active { display: flex; }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .quick-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-family: var(--font-bn);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chat-log {
+      flex: 1;
+      min-height: 240px;
+      max-height: 50vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+    .chat-msg {
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      max-width: 86%;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--text-1);
+    }
+    .chat-msg.bot {
+      align-self: flex-start;
+      max-width: 94%;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .ai-input, .ai-textarea, .ai-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-0);
+      color: var(--text-1);
+      font-family: var(--font-bn);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .ai-input:focus, .ai-textarea:focus, .ai-select:focus { border-color: var(--cyan); }
+    .primary-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--cyan), #0891b2);
+      color: #06070a;
+      font-family: var(--font-bn);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .secondary-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-2);
+      font-family: var(--font-bn);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .secondary-btn.active {
+      background: var(--green-dim);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .preview-img-box {
+      border: 1px dashed rgba(34, 211, 238, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      background: var(--bg-0);
+    }
+    .preview-img-box img {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    .check-result-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-2);
+    }
+    .score-bar-track {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--bg-0);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .score-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transition: width 0.3s ease;
+    }
+    .saved-note-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .del-note-btn {
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      background: var(--red-dim);
+      color: var(--red);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(6, 7, 10, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 1200;
+      background: #131c2e;
+      border: 1px solid var(--cyan);
+      color: var(--text-1);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Footer */
+    .app-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(6, 7, 10, 0.9);
+      padding: 20px 18px;
+      text-align: center;
+      color: var(--text-3);
+      font-size: 0.84rem;
+    }
+    .app-footer strong { color: var(--gold); }
+
+
+    /* Progress bar & topic nav polish */
+    .hero-progress-wrap {
+      margin-top: 14px;
+    }
+    .hero-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-3);
+      margin-bottom: 5px;
+    }
+    .hero-progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .hero-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+      transition: width 0.35s ease;
+    }
+    .topic-pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .pager-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-family: var(--font-bn);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pager-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .pager-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 920px) {
+      .hero-strip { grid-template-columns: 1fr; }
+      .notes-layout { grid-template-columns: 1fr; }
+      .topic-sidebar { position: static; }
+    }
+    @media (max-width: 600px) {
+      .header-inner { padding: 10px 14px; }
+      .main-container { padding: 14px 12px 84px; }
+      .topic-content-card { padding: 16px; }
+      .ai-fab { right: 14px; bottom: 14px; padding: 10px 14px; font-size: 0.85rem; }
+    }
+
+    /* INLINE CODE & RICH TEXT BADGES */
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86em;
+      background: rgba(34, 211, 238, 0.11);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 1px 6px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+    .tag-inline {
+      display: inline-block;
+      font-size: 0.78em;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      margin-left: 4px;
+    }
+    .cq-part-a { line-height: 1.78; }
+    .cq-part-a strong, .note-points strong { color: var(--gold); }
+
+    /* MCQ MODEL TEST SYSTEM */
+    .mt-mode-switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 6px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: fit-content;
+    }
+    .mt-mode-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mt-mode-btn.active {
+      background: linear-gradient(135deg, rgba(250,204,21,0.18), rgba(34,211,238,0.14));
+      color: var(--gold);
+      border-color: rgba(250,204,21,0.45);
+    }
+    .mt-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .mt-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+    .mt-field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-3);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .mt-exam-sticky {
+      position: sticky;
+      top: 10px;
+      z-index: 25;
+      background: rgba(12, 16, 24, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .mt-timer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 5px 12px;
+      border-radius: 10px;
+    }
+    .mt-timer.low {
+      color: var(--red);
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.55);
+    }
+    .mt-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .mt-pal-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-3);
+      color: var(--text-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mt-pal-btn.answered {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .mt-opt-exam {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-3);
+      color: var(--text-1);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .mt-opt-exam:hover { border-color: var(--cyan); }
+    .mt-opt-exam.selected {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      color: #fff;
+      font-weight: 700;
+    }
+    .mt-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .mt-stat-box {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .mt-stat-val { font-size: 1.35rem; font-weight: 800; }
+    .mt-stat-lbl { font-size: 0.77rem; color: var(--text-3); margin-top: 2px; }
+
+
+    .mt-pal-btn.flagged {
+      background: rgba(250, 204, 21, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .mt-pal-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--text-3);
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    .mt-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .mt-flag-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-3);
+      color: var(--text-3);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mt-flag-btn.active {
+      background: rgba(250, 204, 21, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .mt-topic-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .mt-history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+    @media print {
+      header, .nav-bar, .hero-card, .mt-mode-switch, .ai-fab, .ai-drawer, .app-footer, #mtSetupBox, #mtExamBox {
+        display: none !important;
+      }
+      body { background: #fff !important; color: #111 !important; }
+      .mt-card, .mcq-card, .mt-stat-box, .mt-topic-row {
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #ccc !important;
+      }
+    }
+
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+</head>
+<body>
+
+  <!-- ACCESS LOCK SCREEN -->
+  <div id="lockScreen" class="lock-overlay" role="dialog" aria-modal="true" aria-labelledby="lockHeading">
+    <div class="lock-card">
+      <div class="lock-badge">⚡ MADE BY ERC-YAN</div>
+      <h1 id="lockHeading" class="lock-title">তড়িৎ রসায়ন (অধ্যায় ৪)</h1>
+      <p class="lock-sub">HSC রসায়ন ২য় পত্র — বোর্ড, মেডিকেল ও ইঞ্জিনিয়ারিং কমপ্লিট স্টাডি অ্যাপ</p>
+
+      <div class="lock-tabs">
+        <button type="button" class="lock-tab active" data-lock-mode="student">শিক্ষার্থী প্রবেশ</button>
+        <button type="button" class="lock-tab" data-lock-mode="owner">মালিক পিন (Owner)</button>
+      </div>
+
+      <form id="lockForm">
+        <div class="lock-input-wrap">
+          <input id="lockInput" class="lock-input" type="password" placeholder="শিক্ষার্থী পাসওয়ার্ড লিখুন" autocomplete="off" />
+        </div>
+        <button type="submit" class="lock-btn">অ্যাপ আনলক করুন →</button>
+      </form>
+
+      <div id="lockError" class="lock-error"></div>
+
+      <div class="lock-footer">MADE BY ERC-YAN • MD SAMIUL ISLAM</div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-logo">⚡</div>
+        <div>
+          <div class="brand-title">তড়িৎ রসায়ন — HSC রসায়ন ২য় পত্র (অধ্যায় ৪)</div>
+          <div class="brand-meta">
+            <span class="erc-pill">MADE BY ERC-YAN</span>
+            <span id="ownerBadge" class="owner-pill">OWNER MODE</span>
+            <span>ক্রেডিট: MD SAMIUL ISLAM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="openAiBtn" class="icon-btn ai-trigger">🤖 ERC-YAN শিক্ষক AI</button>
+        <button type="button" id="openAboutBtn" class="icon-btn">ℹ️ তথ্য / সেটিংস</button>
+        <button type="button" id="lockNowBtn" class="icon-btn">🔒 লক</button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="প্রধান মেনু">
+      <button type="button" class="nav-btn active" data-view="notes">📘 অধ্যায় নোট <span id="cntTopics" class="nav-count">8</span></button>
+      <button type="button" class="nav-btn" data-view="labs">🧪 ইন্টারেক্টিভ ল্যাব <span class="nav-count">4</span></button>
+      <button type="button" class="nav-btn" data-view="videos">🎬 ভিডিও ক্লাস <span id="cntVideos" class="nav-count">3</span></button>
+      <button type="button" class="nav-btn" data-view="sq">📝 SQ ব্যাংক (ক ও খ) <span id="cntSq" class="nav-count">34</span></button>
+      <button type="button" class="nav-btn" data-view="cq">📄 CQ ব্যাংক (সৃজনশীল) <span id="cntCq" class="nav-count">30</span></button>
+      <button type="button" class="nav-btn" data-view="mcq">✅ MCQ ব্যাংক <span id="cntMcq" class="nav-count">150</span></button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+    <!-- Hero Overview -->
+    <section class="hero-strip">
+      <div class="hero-card">
+        <h1 id="heroTitle">তড়িৎ রসায়ন (Electrochemistry)</h1>
+        <p id="heroSubtitle">HSC 27 | বোর্ড + মেডিকেল + ইঞ্জিনিয়ারিং কমপ্লিট স্টাডি অ্যাপ — প্রতিটি টপিক, সূত্র, ইন্টারেক্টিভ ল্যাব, ২ডি পরীক্ষার চিত্র, ক/খ, সৃজনশীল ও MCQ অনুশীলন একত্রে।</p>
+        <div class="hero-progress-wrap">
+          <div class="hero-progress-head">
+            <span>অধ্যায় প্রস্তুতি অগ্রগতি (MCQ)</span>
+            <span id="heroProgressPct" style="color:var(--cyan);font-family:var(--font-mono);font-weight:700">0%</span>
+          </div>
+          <div class="hero-progress-track"><div id="heroProgressFill" class="hero-progress-fill"></div></div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="statMcqDone" class="stat-val">0/65</div>
+          <div class="stat-label">MCQ অনুশীলন</div>
+        </div>
+        <div class="stat-box">
+          <div id="statAccuracy" class="stat-val green">0%</div>
+          <div class="stat-label">সঠিকতার হার</div>
+        </div>
+        <div class="stat-box">
+          <div id="statBookmarks" class="stat-val gold">0</div>
+          <div class="stat-label">বুকমার্ক করা MCQ</div>
+        </div>
+        <div class="stat-box">
+          <div id="statWrong" class="stat-val pink">0</div>
+          <div class="stat-label">ভুল রিভিশন তালিকা</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: CHAPTER NOTES -->
+    <section id="view-notes" class="view-section active">
+      <div class="notes-layout">
+        <aside class="topic-sidebar">
+          <input id="topicSearch" class="search-box" type="search" placeholder="টপিক বা সূত্র খুঁজুন..." />
+          <div id="topicList" class="topic-list"></div>
+        </aside>
+        <article id="topicDetail" class="topic-content-card"></article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: INTERACTIVE LABS -->
+    <section id="view-labs" class="view-section">
+      <div class="lab-toolbar">
+        <div class="lab-tabs">
+          <button type="button" class="lab-tab-btn active" data-lab-id="electrolytic">⚡ তড়িৎ বিশ্লেষ্য কোষ</button>
+          <button type="button" class="lab-tab-btn" data-lab-id="galvanic">🔋 গ্যালভানিক কোষ ও নার্নস্ট</button>
+          <button type="button" class="lab-tab-btn" data-lab-id="faraday">🧲 ফ্যারাডে ইলেকট্রোপ্লেটিং</button>
+          <button type="button" class="lab-tab-btn" data-lab-id="battery">🔌 লেড-এসিড ও Li-ion ব্যাটারি</button>
+        </div>
+        <div class="view-toggle">
+          <button type="button" class="view-mode-btn active" data-view-mode="animated">▶ ইন্টারেক্টিভ অ্যানিমেশন</button>
+          <button type="button" class="view-mode-btn" data-view-mode="exam2d">✏️ 2D পরীক্ষার চিত্র</button>
+        </div>
+      </div>
+      <div id="labStageContainer"></div>
+    </section>
+
+    <!-- VIEW 3: VIDEO LECTURES -->
+    <section id="view-videos" class="view-section">
+      <div class="filter-bar">
+        <div id="videoCatPills" class="pill-group"></div>
+        <input id="videoSearch" class="search-box" style="max-width:260px;margin:0" type="search" placeholder="ভিডিও খুঁজুন..." />
+      </div>
+      <div id="videoGrid" class="video-grid"></div>
+    </section>
+
+    <!-- VIEW 4: SQ BANK -->
+    <section id="view-sq" class="view-section">
+      <div class="filter-bar">
+        <div id="sqTypePills" class="pill-group">
+          <button type="button" class="filter-pill active" data-sq-type="all">সব প্রশ্ন</button>
+          <button type="button" class="filter-pill gold" data-sq-type="ক">ক (জ্ঞানমূলক)</button>
+          <button type="button" class="filter-pill pink" data-sq-type="খ">খ (অনুধাবনমূলক)</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="sqSearch" class="search-box" style="max-width:210px;margin:0" type="search" placeholder="SQ খুঁজুন..." />
+          <select id="sqTopicFilter" class="lab-select"></select>
+          <button type="button" id="toggleAllSqBtn" class="secondary-btn">সব উত্তর দেখুন</button>
+        </div>
+      </div>
+      <div id="sqList" class="qa-stack"></div>
+    </section>
+
+    <!-- VIEW 5: CQ BANK -->
+    <section id="view-cq" class="view-section">
+      <div class="filter-bar">
+        <div id="cqTopicPills" class="pill-group"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="cqSearch" class="search-box" style="max-width:210px;margin:0" type="search" placeholder="CQ বা বোর্ড খুঁজুন..." />
+          <button type="button" id="toggleAllCqBtn" class="secondary-btn">সব সমাধান দেখুন</button>
+        </div>
+      </div>
+      <div id="cqList" class="qa-stack"></div>
+    </section>
+
+    <!-- VIEW 6: MCQ BANK + MODEL TEST SYSTEM -->
+    <section id="view-mcq" class="view-section">
+      <div class="mt-mode-switch">
+        <button type="button" class="mt-mode-btn active" data-mcq-tab="practice">📚 প্র্যাকটিস ব্যাংক (১৫০ MCQ)</button>
+        <button type="button" class="mt-mode-btn" data-mcq-tab="modeltest">⏱️ মডেল টেস্ট (HSC বোর্ড এক্সাম)</button>
+      </div>
+
+      <div id="mcqPracticeWrap">
+        <div class="filter-bar">
+          <div class="pill-group">
+            <button type="button" class="filter-pill active" data-mcq-mode="all">সব MCQ</button>
+            <button type="button" class="filter-pill gold" data-mcq-mode="bookmarked">⭐ বুকমার্ক (<span id="bmCountPill">0</span>)</button>
+            <button type="button" class="filter-pill pink" data-mcq-mode="wrong">🔁 ভুল রিভিশন (<span id="wrongCountPill">0</span>)</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input id="mcqSearch" class="search-box" style="max-width:210px;margin:0" type="search" placeholder="MCQ বা বোর্ড খুঁজুন..." />
+            <select id="mcqTopicFilter" class="lab-select"></select>
+            <button type="button" id="resetMcqBtn" class="secondary-btn">রিসেট অনুশীলন</button>
+          </div>
+        </div>
+        <div id="mcqList"></div>
+      </div>
+
+      <div id="mcqModelTestWrap" style="display:none">
+        <!-- Setup Stage -->
+        <div id="mtSetupBox" class="mt-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div>
+              <h3 style="color:var(--gold);font-size:1.15rem;margin:0">⏱️ HSC তড়িৎ রসায়ন — টাইমড MCQ মডেল টেস্ট</h3>
+              <p style="color:var(--text-3);font-size:0.84rem;margin:4px 0 0">বোর্ড ও মেডিকেল স্ট্যান্ডার্ড র‍্যান্ডম প্রশ্নপত্রে নিজেকে যাচাই করুন (প্রতি প্রশ্নের জন্য ১ মিনিট)।</p>
+            </div>
+            <span class="board-tag cyan">১৫০টি প্রশ্নব্যাংক থেকে র‍্যান্ডম সেট</span>
+          </div>
+
+          <div class="mt-setup-grid">
+            <div class="mt-field">
+              <label for="mtCountSel">প্রশ্নের সংখ্যা ও সময়:</label>
+              <select id="mtCountSel" class="lab-select" style="width:100%">
+                <option value="25" selected>২৫টি MCQ — ২৫ মিনিট (HSC বোর্ড স্ট্যান্ডার্ড)</option>
+                <option value="15">১৫টি MCQ — ১৫ মিনিট (দ্রুত রিভিশন)</option>
+                <option value="50">৫০টি MCQ — ৫০ মিনিট (ফুল চ্যাপ্টার চ্যালেঞ্জ)</option>
+              </select>
+            </div>
+            <div class="mt-field">
+              <label for="mtTopicSel">টপিক নির্বাচন:</label>
+              <select id="mtTopicSel" class="lab-select" style="width:100%"></select>
+            </div>
+            <div class="mt-field" style="display:flex;align-items:flex-end">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 12px;background:var(--bg-3);border:1px solid var(--border);border-radius:10px;width:100%;margin:0;color:var(--text-1)">
+                <input id="mtNegToggle" type="checkbox" style="accent-color:var(--pink);width:16px;height:16px" />
+                <span>নেগেটিভ মার্কিং (-০.২৫ এডমিশন মোড)</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" id="startMtBtn" class="primary-btn" style="padding:11px 22px;font-size:0.95rem">⏱️ মডেল টেস্ট শুরু করুন</button>
+
+          <div id="mtHistoryWrap" style="margin-top:16px;border-top:1px solid var(--border);padding-top:14px;display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+              <div style="font-size:0.86rem;font-weight:700;color:var(--cyan)">📈 আপনার মডেল টেস্ট ইতিহাস ও সর্বোচ্চ স্কোর</div>
+              <button type="button" id="clearMtHistoryBtn" class="secondary-btn" style="padding:4px 10px;font-size:0.76rem">ইতিহাস মুছুন</button>
+            </div>
+            <div id="mtBestBanner" style="font-size:0.82rem;color:var(--gold);margin-bottom:8px;font-weight:600"></div>
+            <div id="mtHistoryList" style="display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+        </div>
+
+        <!-- Running Exam Stage -->
+        <div id="mtExamBox" style="display:none">
+          <div class="mt-exam-sticky">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <div id="mtTimerDisplay" class="mt-timer">25:00</div>
+              <div>
+                <div id="mtProgressTxt" style="font-weight:700;color:var(--text-1);font-size:0.9rem">উত্তরিত: ০ / ২৫</div>
+                <div id="mtModeBadge" style="font-size:0.75rem;color:var(--text-3)">HSC বোর্ড স্ট্যান্ডার্ড</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button type="button" id="cancelMtBtn" class="secondary-btn">বাতিল</button>
+              <button type="button" id="submitMtBtn" class="primary-btn">✅ পরীক্ষা জমা দিন</button>
+            </div>
+          </div>
+          <div id="mtPalette" class="mt-palette"></div>
+          <div id="mtQuestionsList"></div>
+        </div>
+
+        <!-- Result & Review Stage -->
+        <div id="mtResultBox" style="display:none"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div><strong>MADE BY ERC-YAN</strong> • ডিজাইন ও সংকলন: <strong>MD SAMIUL ISLAM</strong></div>
+    <div style="margin-top:4px;font-size:0.78rem">HSC রসায়ন ২য় পত্র — অধ্যায় ৪: তড়িৎ রসায়ন • সম্পূর্ণ অফলাইন-রেডি GitHub Pages সংস্করণ</div>
+  </footer>
+
+  <!-- FLOATING AI BUTTON -->
+  <button type="button" id="aiFab" class="ai-fab">🤖 ERC-YAN শিক্ষক AI</button>
+
+  <!-- ERC-YAN AI ASSISTANT DRAWER -->
+  <aside id="aiDrawer" class="ai-drawer" aria-label="ERC-YAN শিক্ষক AI">
+    <div class="ai-header">
+      <div>
+        <h3>🤖 ERC-YAN শিক্ষক AI</h3>
+        <p>অধ্যায় ৪: তড়িৎ রসায়ন — স্মার্ট বাংলা সহায়ক</p>
+      </div>
+      <button type="button" id="closeAiBtn" class="secondary-btn">✕ বন্ধ</button>
+    </div>
+
+    <div class="ai-tabs">
+      <button type="button" class="ai-tab active" data-ai-tab="qa">💬 প্রশ্নোত্তর</button>
+      <button type="button" class="ai-tab" data-ai-tab="checker">📷 ছবি / উত্তর যাচাই</button>
+      <button type="button" class="ai-tab" data-ai-tab="teach">🧠 নোট শেখান</button>
+    </div>
+
+    <div class="ai-body">
+      <!-- AI TAB 1: Q&A -->
+      <div id="ai-panel-qa" class="ai-panel active">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span style="font-size:0.82rem;color:var(--text-3)">দ্রুত প্রশ্ন বাছুন বা নিচে লিখুন:</span>
+          <button type="button" id="ttsToggleBtn" class="secondary-btn">🔊 অডিও: বন্ধ</button>
+        </div>
+        <div class="chip-row" id="aiQuickChips">
+          <button type="button" class="quick-chip">ফ্যারাডের সূত্র</button>
+          <button type="button" class="quick-chip">নার্নস্ট সমীকরণ</button>
+          <button type="button" class="quick-chip">লবণ সেতু</button>
+          <button type="button" class="quick-chip">লেড-এসিড ব্যাটারি</button>
+          <button type="button" class="quick-chip">সক্রিয়তা সিরিজ</button>
+          <button type="button" class="quick-chip">কোষ ধ্রুবক</button>
+          <button type="button" class="quick-chip">ব্লিস্টার কপার</button>
+          <button type="button" class="quick-chip">ক্যালোমেল</button>
+        </div>
+        <div id="aiChatLog" class="chat-log"></div>
+        <form id="aiQaForm" class="ai-input-row">
+          <input id="aiQaInput" class="ai-input" type="text" placeholder="তড়িৎ রসায়নের যেকোনো প্রশ্ন লিখুন..." />
+          <button type="submit" class="primary-btn">পাঠান</button>
+        </form>
+      </div>
+
+      <!-- AI TAB 2: ANSWER / IMAGE CHECKER (BANGLA HANDWRITING AI) -->
+      <div id="ai-panel-checker" class="ai-panel">
+        <div style="background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.28);border-radius:10px;padding:9px 11px;font-size:0.8rem;color:var(--text-2);line-height:1.45">
+          <strong style="color:var(--cyan)">✍️ বাংলা হাতের লেখা বিশ্লেষক AI:</strong> খাতার ছবি তুলুন বা আপলোড করুন → হাই-কনট্রাস্ট স্ক্যান ও বাংলা OCR (<code>ben+eng</code>) দিয়ে লেখা পড়ুন → বোর্ড রুব্রিকে নম্বর (/২, /৩, /৪) ও ভুল-শুদ্ধ বিশ্লেষণ পান।
+        </div>
+
+        <div>
+          <label for="checkerTopicSel" style="font-size:0.84rem;color:var(--text-2);font-weight:600;display:block;margin-bottom:6px">যাচাইয়ের প্রশ্ন নির্বাচন করুন (৩৪ SQ + ৩০ CQ):</label>
+          <select id="checkerTopicSel" class="ai-select"></select>
+        </div>
+
+        <div class="preview-img-box" style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label for="checkerImgInput" class="secondary-btn" style="text-align:center;cursor:pointer;padding:9px 8px;color:var(--cyan);border-color:rgba(34,211,238,0.4)">
+              📷 ছবি আপলোড
+            </label>
+            <label for="checkerCamInput" class="secondary-btn" style="text-align:center;cursor:pointer;padding:9px 8px;color:var(--gold);border-color:rgba(250,204,21,0.4)">
+              📸 ক্যামেরা স্ক্যান
+            </label>
+          </div>
+          <input id="checkerImgInput" type="file" accept="image/*" style="display:none" />
+          <input id="checkerCamInput" type="file" accept="image/*" capture="environment" style="display:none" />
+
+          <label style="display:flex;align-items:center;gap:7px;font-size:0.79rem;color:var(--text-2);cursor:pointer;user-select:none">
+            <input id="checkerEnhanceToggle" type="checkbox" checked style="accent-color:var(--cyan);width:15px;height:15px" />
+            <span>হাই-কনট্রাস্ট হাতের লেখা স্ক্যান মোড (অস্পষ্ট খাতা স্পষ্ট করে)</span>
+          </label>
+
+          <div id="checkerImgPreview"></div>
+
+          <button type="button" id="runOcrBtn" class="secondary-btn" style="display:none;width:100%;padding:9px;border-color:var(--cyan);color:var(--cyan);font-weight:700">
+            🔍 বাংলা হাতের লেখা পড়ুন (OCR — ben+eng)
+          </button>
+
+          <div id="ocrProgressWrap" style="display:none">
+            <div style="display:flex;justify-content:space-between;font-size:0.77rem;color:var(--text-2);margin-bottom:4px">
+              <span id="ocrStatusTxt">বাংলা OCR মডেল লোড হচ্ছে...</span>
+              <span id="ocrPctTxt" style="color:var(--gold);font-weight:700">0%</span>
+            </div>
+            <div class="score-bar-track"><div id="ocrBarFill" class="score-bar-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="checkerTextInput" style="font-size:0.84rem;color:var(--text-2);font-weight:600;display:block;margin-bottom:6px">শনাক্তকৃত বা লিখিত উত্তর (প্রয়োজনে এডিট করুন):</label>
+          <textarea id="checkerTextInput" class="ai-textarea" rows="5" placeholder="ছবি থেকে OCR করা বাংলা হাতের লেখা এখানে আসবে, অথবা সরাসরি উত্তর লিখুন..."></textarea>
+        </div>
+
+        <button type="button" id="runCheckBtn" class="primary-btn" style="width:100%">উত্তর ও বোর্ড নম্বর যাচাই করুন ✓</button>
+
+        <details style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:9px 11px">
+          <summary style="cursor:pointer;font-size:0.81rem;font-weight:700;color:var(--gold)">⚡ ডিপ AI ভিশন — জটিল বাংলা হাতের লেখা ও চিত্র যাচাই (ঐচ্ছিক Gemini API Key)</summary>
+          <div style="margin-top:9px;display:flex;flex-direction:column;gap:7px">
+            <p style="font-size:0.76rem;color:var(--text-3);margin:0">টানা/জটিল বাংলা হাতের লেখা বা হাতে আঁকা কোষের চিত্র সরাসরি AI ভিশন দিয়ে মূল্যায়ন করতে আপনার ফ্রি Gemini API Key দিন (শুধু আপনার ব্রাউজারে সেভ থাকবে):</p>
+            <div style="display:flex;gap:6px">
+              <input id="geminiApiKeyInput" class="ai-input" type="password" placeholder="AIzaSy... (Gemini API Key)" style="flex:1;font-size:0.8rem" />
+              <button type="button" id="saveGeminiKeyBtn" class="secondary-btn" style="padding:7px 10px;font-size:0.78rem">সেভ</button>
+            </div>
+            <button type="button" id="runVisionBtn" class="secondary-btn" style="width:100%;padding:8px;border-color:var(--pink);color:var(--pink);font-weight:700">
+              🤖 ডিপ AI ভিশন দিয়ে খাতার ছবি মূল্যায়ন করুন
+            </button>
+          </div>
+        </details>
+
+        <div id="checkerResult"></div>
+      </div>
+
+      <!-- AI TAB 3: TEACH NOTES -->
+      <div id="ai-panel-teach" class="ai-panel">
+        <p style="font-size:0.84rem;color:var(--text-3)">নিজের শর্ট নোট বা ক্লাস ট্রিকস সেভ করুন। সেভ করা নোট সাথে সাথেই প্রশ্নোত্তর ট্যাবে পাওয়া যাবে।</p>
+        <form id="teachForm" style="display:flex;flex-direction:column;gap:8px">
+          <input id="teachKey" class="ai-input" type="text" placeholder="কীওয়ার্ড (যেমন: ঘনমাত্রা শর্টকাট, ফুয়েল সেল)" />
+          <textarea id="teachVal" class="ai-textarea" rows="3" placeholder="বাংলা ব্যাখ্যা বা সূত্র লিখুন..."></textarea>
+          <button type="submit" class="primary-btn">AI মেমোরিতে সেভ করুন 💾</button>
+        </form>
+        <div style="font-size:0.84rem;color:var(--gold);font-weight:700;margin-top:4px">সংরক্ষিত নোটসমূহ:</div>
+        <div id="savedNotesList" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ABOUT / OWNER SETTINGS MODAL -->
+  <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="color:var(--gold);font-size:1.15rem">⚡ MADE BY ERC-YAN</h3>
+        <button type="button" id="closeAboutBtn" class="secondary-btn">✕</button>
+      </div>
+      <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:10px">
+        <strong>HSC রসায়ন ২য় পত্র — অধ্যায় ৪: তড়িৎ রসায়ন</strong><br />
+        ক্রেডিট ও সংকলন: <strong style="color:var(--cyan)">MD SAMIUL ISLAM</strong>
+      </p>
+      <p style="color:var(--text-3);font-size:0.84rem;margin-bottom:14px">
+        এই অ্যাপটি সম্পূর্ণ অফলাইন-সাপোর্টেড এবং সরাসরি GitHub Pages-এ হোস্ট করার উপযোগী করে তৈরি।
+      </p>
+
+      <div id="ownerSettingsBox" style="display:none;border-top:1px solid var(--border);padding-top:14px;margin-top:12px">
+        <div style="color:var(--pink);font-weight:700;font-size:0.9rem;margin-bottom:8px">🔐 Owner পাসওয়ার্ড সেটিংস (এই ব্রাউজারে কার্যকর)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <input id="newStudentPw" class="ai-input" type="text" placeholder="নতুন Student Password" />
+          <input id="newOwnerPin" class="ai-input" type="text" placeholder="নতুন Owner PIN" />
+        </div>
+        <button type="button" id="saveCredsBtn" class="primary-btn" style="width:100%">পাসওয়ার্ড আপডেট করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- MODULAR DATA & LAB SCRIPTS -->
+  <script src="data-chapters.js"></script>
+  <script src="labs-and-diagrams.js"></script>
+  <script src="data-sq.js"></script>
+  <script src="data-cq.js"></script>
+  <script src="data-mcq.js"></script>
+
+  <script>
+    (function () {
+      // ============================================================
+      // SAFE STORAGE HELPERS
+      // ============================================================
+      const STORE_KEYS = {
+        auth: "erc_yan_chem4_auth",
+        creds: "erc_yan_chem4_creds",
+        mcqAnswers: "erc_yan_chem4_mcq_ans",
+        mcqBookmarks: "erc_yan_chem4_mcq_bm",
+        mcqWrong: "erc_yan_chem4_mcq_wrong",
+        customNotes: "erc_yan_chem4_custom_notes"
+      };
+
+      function safeGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+
+      function renderRichText(str) {
+        // Safely allow inline formatting tags from verified chapter/CQ data while escaping any unsafe HTML
+        const raw = String(str || "");
+        const tokens = [];
+        const safeTagRe = /<(\/?)(strong|code|em|sub|sup|b|i|br)\s*\/?>|<span\s+class=['"]tag-inline['"]>|<\/span>/gi;
+        const placeholdered = raw.replace(safeTagRe, (match) => {
+          const idx = tokens.length;
+          tokens.push(match);
+          return `@@TAG_${idx}@@`;
+        });
+        let escaped = escapeHtml(placeholdered).replace(/\n/g, "<br>");
+        tokens.forEach((tag, idx) => {
+          escaped = escaped.replace(`@@TAG_${idx}@@`, tag);
+        });
+        return escaped;
+      }
+
+      function stripHtml(str) {
+        return String(str || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, " ").replace(/[ \t]{2,}/g, " ").trim();
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      // ============================================================
+      // DATA REFERENCES
+      // ============================================================
+      const META = window.CHAPTER_META || {
+        title: "তড়িৎ রসায়ন (Electrochemistry)",
+        subtitle: "HSC 27 কমপ্লিট স্টাডি অ্যাপ",
+        studentPasswordDefault: "HSC27",
+        ownerPinDefault: "2027"
+      };
+      const TOPICS = window.CHAPTER_TOPICS || [];
+      const VIDEOS = window.VIDEO_LECTURES || [];
+      const SQ_DATA = window.SQ_DATA || [];
+      const CQ_DATA = window.CQ_DATA || [];
+      const MCQ_DATA = window.MCQ_DATA || [];
+
+      // ============================================================
+      // ACCESS LOCK SCREEN
+      // ============================================================
+      let lockMode = "student";
+      let isOwner = false;
+
+      function getCreds() {
+        const saved = safeGet(STORE_KEYS.creds, null);
+        return {
+          student: (saved && saved.student) || META.studentPasswordDefault || "HSC27",
+          owner: (saved && saved.owner) || META.ownerPinDefault || "2027"
+        };
+      }
+
+      function unlockApp(role) {
+        isOwner = role === "owner";
+        document.getElementById("lockScreen").classList.add("hidden");
+        const ob = document.getElementById("ownerBadge");
+        const os = document.getElementById("ownerSettingsBox");
+        if (ob) ob.classList.toggle("show", isOwner);
+        if (os) os.style.display = isOwner ? "block" : "none";
+        showToast(isOwner ? "Owner মোডে আনলক হয়েছে" : "স্বাগতম! পড়াশোনা শুরু করুন");
+      }
+
+      function initLockScreen() {
+        try { localStorage.removeItem(STORE_KEYS.auth); } catch (e) {}
+        const lockEl = document.getElementById("lockScreen");
+        const lockInp = document.getElementById("lockInput");
+        if (lockEl) lockEl.classList.remove("hidden");
+        if (lockInp) setTimeout(() => lockInp.focus(), 100);
+
+        document.querySelectorAll("[data-lock-mode]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-lock-mode]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            lockMode = btn.dataset.lockMode;
+            const inp = document.getElementById("lockInput");
+            inp.value = "";
+            inp.placeholder = lockMode === "owner" ? "Owner PIN লিখুন" : "শিক্ষার্থী পাসওয়ার্ড লিখুন";
+            document.getElementById("lockError").textContent = "";
+          });
+        });
+
+        document.getElementById("lockForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = document.getElementById("lockInput").value.trim();
+          const creds = getCreds();
+          const err = document.getElementById("lockError");
+          if (lockMode === "owner") {
+            if (val === creds.owner) {
+              err.textContent = "";
+              unlockApp("owner");
+            } else {
+              err.textContent = "ভুল Owner PIN! আবার চেষ্টা করুন।";
+            }
+          } else {
+            if (val.toUpperCase() === creds.student.toUpperCase() || val === creds.owner) {
+              err.textContent = "";
+              unlockApp(val === creds.owner ? "owner" : "student");
+            } else {
+              err.textContent = "ভুল পাসওয়ার্ড! সঠিক শিক্ষার্থী পাসওয়ার্ড দিন।";
+            }
+          }
+        });
+
+        document.getElementById("lockNowBtn").addEventListener("click", () => {
+          document.getElementById("lockInput").value = "";
+          document.getElementById("lockError").textContent = "";
+          document.getElementById("lockScreen").classList.remove("hidden");
+        });
+
+        document.getElementById("saveCredsBtn").addEventListener("click", () => {
+          const ns = document.getElementById("newStudentPw").value.trim();
+          const no = document.getElementById("newOwnerPin").value.trim();
+          const cur = getCreds();
+          safeSet(STORE_KEYS.creds, {
+            student: ns || cur.student,
+            owner: no || cur.owner
+          });
+          document.getElementById("newStudentPw").value = "";
+          document.getElementById("newOwnerPin").value = "";
+          showToast("পাসওয়ার্ড সফলভাবে আপডেট হয়েছে!");
+        });
+      }
+
+      // ============================================================
+      // NAVIGATION
+      // ============================================================
+      let labsInitialized = false;
+      function initNav() {
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const view = btn.dataset.view;
+            document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+            const target = document.getElementById("view-" + view);
+            if (target) target.classList.add("active");
+
+            if (view === "labs") {
+              if (!labsInitialized && window.ElectroLabs) {
+                window.ElectroLabs.init();
+                labsInitialized = true;
+              }
+            } else if (window.ElectroLabs && window.ElectroLabs.stop) {
+              window.ElectroLabs.stop();
+            }
+          });
+        });
+
+        document.getElementById("cntTopics").textContent = TOPICS.length;
+        document.getElementById("cntVideos").textContent = VIDEOS.length;
+        document.getElementById("cntSq").textContent = SQ_DATA.length;
+        document.getElementById("cntCq").textContent = CQ_DATA.length;
+        document.getElementById("cntMcq").textContent = MCQ_DATA.length;
+      }
+
+      // ============================================================
+      // VIEW 1: CHAPTER NOTES
+      // ============================================================
+      let activeTopicId = TOPICS[0] ? TOPICS[0].id : null;
+
+      function renderFlowchart(steps) {
+        if (!Array.isArray(steps) || !steps.length) return "";
+        return `
+          <div class="flowchart-box">
+            ${steps.map((s, idx) => `
+              <div class="flow-node">${escapeHtml(s)}</div>
+              ${idx < steps.length - 1 ? '<div class="flow-arrow">↓</div>' : ''}
+            `).join("")}
+          </div>
+        `;
+      }
+
+      function renderTopicList(query) {
+        const list = document.getElementById("topicList");
+        const q = (query || "").trim().toLowerCase();
+        const filtered = TOPICS.filter(t => {
+          if (!q) return true;
+          const hay = [t.title, t.enTitle, t.summary, ...(t.tags || [])].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!filtered.length) {
+          list.innerHTML = `<div style="color:var(--text-3);font-size:0.86rem;padding:8px">কোনো টপিক পাওয়া যায়নি।</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(t => `
+          <button type="button" class="topic-item ${t.id === activeTopicId ? "active" : ""}" data-tid="${escapeHtml(t.id)}">
+            <span class="topic-num">${t.order || "•"}</span>
+            <span>${escapeHtml(t.title)}</span>
+          </button>
+        `).join("");
+
+        list.querySelectorAll("[data-tid]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeTopicId = btn.dataset.tid;
+            renderTopicList(document.getElementById("topicSearch").value);
+            renderTopicDetail();
+          });
+        });
+      }
+
+      function renderTopicDetail() {
+        const container = document.getElementById("topicDetail");
+        const topic = TOPICS.find(t => t.id === activeTopicId) || TOPICS[0];
+        if (!topic) {
+          container.innerHTML = "<p>নোট লোড হয়নি।</p>";
+          return;
+        }
+
+        const tagsHtml = (topic.tags || []).map((tg, i) => {
+          const cls = i % 3 === 1 ? "cyan" : (i % 3 === 2 ? "pink" : "");
+          return `<span class="board-tag ${cls}">${escapeHtml(tg)}</span>`;
+        }).join("");
+
+        const sectionsHtml = (topic.sections || []).map(sec => {
+          const pts = Array.isArray(sec.points) && sec.points.length
+            ? `<ul class="note-points">${sec.points.map(p => `<li>${renderRichText(p)}</li>`).join("")}</ul>`
+            : "";
+          const forms = Array.isArray(sec.formulas) && sec.formulas.length
+            ? `<div class="formula-grid">${sec.formulas.map(f => `<div class="formula-box">${renderRichText(f)}</div>`).join("")}</div>`
+            : "";
+          let tbl = "";
+          if (sec.table && sec.table.headers && sec.table.rows) {
+            tbl = `
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr>${sec.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+                  <tbody>
+                    ${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${renderRichText(c)}</td>`).join("")}</tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
+          const flow = renderFlowchart(sec.flowchart);
+          return `
+            <div class="note-section">
+              <h3>✦ ${escapeHtml(sec.heading)}</h3>
+              ${pts}${forms}${tbl}${flow}
+            </div>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="topic-header">
+            <div class="topic-title-row">
+              <span style="font-size:1.5rem">${escapeHtml(topic.icon || "📘")}</span>
+              <h2>${escapeHtml(topic.title)}</h2>
+            </div>
+            <div class="en-sub">${escapeHtml(topic.enTitle || "")}</div>
+            <div class="tag-row">${tagsHtml}</div>
+            <div class="topic-summary">${escapeHtml(topic.summary || "")}</div>
+          </div>
+          ${renderFlowchart(topic.flowchart)}
+          <div style="margin-top:16px">${sectionsHtml}</div>
+          <div class="topic-pager">
+            <button type="button" class="pager-btn" id="prevTopicBtn" ${TOPICS.indexOf(topic) <= 0 ? "disabled" : ""}>← পূর্ববর্তী টপিক</button>
+            <button type="button" class="pager-btn" id="nextTopicBtn" ${TOPICS.indexOf(topic) >= TOPICS.length - 1 ? "disabled" : ""}>পরবর্তী টপিক →</button>
+          </div>
+        `;
+        const idx = TOPICS.indexOf(topic);
+        const prevBtn = document.getElementById("prevTopicBtn");
+        const nextBtn = document.getElementById("nextTopicBtn");
+        if (prevBtn && idx > 0) {
+          prevBtn.addEventListener("click", () => {
+            activeTopicId = TOPICS[idx - 1].id;
+            renderTopicList(document.getElementById("topicSearch").value);
+            renderTopicDetail();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        if (nextBtn && idx < TOPICS.length - 1) {
+          nextBtn.addEventListener("click", () => {
+            activeTopicId = TOPICS[idx + 1].id;
+            renderTopicList(document.getElementById("topicSearch").value);
+            renderTopicDetail();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+      }
+
+      function initNotes() {
+        renderTopicList("");
+        renderTopicDetail();
+        document.getElementById("topicSearch").addEventListener("input", (e) => {
+          renderTopicList(e.target.value);
+        });
+      }
+
+      // ============================================================
+      // VIEW 3: VIDEOS
+      // ============================================================
+      let activeVideoCat = "সব";
+      function initVideos() {
+        const cats = ["সব", ...Array.from(new Set(VIDEOS.map(v => v.category)))];
+        const bar = document.getElementById("videoCatPills");
+        bar.innerHTML = cats.map(c => `
+          <button type="button" class="filter-pill ${c === activeVideoCat ? "active" : ""}" data-vcat="${escapeHtml(c)}">${escapeHtml(c)}</button>
+        `).join("");
+
+        bar.querySelectorAll("[data-vcat]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeVideoCat = btn.dataset.vcat;
+            bar.querySelectorAll("[data-vcat]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderVideos();
+          });
+        });
+        document.getElementById("videoSearch").addEventListener("input", renderVideos);
+        renderVideos();
+      }
+
+      function renderVideos() {
+        const q = (document.getElementById("videoSearch").value || "").trim().toLowerCase();
+        const list = VIDEOS.filter(v => {
+          const catOk = activeVideoCat === "সব" || v.category === activeVideoCat;
+          const qOk = !q || (v.title + " " + v.channel + " " + v.category + " " + (v.topics || []).join(" ")).toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        const grid = document.getElementById("videoGrid");
+        if (!list.length) {
+          grid.innerHTML = `<div class="note-section">কোনো ভিডিও পাওয়া যায়নি।</div>`;
+          return;
+        }
+        grid.innerHTML = list.map(v => {
+          const thumbUrl = v.ytId ? `https://i.ytimg.com/vi/${encodeURIComponent(v.ytId)}/hqdefault.jpg` : "";
+          const topicTags = Array.isArray(v.topics)
+            ? `<div class="tag-row" style="margin:8px 0 4px">${v.topics.map(tp => `<span class="board-tag">${escapeHtml(tp)}</span>`).join("")}</div>`
+            : "";
+          return `
+          <div class="video-card">
+            <div>
+              ${thumbUrl ? `<div class="video-thumb"><img src="${thumbUrl}" alt="${escapeHtml(v.title)}" loading="lazy" /></div>` : ""}
+              <div class="video-top" style="margin-bottom:8px">
+                <span class="board-tag cyan">${escapeHtml(v.category)}</span>
+                <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--gold)">⏱ ${escapeHtml(v.duration)}</span>
+              </div>
+              <div class="video-title">${escapeHtml(v.title)}</div>
+              ${topicTags}
+            </div>
+            <div>
+              <div class="video-meta" style="margin-bottom:10px">
+                <span>📺 ${escapeHtml(v.channel)}</span>
+              </div>
+              <a class="watch-btn" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">▶ YouTube-এ ক্লাস দেখুন</a>
+            </div>
+          </div>
+        `;
+        }).join("");
+      }
+
+      // ============================================================
+      // VIEW 4: SQ BANK
+      // ============================================================
+      let sqType = "all";
+      let sqAllOpen = false;
+
+      function initSq() {
+        const topics = ["সব টপিক", ...Array.from(new Set(SQ_DATA.map(x => x.topic)))];
+        const sel = document.getElementById("sqTopicFilter");
+        sel.innerHTML = topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+        sel.addEventListener("change", renderSq);
+        document.getElementById("sqSearch").addEventListener("input", renderSq);
+
+        document.querySelectorAll("[data-sq-type]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            sqType = btn.dataset.sqType;
+            document.querySelectorAll("[data-sq-type]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderSq();
+          });
+        });
+
+        document.getElementById("toggleAllSqBtn").addEventListener("click", (e) => {
+          sqAllOpen = !sqAllOpen;
+          e.target.textContent = sqAllOpen ? "সব উত্তর লুকান" : "সব উত্তর দেখুন";
+          document.querySelectorAll("#sqList .qa-card").forEach(c => c.classList.toggle("open", sqAllOpen));
+        });
+
+        renderSq();
+      }
+
+      function renderSq() {
+        const topic = document.getElementById("sqTopicFilter").value;
+        const q = (document.getElementById("sqSearch").value || "").trim().toLowerCase();
+        const filtered = SQ_DATA.filter(item => {
+          const typeOk = sqType === "all" || (item.type && item.type.startsWith(sqType));
+          const topicOk = topic === "সব টপিক" || item.topic === topic;
+          const qOk = !q || (item.q + " " + item.a + " " + item.board + " " + item.topic).toLowerCase().includes(q);
+          return typeOk && topicOk && qOk;
+        });
+
+        const wrap = document.getElementById("sqList");
+        wrap.innerHTML = filtered.map((item, idx) => `
+          <div class="qa-card ${sqAllOpen ? "open" : ""}">
+            <button type="button" class="qa-head">
+              <div>
+                <div class="tag-row" style="margin-bottom:4px">
+                  <span class="board-tag ${item.type.startsWith("ক") ? "" : "pink"}">${escapeHtml(item.type)}</span>
+                  <span class="board-tag cyan">${escapeHtml(item.topic)}</span>
+                  <span class="board-tag">${escapeHtml(item.board)}</span>
+                </div>
+                <div class="qa-q">${idx + 1}. ${escapeHtml(item.q)}</div>
+              </div>
+              <span class="qa-chevron">▾</span>
+            </button>
+            <div class="qa-body">
+              <div class="qa-answer">${escapeHtml(item.a)}</div>
+            </div>
+          </div>
+        `).join("");
+
+        wrap.querySelectorAll(".qa-head").forEach(btn => {
+          btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+        });
+      }
+
+      // ============================================================
+      // VIEW 5: CQ BANK
+      // ============================================================
+      let cqTopic = "সব";
+      let cqAllOpen = false;
+
+      function initCq() {
+        const topics = ["সব", ...Array.from(new Set(CQ_DATA.map(x => x.topic)))];
+        const bar = document.getElementById("cqTopicPills");
+        bar.innerHTML = topics.map(t => `
+          <button type="button" class="filter-pill ${t === cqTopic ? "active" : ""}" data-cq-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>
+        `).join("");
+
+        bar.querySelectorAll("[data-cq-topic]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            cqTopic = btn.dataset.cqTopic;
+            bar.querySelectorAll("[data-cq-topic]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderCq();
+          });
+        });
+
+        document.getElementById("toggleAllCqBtn").addEventListener("click", (e) => {
+          cqAllOpen = !cqAllOpen;
+          e.target.textContent = cqAllOpen ? "সব সমাধান লুকান" : "সব সমাধান দেখুন";
+          document.querySelectorAll("#cqList .qa-card").forEach(c => c.classList.toggle("open", cqAllOpen));
+        });
+
+        document.getElementById("cqSearch").addEventListener("input", renderCq);
+        renderCq();
+      }
+
+      function renderCq() {
+        const q = (document.getElementById("cqSearch").value || "").trim().toLowerCase();
+        const filtered = CQ_DATA.filter(item => {
+          const tOk = cqTopic === "সব" || item.topic === cqTopic;
+          const qOk = !q || (item.title + " " + item.stem + " " + item.board + " " + item.topic).toLowerCase().includes(q);
+          return tOk && qOk;
+        });
+        const wrap = document.getElementById("cqList");
+        wrap.innerHTML = filtered.map((item, idx) => `
+          <div class="qa-card ${cqAllOpen ? "open" : ""}">
+            <button type="button" class="qa-head">
+              <div style="width:100%">
+                <div class="tag-row" style="margin-bottom:4px">
+                  <span class="board-tag">${escapeHtml(item.board)}</span>
+                  <span class="board-tag cyan">${escapeHtml(item.topic)}</span>
+                </div>
+                <div class="qa-q">সৃজনশীল ${idx + 1}: ${escapeHtml(item.title)}</div>
+                <div class="cq-stem"><strong>উদ্দীপক:</strong> ${renderRichText(item.stem)}</div>
+              </div>
+              <span class="qa-chevron">▾</span>
+            </button>
+            <div class="qa-body">
+              <div class="cq-part">
+                <div class="cq-part-q">${renderRichText(item.gaQ)}</div>
+                <div class="cq-part-a">${renderRichText(item.gaA)}</div>
+              </div>
+              <div class="cq-part">
+                <div class="cq-part-q">${renderRichText(item.ghaQ)}</div>
+                <div class="cq-part-a">${renderRichText(item.ghaA)}</div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        wrap.querySelectorAll(".qa-head").forEach(btn => {
+          btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+        });
+      }
+
+      // ============================================================
+      // VIEW 6: MCQ BANK (BOOKMARK + WRONG REVISION)
+      // ============================================================
+      let mcqMode = "all";
+      let mcqAnswers = safeGet(STORE_KEYS.mcqAnswers, {});
+      let mcqBookmarks = safeGet(STORE_KEYS.mcqBookmarks, []);
+      let mcqWrong = safeGet(STORE_KEYS.mcqWrong, []);
+      let resetConfirmPending = false;
+
+      function updateStats() {
+        const total = MCQ_DATA.length;
+        const answeredIds = Object.keys(mcqAnswers);
+        let correctCount = 0;
+        answeredIds.forEach(id => {
+          const q = MCQ_DATA.find(m => m.id === id);
+          if (q && mcqAnswers[id] === q.ans) correctCount++;
+        });
+        const acc = answeredIds.length ? Math.round((correctCount / answeredIds.length) * 100) : 0;
+
+        document.getElementById("statMcqDone").textContent = `${answeredIds.length}/${total}`;
+        document.getElementById("statAccuracy").textContent = `${acc}%`;
+        document.getElementById("statBookmarks").textContent = mcqBookmarks.length;
+        document.getElementById("statWrong").textContent = mcqWrong.length;
+        document.getElementById("bmCountPill").textContent = mcqBookmarks.length;
+        document.getElementById("wrongCountPill").textContent = mcqWrong.length;
+        const pctDone = total ? Math.round((answeredIds.length / total) * 100) : 0;
+        const pf = document.getElementById("heroProgressFill");
+        const pp = document.getElementById("heroProgressPct");
+        if (pf) pf.style.width = pctDone + "%";
+        if (pp) pp.textContent = pctDone + "%";
+      }
+
+      function initMcq() {
+        const topics = ["সব টপিক", ...Array.from(new Set(MCQ_DATA.map(x => x.topic)))];
+        const sel = document.getElementById("mcqTopicFilter");
+        sel.innerHTML = topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+        sel.addEventListener("change", renderMcq);
+        document.getElementById("mcqSearch").addEventListener("input", renderMcq);
+
+        document.querySelectorAll("[data-mcq-mode]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            mcqMode = btn.dataset.mcqMode;
+            document.querySelectorAll("[data-mcq-mode]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderMcq();
+          });
+        });
+
+        document.getElementById("resetMcqBtn").addEventListener("click", (e) => {
+          if (!resetConfirmPending) {
+            resetConfirmPending = true;
+            e.target.textContent = "নিশ্চিত? আবার ক্লিক করুন";
+            setTimeout(() => {
+              resetConfirmPending = false;
+              e.target.textContent = "রিসেট অনুশীলন";
+            }, 3500);
+            return;
+          }
+          resetConfirmPending = false;
+          e.target.textContent = "রিসেট অনুশীলন";
+          mcqAnswers = {};
+          safeSet(STORE_KEYS.mcqAnswers, mcqAnswers);
+          updateStats();
+          renderMcq();
+          showToast("MCQ অনুশীলন রিসেট করা হয়েছে");
+        });
+
+        updateStats();
+        renderMcq();
+      }
+
+      function renderMcq() {
+        const topic = document.getElementById("mcqTopicFilter").value;
+        const q = (document.getElementById("mcqSearch").value || "").trim().toLowerCase();
+        const filtered = MCQ_DATA.filter(m => {
+          const topicOk = topic === "সব টপিক" || m.topic === topic;
+          const modeOk = mcqMode === "all"
+            || (mcqMode === "bookmarked" && mcqBookmarks.includes(m.id))
+            || (mcqMode === "wrong" && mcqWrong.includes(m.id));
+          const qOk = !q || (m.q + " " + m.board + " " + m.topic + " " + m.exp).toLowerCase().includes(q);
+          return topicOk && modeOk && qOk;
+        });
+
+        const wrap = document.getElementById("mcqList");
+        if (!filtered.length) {
+          const emptyMsg = mcqMode === "bookmarked"
+            ? "এখনো কোনো MCQ বুকমার্ক করা হয়নি।"
+            : mcqMode === "wrong"
+              ? "অভিনন্দন! ভুল রিভিশন তালিকায় কোনো প্রশ্ন নেই।"
+              : "এই ফিল্টারে কোনো প্রশ্ন নেই।";
+          wrap.innerHTML = `<div class="note-section" style="text-align:center;color:var(--text-3)">${emptyMsg}</div>`;
+          return;
+        }
+
+        const letters = ["ক", "খ", "গ", "ঘ"];
+        wrap.innerHTML = filtered.map((m, idx) => {
+          const chosen = mcqAnswers[m.id];
+          const answered = typeof chosen === "number";
+          const isBm = mcqBookmarks.includes(m.id);
+          const isWrongFlag = mcqWrong.includes(m.id);
+
+          const optsHtml = m.options.map((opt, oi) => {
+            let cls = "";
+            if (answered) {
+              if (oi === m.ans) cls = "correct";
+              else if (oi === chosen && chosen !== m.ans) cls = "wrong";
+            }
+            return `
+              <button type="button" class="mcq-opt ${cls}" data-mcq-id="${escapeHtml(m.id)}" data-opt-idx="${oi}">
+                <strong style="color:var(--gold)">${letters[oi]})</strong>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join("");
+
+          return `
+            <div class="mcq-card">
+              <div class="mcq-top">
+                <div class="tag-row" style="margin:0">
+                  <span class="board-tag cyan">${escapeHtml(m.topic)}</span>
+                  <span class="board-tag">${escapeHtml(m.board)}</span>
+                  ${isWrongFlag ? '<span class="board-tag pink">ভুল রিভিশন</span>' : ''}
+                </div>
+                <button type="button" class="bookmark-btn ${isBm ? "saved" : ""}" data-bm-id="${escapeHtml(m.id)}">
+                  ${isBm ? "★ বুকমার্কড" : "☆ বুকমার্ক"}
+                </button>
+              </div>
+              <div class="mcq-q">${idx + 1}. ${escapeHtml(m.q)}</div>
+              <div class="mcq-opts">${optsHtml}</div>
+              ${answered ? `<div class="mcq-exp"><strong>ব্যাখ্যা:</strong> ${escapeHtml(m.exp)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        wrap.querySelectorAll("[data-mcq-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.mcqId;
+            const oi = parseInt(btn.dataset.optIdx, 10);
+            const q = MCQ_DATA.find(x => x.id === id);
+            if (!q) return;
+            mcqAnswers[id] = oi;
+            safeSet(STORE_KEYS.mcqAnswers, mcqAnswers);
+
+            if (oi !== q.ans) {
+              if (!mcqWrong.includes(id)) {
+                mcqWrong.push(id);
+                safeSet(STORE_KEYS.mcqWrong, mcqWrong);
+              }
+            } else {
+              // Remove from wrong revision list once answered correctly
+              if (mcqWrong.includes(id)) {
+                mcqWrong = mcqWrong.filter(x => x !== id);
+                safeSet(STORE_KEYS.mcqWrong, mcqWrong);
+                showToast("সঠিক উত্তর! ভুল রিভিশন থেকে সরানো হয়েছে ✓");
+              }
+            }
+            updateStats();
+            renderMcq();
+          });
+        });
+
+        wrap.querySelectorAll("[data-bm-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.bmId;
+            if (mcqBookmarks.includes(id)) {
+              mcqBookmarks = mcqBookmarks.filter(x => x !== id);
+              showToast("বুকমার্ক সরানো হয়েছে");
+            } else {
+              mcqBookmarks.push(id);
+              showToast("বুকমার্ক সেভ হয়েছে ★");
+            }
+            safeSet(STORE_KEYS.mcqBookmarks, mcqBookmarks);
+            updateStats();
+            renderMcq();
+          });
+        });
+      }
+
+      // ============================================================
+      // ERC-YAN TEACHER AI ASSISTANT
+      // ============================================================
+      let ttsEnabled = false;
+      let customNotes = safeGet(STORE_KEYS.customNotes, []);
+
+      function speakBangla(text) {
+        if (!ttsEnabled || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text.slice(0, 420));
+          const voices = window.speechSynthesis.getVoices();
+          const bnVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("bn"));
+          if (bnVoice) u.voice = bnVoice;
+          u.lang = bnVoice ? bnVoice.lang : "bn-BD";
+          u.rate = 0.98;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function appendChat(role, text) {
+        const log = document.getElementById("aiChatLog");
+        const div = document.createElement("div");
+        div.className = "chat-msg " + role;
+        div.textContent = text;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function answerQuery(rawQuery) {
+        const q = rawQuery.trim().toLowerCase();
+        if (!q) return "অনুগ্রহ করে একটি প্রশ্ন বা কীওয়ার্ড লিখুন।";
+
+        // 1. Check user-taught notes first
+        for (const n of customNotes) {
+          if (q.includes(n.key.toLowerCase()) || n.key.toLowerCase().includes(q)) {
+            return `🧠 আপনার শেখানো নোট (${n.key}):\n${n.val}`;
+          }
+        }
+
+        // 2. Check SQ_DATA
+        const sqMatch = SQ_DATA.find(s =>
+          (s.q + " " + s.topic + " " + s.a).toLowerCase().includes(q)
+        );
+        if (sqMatch) {
+          return `📝 ${sqMatch.q}\n\nউত্তর (${sqMatch.board}):\n${sqMatch.a}`;
+        }
+
+        // 3. Check CHAPTER_TOPICS & sections
+        const tokens = q.split(/\s+/).filter(w => w.length >= 2);
+        let bestScore = 0;
+        let bestReply = "";
+
+        TOPICS.forEach(t => {
+          (t.sections || []).forEach(sec => {
+            const hay = [t.title, t.enTitle, sec.heading, ...(sec.points || []), ...(sec.formulas || [])].join(" ").toLowerCase();
+            let score = 0;
+            if (hay.includes(q)) score += 6;
+            tokens.forEach(tk => { if (hay.includes(tk)) score += 2; });
+            if (score > bestScore) {
+              bestScore = score;
+              const lines = [];
+              lines.push(`📘 ${t.title} — ${sec.heading}`);
+              if (sec.formulas && sec.formulas.length) {
+                lines.push("মূল সূত্র:\n" + sec.formulas.slice(0, 3).map(f => "• " + stripHtml(f)).join("\n"));
+              }
+              if (sec.points && sec.points.length) {
+                lines.push("গুরুত্বপূর্ণ তথ্য:\n" + sec.points.slice(0, 4).map(p => "• " + p).join("\n"));
+              }
+              bestReply = lines.join("\n\n");
+            }
+          });
+        });
+
+        if (bestScore >= 2 && bestReply) return bestReply;
+
+        return "এই প্রশ্নের সরাসরি মিল পাওয়া যায়নি। নিচের কীওয়ার্ডগুলো চেষ্টা করুন: ফ্যারাডের সূত্র, নার্নস্ট সমীকরণ, লবণ সেতু, লেড-এসিড ব্যাটারি, লিথিয়াম-আয়ন, সক্রিয়তা সিরিজ, কোষ ধ্রুবক — অথবা 'নোট শেখান' ট্যাবে নিজের নোট যুক্ত করুন।";
+      }
+
+      function renderSavedNotes() {
+        const box = document.getElementById("savedNotesList");
+        if (!customNotes.length) {
+          box.innerHTML = `<div style="color:var(--text-3);font-size:0.84rem">এখনো কোনো নিজস্ব নোট সেভ করা হয়নি।</div>`;
+          return;
+        }
+        box.innerHTML = customNotes.map((n, idx) => `
+          <div class="saved-note-item">
+            <div>
+              <div style="color:var(--cyan);font-weight:700;font-size:0.88rem">${escapeHtml(n.key)}</div>
+              <div style="color:var(--text-2);font-size:0.84rem;white-space:pre-line">${escapeHtml(n.val)}</div>
+            </div>
+            <button type="button" class="del-note-btn" data-del-note="${idx}">মুছুন</button>
+          </div>
+        `).join("");
+
+        box.querySelectorAll("[data-del-note]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.delNote, 10);
+            customNotes.splice(idx, 1);
+            safeSet(STORE_KEYS.customNotes, customNotes);
+            renderSavedNotes();
+            showToast("নোট মুছে ফেলা হয়েছে");
+          });
+        });
+      }
+
+      // ============================================================
+      // MCQ MODEL TEST ENGINE (PRO HSC EXAM + OMR FLAG + ANALYTICS + HISTORY)
+      // ============================================================
+      const MT_HISTORY_KEY = "ercyan_chem4_mt_history";
+      let mtQuestions = [];
+      let mtAnswers = {};
+      let mtFlagged = new Set();
+      let mtTimerId = null;
+      let mtSecondsLeft = 0;
+      let mtTotalSeconds = 0;
+      let mtNegMode = false;
+      let mtSelectedTopicLabel = "সব টপিক";
+      let mtReviewFilter = "all";
+      let mtHistory = safeGet(MT_HISTORY_KEY, []);
+      if (!Array.isArray(mtHistory)) mtHistory = [];
+
+      function formatTimer(sec) {
+        const s = Math.max(0, sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function stopMtTimer() {
+        if (mtTimerId) {
+          clearInterval(mtTimerId);
+          mtTimerId = null;
+        }
+      }
+
+      function renderMtHistory() {
+        const wrap = document.getElementById("mtHistoryWrap");
+        const bestEl = document.getElementById("mtBestBanner");
+        const listEl = document.getElementById("mtHistoryList");
+        if (!wrap || !mtHistory.length) {
+          if (wrap) wrap.style.display = "none";
+          return;
+        }
+        wrap.style.display = "block";
+        const bestPct = Math.max(...mtHistory.map(h => h.pct || 0));
+        bestEl.textContent = `🏆 মোট পরীক্ষা: ${mtHistory.length}টি • সর্বোচ্চ স্কোর: ${bestPct}%`;
+        listEl.innerHTML = mtHistory.slice(0, 6).map(h => `
+          <div class="mt-history-item">
+            <div>
+              <strong style="color:var(--text-1)">${escapeHtml(h.scoreText)}</strong>
+              <span style="color:var(--gold);margin-left:6px">(${h.pct}% • গ্রেড ${escapeHtml(h.grade)})</span>
+              <div style="font-size:0.74rem;color:var(--text-3)">${escapeHtml(h.topic)} • ${escapeHtml(h.mode)}</div>
+            </div>
+            <div style="font-size:0.74rem;color:var(--text-3);text-align:right">
+              <div>${escapeHtml(h.date)}</div>
+              <div>সময়: ${escapeHtml(h.elapsed)}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function updateMtPaletteUi() {
+        const answeredCount = Object.keys(mtAnswers).length;
+        const flaggedCount = mtFlagged.size;
+        document.getElementById("mtProgressTxt").textContent =
+          `উত্তরিত: ${answeredCount} / ${mtQuestions.length}${flaggedCount ? ` • 🚩 ফ্ল্যাগড: ${flaggedCount}` : ""}`;
+
+        const pal = document.getElementById("mtPalette");
+        pal.querySelectorAll("[data-mt-jump]").forEach(btn => {
+          const i = parseInt(btn.dataset.mtJump, 10);
+          const q = mtQuestions[i];
+          if (!q) return;
+          btn.classList.toggle("answered", mtAnswers[q.id] !== undefined && !mtFlagged.has(q.id));
+          btn.classList.toggle("flagged", mtFlagged.has(q.id));
+        });
+      }
+
+      function renderMtExam() {
+        const labels = ["ক", "খ", "গ", "ঘ"];
+        const pal = document.getElementById("mtPalette");
+        pal.innerHTML = `
+          <div class="mt-pal-legend" style="width:100%">
+            <span><span class="mt-dot" style="background:var(--cyan)"></span>উত্তরিত</span>
+            <span><span class="mt-dot" style="background:var(--gold)"></span>রিভিউ ফ্ল্যাগ</span>
+            <span><span class="mt-dot" style="background:var(--bg-3);border:1px solid var(--border)"></span>বাকি</span>
+          </div>
+          ${mtQuestions.map((q, i) => `
+            <button type="button" class="mt-pal-btn" data-mt-jump="${i}">${i + 1}</button>
+          `).join("")}
+        `;
+        pal.querySelectorAll("[data-mt-jump]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const el = document.getElementById("mt-q-" + btn.dataset.mtJump);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+
+        const list = document.getElementById("mtQuestionsList");
+        list.innerHTML = mtQuestions.map((m, idx) => `
+          <div id="mt-q-${idx}" class="mcq-card" style="margin-bottom:14px">
+            <div class="mcq-top">
+              <div class="tag-row" style="margin:0">
+                <span class="board-tag">প্রশ্ন ${idx + 1}</span>
+                <span class="board-tag cyan">${escapeHtml(m.topic)}</span>
+                <span class="board-tag pink">${escapeHtml(m.board)}</span>
+              </div>
+              <button type="button" class="mt-flag-btn" data-mt-flag="${escapeHtml(m.id)}">🚩 রিভিউ মার্ক</button>
+            </div>
+            <div class="mcq-q">${escapeHtml(m.q)}</div>
+            <div class="mcq-opts">
+              ${m.options.map((opt, oi) => `
+                <button type="button" class="mt-opt-exam" data-mt-qid="${escapeHtml(m.id)}" data-mt-oi="${oi}">
+                  <span class="opt-letter">${labels[oi]}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        list.querySelectorAll(".mt-opt-exam").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qid = btn.dataset.mtQid;
+            const oi = parseInt(btn.dataset.mtOi, 10);
+            mtAnswers[qid] = oi;
+            const card = btn.closest(".mcq-card");
+            card.querySelectorAll(".mt-opt-exam").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            updateMtPaletteUi();
+          });
+        });
+
+        list.querySelectorAll(".mt-flag-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qid = btn.dataset.mtFlag;
+            if (mtFlagged.has(qid)) {
+              mtFlagged.delete(qid);
+              btn.classList.remove("active");
+              btn.textContent = "🚩 রিভিউ মার্ক";
+            } else {
+              mtFlagged.add(qid);
+              btn.classList.add("active");
+              btn.textContent = "🚩 রিভিউ মার্কড";
+            }
+            updateMtPaletteUi();
+          });
+        });
+
+        updateMtPaletteUi();
+      }
+
+      function renderMtReviewList(labels) {
+        const container = document.getElementById("mtReviewCards");
+        if (!container) return;
+        const filtered = mtQuestions.map((m, idx) => ({ m, idx })).filter(({ m }) => {
+          const chosen = mtAnswers[m.id];
+          if (mtReviewFilter === "wrong") return chosen !== undefined && chosen !== m.ans;
+          if (mtReviewFilter === "skipped") return chosen === undefined;
+          return true;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="mt-card" style="color:var(--green);text-align:center">এই ফিল্টারে কোনো প্রশ্ন নেই — দারুণ!</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(({ m, idx }) => {
+          const chosen = mtAnswers[m.id];
+          const isOk = chosen === m.ans;
+          const statusHtml = chosen === undefined
+            ? `<span class="board-tag">উত্তরিত নয়</span>`
+            : isOk
+              ? `<span class="board-tag" style="background:rgba(52,211,153,0.16);color:var(--green);border-color:var(--green)">✓ সঠিক</span>`
+              : `<span class="board-tag pink">✗ ভুল (আপনার উত্তর: ${labels[chosen]})</span>`;
+          return `
+            <div class="mcq-card" style="margin-bottom:12px;border-color:${chosen === undefined ? "var(--border)" : isOk ? "rgba(52,211,153,0.4)" : "rgba(248,113,113,0.45)"}">
+              <div class="mcq-top">
+                <div class="tag-row" style="margin:0">
+                  <span class="board-tag">প্রশ্ন ${idx + 1}</span>
+                  ${statusHtml}
+                  <span class="board-tag cyan">${escapeHtml(m.topic)}</span>
+                  <span class="board-tag">${escapeHtml(m.board)}</span>
+                </div>
+              </div>
+              <div class="mcq-q">${escapeHtml(m.q)}</div>
+              <div style="font-size:0.86rem;color:var(--green);font-weight:700;margin-top:6px">সঠিক উত্তর: (${labels[m.ans]}) ${escapeHtml(m.options[m.ans])}</div>
+              <div class="mcq-exp" style="display:block;margin-top:8px"><strong>ব্যাখ্যা:</strong> ${escapeHtml(m.exp)}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function finishModelTest(autoSubmitted) {
+        stopMtTimer();
+        document.getElementById("mtExamBox").style.display = "none";
+        const resBox = document.getElementById("mtResultBox");
+        resBox.style.display = "block";
+        mtReviewFilter = "all";
+
+        let correct = 0, wrong = 0, skipped = 0;
+        const wrongItems = [];
+        const topicStats = {};
+
+        mtQuestions.forEach(q => {
+          if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, ok: 0 };
+          topicStats[q.topic].total++;
+          const chosen = mtAnswers[q.id];
+          if (chosen === undefined) skipped++;
+          else if (chosen === q.ans) {
+            correct++;
+            topicStats[q.topic].ok++;
+          } else {
+            wrong++;
+            wrongItems.push({ q, chosen });
+          }
+        });
+
+        const rawScore = mtNegMode ? Math.max(0, correct - wrong * 0.25) : correct;
+        const scoreDisp = mtNegMode ? rawScore.toFixed(2) : String(correct);
+        const pct = Math.round((rawScore / Math.max(1, mtQuestions.length)) * 100);
+        const grade = pct >= 80 ? "A+" : pct >= 70 ? "A" : pct >= 60 ? "A-" : pct >= 50 ? "B" : pct >= 40 ? "C" : "F";
+        const elapsedStr = formatTimer(mtTotalSeconds - mtSecondsLeft);
+        const labels = ["ক", "খ", "গ", "ঘ"];
+
+        // Save to local exam history
+        const nowStr = new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+        mtHistory.unshift({
+          date: nowStr,
+          scoreText: `${scoreDisp} / ${mtQuestions.length}`,
+          pct,
+          grade,
+          elapsed: elapsedStr,
+          topic: mtSelectedTopicLabel,
+          mode: mtNegMode ? "এডমিশন (-০.২৫)" : "HSC বোর্ড"
+        });
+        mtHistory = mtHistory.slice(0, 15);
+        safeSet(MT_HISTORY_KEY, mtHistory);
+        renderMtHistory();
+
+        const topicRowsHtml = Object.entries(topicStats).map(([tp, st]) => {
+          const tpPct = Math.round((st.ok / Math.max(1, st.total)) * 100);
+          const col = tpPct >= 80 ? "var(--green)" : tpPct >= 50 ? "var(--gold)" : "var(--red)";
+          return `
+            <div class="mt-topic-row">
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700">
+                <span>${escapeHtml(tp)}</span>
+                <span style="color:${col}">${st.ok}/${st.total} (${tpPct}%)</span>
+              </div>
+              <div class="score-bar-track" style="height:6px;margin:0"><div class="score-bar-fill" style="width:${tpPct}%;background:${col}"></div></div>
+            </div>
+          `;
+        }).join("");
+
+        resBox.innerHTML = `
+          <div class="mt-card" style="border-color:rgba(250,204,21,0.45)">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+              <div>
+                <h3 style="color:var(--gold);margin:0;font-size:1.2rem">🏆 মডেল টেস্ট ফলাফল ${autoSubmitted ? "(সময় শেষ — অটো জমা)" : ""}</h3>
+                <div style="color:var(--text-3);font-size:0.84rem;margin-top:3px">ব্যবহৃত সময়: ${elapsedStr} • গ্রেড: <strong style="color:var(--cyan)">${grade}</strong> • ${escapeHtml(mtSelectedTopicLabel)}</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                ${wrongItems.length ? `<button type="button" id="mtAddWrongBtn" class="secondary-btn" style="border-color:var(--pink);color:var(--pink)">🔁 ভুলগুলো রিভিশনে যোগ করুন (${wrongItems.length})</button>` : ""}
+                <button type="button" id="mtPrintBtn" class="secondary-btn">🖨️ ফলাফল প্রিন্ট</button>
+                <button type="button" id="mtRestartBtn" class="primary-btn">🔄 নতুন মডেল টেস্ট</button>
+              </div>
+            </div>
+
+            <div class="mt-stat-grid">
+              <div class="mt-stat-box"><div class="mt-stat-val" style="color:var(--gold)">${scoreDisp} / ${mtQuestions.length}</div><div class="mt-stat-lbl">প্রাপ্ত নম্বর (${pct}%)</div></div>
+              <div class="mt-stat-box"><div class="mt-stat-val" style="color:var(--green)">${correct}</div><div class="mt-stat-lbl">সঠিক উত্তর</div></div>
+              <div class="mt-stat-box"><div class="mt-stat-val" style="color:var(--red)">${wrong}</div><div class="mt-stat-lbl">ভুল উত্তর${mtNegMode ? " (-" + (wrong * 0.25).toFixed(2) + ")" : ""}</div></div>
+              <div class="mt-stat-box"><div class="mt-stat-val" style="color:var(--text-3)">${skipped}</div><div class="mt-stat-lbl">উত্তর দেওয়া হয়নি</div></div>
+            </div>
+
+            <div style="margin-top:12px">
+              <div style="font-size:0.84rem;font-weight:700;color:var(--cyan);margin-bottom:8px">📊 টপিক-ভিত্তিক পারফরম্যান্স বিশ্লেষণ:</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">${topicRowsHtml}</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 10px">
+            <h4 style="color:var(--cyan);margin:0">📋 উত্তরপত্র ও ব্যাখ্যা পর্যালোচনা</h4>
+            <div class="pill-group" id="mtRevFilterPills">
+              <button type="button" class="filter-pill active" data-mt-rev="all">সব (${mtQuestions.length})</button>
+              <button type="button" class="filter-pill pink" data-mt-rev="wrong">শুধু ভুল (${wrong})</button>
+              <button type="button" class="filter-pill gold" data-mt-rev="skipped">উত্তরিত নয় (${skipped})</button>
+            </div>
+          </div>
+          <div id="mtReviewCards"></div>
+        `;
+
+        renderMtReviewList(labels);
+
+        resBox.querySelectorAll("[data-mt-rev]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            mtReviewFilter = btn.dataset.mtRev;
+            resBox.querySelectorAll("[data-mt-rev]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderMtReviewList(labels);
+          });
+        });
+
+        const addWrongBtn = document.getElementById("mtAddWrongBtn");
+        if (addWrongBtn) {
+          addWrongBtn.addEventListener("click", () => {
+            wrongItems.forEach(({ q, chosen }) => {
+              mcqProgress[q.id] = chosen;
+            });
+            safeSet(STORE_KEYS.mcqProgress, mcqProgress);
+            updateProgressStats();
+            showToast(`${wrongItems.length}টি ভুল প্রশ্ন 'ভুল রিভিশন' তালিকায় যুক্ত হয়েছে!`);
+          });
+        }
+
+        document.getElementById("mtPrintBtn").addEventListener("click", () => window.print());
+        document.getElementById("mtRestartBtn").addEventListener("click", () => {
+          resBox.style.display = "none";
+          document.getElementById("mtSetupBox").style.display = "block";
+          renderMtHistory();
+        });
+        resBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function initModelTest() {
+        const topics = ["সব টপিক", "__WRONG__", ...Array.from(new Set(MCQ_DATA.map(x => x.topic)))];
+        const mtTopicSel = document.getElementById("mtTopicSel");
+        mtTopicSel.innerHTML = topics.map(t =>
+          t === "__WRONG__"
+            ? `<option value="__WRONG__">🔁 শুধু ভুল করা প্রশ্ন (Weak Revision Test)</option>`
+            : `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`
+        ).join("");
+
+        renderMtHistory();
+
+        document.getElementById("clearMtHistoryBtn").addEventListener("click", () => {
+          mtHistory = [];
+          safeSet(MT_HISTORY_KEY, mtHistory);
+          renderMtHistory();
+          showToast("মডেল টেস্ট ইতিহাস মুছে ফেলা হয়েছে");
+        });
+
+        document.querySelectorAll("[data-mcq-tab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.mcqTab;
+            document.querySelectorAll("[data-mcq-tab]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("mcqPracticeWrap").style.display = tab === "practice" ? "block" : "none";
+            document.getElementById("mcqModelTestWrap").style.display = tab === "modeltest" ? "block" : "none";
+            if (tab === "practice") renderMcq();
+            else renderMtHistory();
+          });
+        });
+
+        document.getElementById("startMtBtn").addEventListener("click", () => {
+          const wantCount = parseInt(document.getElementById("mtCountSel").value, 10) || 25;
+          const topic = mtTopicSel.value;
+          mtNegMode = document.getElementById("mtNegToggle").checked;
+
+          let pool;
+          if (topic === "__WRONG__") {
+            mtSelectedTopicLabel = "ভুল রিভিশন টেস্ট";
+            pool = MCQ_DATA.filter(m => mcqProgress[m.id] !== undefined && mcqProgress[m.id] !== m.ans);
+            if (!pool.length) {
+              showToast("এখনো কোনো ভুল প্রশ্ন জমা হয়নি — প্রথমে প্র্যাকটিস বা ফুল মডেল টেস্ট দিন!");
+              return;
+            }
+          } else {
+            mtSelectedTopicLabel = topic;
+            pool = MCQ_DATA.filter(m => topic === "সব টপিক" || m.topic === topic).slice();
+          }
+
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          mtQuestions = pool.slice(0, Math.min(wantCount, pool.length));
+          if (!mtQuestions.length) {
+            showToast("এই টপিকে কোনো MCQ পাওয়া যায়নি");
+            return;
+          }
+          mtAnswers = {};
+          mtFlagged = new Set();
+          mtTotalSeconds = mtQuestions.length * 60;
+          mtSecondsLeft = mtTotalSeconds;
+
+          document.getElementById("mtSetupBox").style.display = "none";
+          document.getElementById("mtResultBox").style.display = "none";
+          document.getElementById("mtExamBox").style.display = "block";
+          document.getElementById("mtModeBadge").textContent = mtNegMode
+            ? `এডমিশন মোড (-০.২৫ নেগেটিভ) • ${mtSelectedTopicLabel}`
+            : `HSC বোর্ড স্ট্যান্ডার্ড • ${mtSelectedTopicLabel}`;
+
+          const timerEl = document.getElementById("mtTimerDisplay");
+          timerEl.classList.remove("low");
+          timerEl.textContent = formatTimer(mtSecondsLeft);
+
+          renderMtExam();
+          stopMtTimer();
+          mtTimerId = setInterval(() => {
+            mtSecondsLeft--;
+            timerEl.textContent = formatTimer(mtSecondsLeft);
+            if (mtSecondsLeft <= 120) timerEl.classList.add("low");
+            if (mtSecondsLeft <= 0) {
+              finishModelTest(true);
+            }
+          }, 1000);
+        });
+
+        document.getElementById("cancelMtBtn").addEventListener("click", () => {
+          stopMtTimer();
+          document.getElementById("mtExamBox").style.display = "none";
+          document.getElementById("mtSetupBox").style.display = "block";
+          showToast("মডেল টেস্ট বাতিল করা হয়েছে");
+        });
+
+        document.getElementById("submitMtBtn").addEventListener("click", () => {
+          finishModelTest(false);
+        });
+      }
+
+      function initAiAssistant() {
+        const drawer = document.getElementById("aiDrawer");
+        const openDrawer = () => drawer.classList.add("open");
+        const closeDrawer = () => {
+          drawer.classList.remove("open");
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        };
+        document.getElementById("openAiBtn").addEventListener("click", openDrawer);
+        document.getElementById("aiFab").addEventListener("click", openDrawer);
+        document.getElementById("closeAiBtn").addEventListener("click", closeDrawer);
+
+        document.querySelectorAll("[data-ai-tab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.aiTab;
+            document.querySelectorAll("[data-ai-tab]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.querySelectorAll(".ai-panel").forEach(p => p.classList.remove("active"));
+            document.getElementById("ai-panel-" + tab).classList.add("active");
+          });
+        });
+
+        // Initial greeting
+        appendChat("bot", "স্বাগতম! আমি ERC-YAN শিক্ষক AI। তড়িৎ রসায়নের যেকোনো সূত্র, সংজ্ঞা বা ব্যাখ্যা জানতে নিচে প্রশ্ন লিখুন অথবা দ্রুত চিপে ক্লিক করুন।");
+
+        // TTS toggle
+        const ttsBtn = document.getElementById("ttsToggleBtn");
+        ttsBtn.addEventListener("click", () => {
+          ttsEnabled = !ttsEnabled;
+          ttsBtn.classList.toggle("active", ttsEnabled);
+          ttsBtn.textContent = ttsEnabled ? "🔊 অডিও: চালু" : "🔊 অডিও: বন্ধ";
+          if (!ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+          showToast(ttsEnabled ? "বাংলা অডিও পাঠ চালু হয়েছে" : "অডিও বন্ধ করা হয়েছে");
+        });
+
+        // Quick chips
+        document.querySelectorAll("#aiQuickChips .quick-chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            const text = chip.textContent;
+            appendChat("user", text);
+            const ans = answerQuery(text);
+            appendChat("bot", ans);
+            speakBangla(ans);
+          });
+        });
+
+        // Q&A form
+        document.getElementById("aiQaForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const inp = document.getElementById("aiQaInput");
+          const q = inp.value.trim();
+          if (!q) return;
+          inp.value = "";
+          appendChat("user", q);
+          const ans = answerQuery(q);
+          appendChat("bot", ans);
+          speakBangla(ans);
+        });
+
+        // Checker Topic Dropdown (All 34 SQs + All 30 CQs)
+        const checkerSel = document.getElementById("checkerTopicSel");
+        const checkerBank = [];
+        const sqGroupOpts = [];
+        SQ_DATA.forEach(s => {
+          const idx = checkerBank.length;
+          const isKha = (s.type || "").includes("খ");
+          checkerBank.push({
+            id: s.id,
+            kind: "SQ",
+            maxMarks: isKha ? 2 : 1,
+            marksLabel: isKha ? "২ নম্বর (খ)" : "১ নম্বর (ক)",
+            question: s.q,
+            ideal: s.a
+          });
+          sqGroupOpts.push(`<option value="${idx}">[${s.type.slice(0,1)}] ${escapeHtml(s.q.slice(0, 62))}${s.q.length > 62 ? "…" : ""}</option>`);
+        });
+
+        const cqGroupOpts = [];
+        CQ_DATA.forEach(c => {
+          const idxGa = checkerBank.length;
+          checkerBank.push({
+            id: c.id + "_ga",
+            kind: "CQ",
+            maxMarks: 3,
+            marksLabel: "৩ নম্বর (গ)",
+            question: `${c.title} — ${c.gaQ}`,
+            ideal: c.gaA
+          });
+          cqGroupOpts.push(`<option value="${idxGa}">[গ] ${escapeHtml(c.board)}: ${escapeHtml(c.title.slice(0, 52))}</option>`);
+
+          const idxGha = checkerBank.length;
+          checkerBank.push({
+            id: c.id + "_gha",
+            kind: "CQ",
+            maxMarks: 4,
+            marksLabel: "৪ নম্বর (ঘ)",
+            question: `${c.title} — ${c.ghaQ}`,
+            ideal: c.ghaA
+          });
+          cqGroupOpts.push(`<option value="${idxGha}">[ঘ] ${escapeHtml(c.board)}: ${escapeHtml(c.title.slice(0, 52))}</option>`);
+        });
+
+        checkerSel.innerHTML =
+          `<optgroup label="📝 বোর্ড ক ও খ (SQ — ${SQ_DATA.length}টি)">${sqGroupOpts.join("")}</optgroup>` +
+          `<optgroup label="🧠 সৃজনশীল গ ও ঘ (CQ — ${CQ_DATA.length * 2}টি অংশ)">${cqGroupOpts.join("")}</optgroup>`;
+
+        // State for uploaded handwriting image
+        let currentRawImgObj = null;
+        let currentProcessedDataUrl = "";
+        let currentOriginalDataUrl = "";
+        let ocrBusy = false;
+
+        function renderProcessedHandwriting() {
+          const prev = document.getElementById("checkerImgPreview");
+          const ocrBtn = document.getElementById("runOcrBtn");
+          if (!currentRawImgObj) return;
+
+          const enhance = document.getElementById("checkerEnhanceToggle").checked;
+          const maxW = 1400;
+          const scale = Math.min(1, maxW / currentRawImgObj.width);
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(currentRawImgObj.width * scale));
+          c.height = Math.max(1, Math.round(currentRawImgObj.height * scale));
+          const ctx = c.getContext("2d");
+          ctx.drawImage(currentRawImgObj, 0, 0, c.width, c.height);
+
+          // Save clean resized original for Gemini Vision
+          currentOriginalDataUrl = c.toDataURL("image/jpeg", 0.9);
+
+          if (enhance) {
+            const imgData = ctx.getImageData(0, 0, c.width, c.height);
+            const d = imgData.data;
+            // Compute luminance histogram for adaptive contrast stretch
+            let minL = 255, maxL = 0;
+            for (let i = 0; i < d.length; i += 4) {
+              const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              if (lum < minL) minL = lum;
+              if (lum > maxL) maxL = lum;
+            }
+            const span = Math.max(20, maxL - minL);
+            for (let i = 0; i < d.length; i += 4) {
+              let lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              lum = ((lum - minL) / span) * 255;
+              // Mild S-curve contrast boost for crisp Bangla ink strokes
+              lum = lum < 145 ? Math.max(0, lum * 0.72) : Math.min(255, 145 + (lum - 145) * 1.38);
+              d[i] = d[i + 1] = d[i + 2] = lum;
+            }
+            ctx.putImageData(imgData, 0, 0);
+          }
+
+          currentProcessedDataUrl = c.toDataURL("image/png");
+          prev.innerHTML = `<img src="${currentProcessedDataUrl}" alt="আপলোড করা খাতার ছবি" style="max-height:220px;object-fit:contain;border-radius:8px;border:1px solid var(--border)" /><div style="font-size:0.75rem;color:var(--green);margin-top:4px">✓ ছবি প্রস্তুত (${c.width}×${c.height}px${enhance ? " • হাই-কনট্রাস্ট স্ক্যান চালু" : ""})</div>`;
+          ocrBtn.style.display = "block";
+        }
+
+        function handleHandwritingFile(e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              currentRawImgObj = img;
+              renderProcessedHandwriting();
+              showToast("খাতার ছবি লোড হয়েছে — এখন 'বাংলা হাতের লেখা পড়ুন' ক্লিক করুন");
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+
+        document.getElementById("checkerImgInput").addEventListener("change", handleHandwritingFile);
+        document.getElementById("checkerCamInput").addEventListener("change", handleHandwritingFile);
+        document.getElementById("checkerEnhanceToggle").addEventListener("change", () => {
+          if (currentRawImgObj) renderProcessedHandwriting();
+        });
+
+        // Bangla + English OCR via Tesseract.js
+        document.getElementById("runOcrBtn").addEventListener("click", async () => {
+          if (!currentProcessedDataUrl || ocrBusy) return;
+          const progWrap = document.getElementById("ocrProgressWrap");
+          const statusTxt = document.getElementById("ocrStatusTxt");
+          const pctTxt = document.getElementById("ocrPctTxt");
+          const barFill = document.getElementById("ocrBarFill");
+          const ocrBtn = document.getElementById("runOcrBtn");
+
+          if (typeof window.Tesseract === "undefined") {
+            progWrap.style.display = "block";
+            statusTxt.textContent = "অফলাইন মোডে আছেন — OCR এর জন্য ইন্টারনেট চালু করুন অথবা নিচে উত্তর টাইপ করুন।";
+            pctTxt.textContent = "অফলাইন";
+            barFill.style.width = "0%";
+            showToast("OCR লাইব্রেরি লোড করতে ইন্টারনেট সংযোগ প্রয়োজন");
+            return;
+          }
+
+          ocrBusy = true;
+          ocrBtn.disabled = true;
+          ocrBtn.textContent = "⏳ বাংলা হাতের লেখা পড়া হচ্ছে...";
+          progWrap.style.display = "block";
+          statusTxt.textContent = "বাংলা ও ইংরেজি মডেল প্রস্তুত হচ্ছে (প্রথমবার ১০–১৫ সেকেন্ড লাগতে পারে)...";
+          pctTxt.textContent = "5%";
+          barFill.style.width = "5%";
+
+          let worker = null;
+          try {
+            worker = await window.Tesseract.createWorker("ben+eng", 1, {
+              logger: (m) => {
+                if (m && typeof m.progress === "number") {
+                  const p = Math.max(5, Math.round(m.progress * 100));
+                  pctTxt.textContent = p + "%";
+                  barFill.style.width = p + "%";
+                  if (m.status === "recognizing text") statusTxt.textContent = "বাংলা হাতের লেখা শনাক্ত করা হচ্ছে...";
+                  else if (m.status && m.status.includes("loading")) statusTxt.textContent = "বাংলা ভাষা ডেটা লোড হচ্ছে...";
+                }
+              }
+            });
+            const ret = await worker.recognize(currentProcessedDataUrl);
+            const rawText = (ret && ret.data && ret.data.text ? ret.data.text : "").trim();
+            const cleaned = rawText.replace(/\n{3,}/g, "\n\n").replace(/[ \t]{2,}/g, " ").trim();
+
+            if (cleaned) {
+              document.getElementById("checkerTextInput").value = cleaned;
+              statusTxt.textContent = "✓ লেখা শনাক্ত সম্পন্ন! ভুল শব্দ থাকলে এডিট করে যাচাই করুন।";
+              pctTxt.textContent = "100%";
+              barFill.style.width = "100%";
+              showToast("বাংলা হাতের লেখা সফলভাবে পড়া হয়েছে!");
+            } else {
+              statusTxt.textContent = "স্পষ্ট লেখা পাওয়া যায়নি — আলোতে পরিষ্কার ছবি তুলে আবার চেষ্টা করুন।";
+              pctTxt.textContent = "0%";
+              barFill.style.width = "0%";
+            }
+          } catch (err) {
+            statusTxt.textContent = "OCR ব্যর্থ হয়েছে (নেটওয়ার্ক সমস্যা)। সরাসরি উত্তর লিখে যাচাই করুন।";
+            pctTxt.textContent = "ত্রুটি";
+            barFill.style.width = "0%";
+          } finally {
+            if (worker) {
+              try { await worker.terminate(); } catch (_) {}
+            }
+            ocrBusy = false;
+            ocrBtn.disabled = false;
+            ocrBtn.textContent = "🔍 বাংলা হাতের লেখা পড়ুন (OCR — ben+eng)";
+          }
+        });
+
+        // Bilingual Chemistry Synonym Normalizer for Robust Bangla/OCR Rubric Grading
+        const CHEM_SYNONYMS = [
+          ["অ্যানোড", "anode", "এনোড", "অ্যানোড"],
+          ["ক্যাথোড", "cathode", "কেথোড", "ক্যাথোড"],
+          ["জারণ", "oxidation", "জারন"],
+          ["বিজারণ", "reduction", "বিজারন"],
+          ["লবণ সেতু", "salt bridge", "লবন সেতু", "kcl", "kno3", "nh4no3"],
+          ["নার্নস্ট", "nernst", "0.0591", "0.059", "log"],
+          ["ফ্যারাডে", "faraday", "96500", "96485", "w=zit", "mit/ef"],
+          ["তড়িৎ বিভব", "কোষ বিভব", "emf", "ecell", "e°cell", "e0cell"],
+          ["স্বতঃস্ফূর্ত", "spontaneous", "ধনাত্মক", ">0", "positive"],
+          ["সংরক্ষণ", "রাখা যাবে", "ঋণাত্মক", "<0", "negative"],
+          ["ব্লিস্টার", "blister", "97", "98", "99.95", "অ্যানোড মাড", "anode mud"],
+          ["ক্যালোমেল", "calomel", "hg2cl2", "0.2435", "0.24"],
+          ["গ্লাস", "glass", "ph মিটার", "ph"],
+          ["লিথিয়াম", "lithium", "li+", "lico2", "licoo2", "ইন্টারক্যালেশন", "3.6", "3.7"],
+          ["লেড", "lead", "pbso4", "pbo2", "h2so4", "1.29", "2.0"],
+          ["ফুয়েল সেল", "fuel cell", "1.23", "পরিবেশবান্ধব", "পানি", "h2o", "koh"],
+          ["পরিবাহিতা", "conductance", "কোষ ধ্রুবক", "l/a", "1000/s", "1000/n", "κ"]
+        ];
+
+        function normalizeChemText(str) {
+          let s = (str || "").toLowerCase()
+            .replace(/[০-৯]/g, d => String("০১২৩৪৫৬৭৮৯".indexOf(d)))
+            .replace(/[²³⁺⁻°]/g, ch => ({"²":"2","³":"3","⁺":"+","⁻":"-","°":""}[ch] || ch))
+            .replace(/[().,;:"'?!।–—]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+          return s;
+        }
+
+        function hasConceptMatch(normUser, keyword) {
+          const nk = normalizeChemText(keyword);
+          if (!nk) return false;
+          if (normUser.includes(nk)) return true;
+          // Check bilingual chemistry synonym groups
+          for (const grp of CHEM_SYNONYMS) {
+            if (grp.some(t => nk.includes(t) || t.includes(nk))) {
+              if (grp.some(t => normUser.includes(t))) return true;
+            }
+          }
+          // Prefix fuzzy match for Bangla inflections (first 4 chars)
+          if (nk.length >= 5) {
+            const stem = nk.slice(0, Math.min(nk.length - 1, 5));
+            if (normUser.includes(stem)) return true;
+          }
+          return false;
+        }
+
+        // Run Smart Bilingual Rubric Checker
+        document.getElementById("runCheckBtn").addEventListener("click", () => {
+          const idx = parseInt(checkerSel.value, 10) || 0;
+          const ref = checkerBank[idx];
+          const userTxt = document.getElementById("checkerTextInput").value.trim();
+          const hasImg = !!currentProcessedDataUrl;
+          const resBox = document.getElementById("checkerResult");
+
+          if (!ref) return;
+          if (!userTxt && !hasImg) {
+            resBox.innerHTML = `<div class="check-result-box" style="color:var(--red)">যাচাইয়ের জন্য উত্তর লিখুন অথবা খাতার ছবি আপলোড করে OCR করুন।</div>`;
+            return;
+          }
+
+          const stopWords = new Set(["হলো", "করে", "হয়", "থেকে", "জন্য", "এবং", "কিন্তু", "যেহেতু", "তাই", "হবে", "যায়", "বলে", "থাকে", "এর", "একটি", "দুটি", "কোনো", "উত্তর", "এখানে", "আমরা", "জানি"]);
+          const rawTokens = stripHtml(ref.ideal)
+            .replace(/[().,;:"'?!।=→⇒×÷+\-/]/g, " ")
+            .split(/\s+/)
+            .filter(w => w.length >= 3 && !stopWords.has(w));
+          const uniqueKeys = Array.from(new Set(rawTokens)).slice(0, 14);
+          const normIdealNums = Array.from(new Set((normalizeChemText(stripHtml(ref.ideal)).match(/\d+(\.\d+)?/g) || []))).slice(0, 6);
+
+          const normUser = normalizeChemText(userTxt);
+          const matched = uniqueKeys.filter(k => hasConceptMatch(normUser, k));
+          const missing = uniqueKeys.filter(k => !hasConceptMatch(normUser, k)).slice(0, 6);
+          const matchedNums = normIdealNums.filter(n => normUser.includes(n));
+
+          // Weighted Rubric Score: Concept (65%) + Numbers/Formulas (20%) + Completeness (15%)
+          let pct = 0;
+          if (userTxt) {
+            const conceptScore = Math.min(1, matched.length / Math.max(1, Math.min(uniqueKeys.length, 9)));
+            const numScore = normIdealNums.length ? (matchedNums.length / normIdealNums.length) : conceptScore;
+            const lenRatio = Math.min(1, userTxt.length / Math.max(40, ref.ideal.length * 0.55));
+            pct = Math.min(100, Math.round((conceptScore * 0.65 + numScore * 0.20 + lenRatio * 0.15) * 100));
+          }
+
+          const estMark = userTxt ? (Math.round((pct / 100) * ref.maxMarks * 10) / 10).toFixed(1) : "0.0";
+          const gradeBadge = pct >= 85 ? "🌟 অসাধারণ (A+ মানের)" : pct >= 65 ? "👍 ভালো (আরও ১–২টি পয়েন্ট যোগ করুন)" : pct >= 40 ? "⚠️ আংশিক সঠিক (মূল সূত্র/বিক্রিয়া যোগ করুন)" : "📌 আরও অনুশীলন প্রয়োজন";
+
+          resBox.innerHTML = `
+            <div class="check-result-box">
+              <div style="font-size:0.78rem;color:var(--cyan);margin-bottom:6px"><strong>প্রশ্ন:</strong> ${escapeHtml(ref.question)}</div>
+              ${userTxt ? `
+                <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--text-1);margin-bottom:4px">
+                  <span>সম্ভাব্য বোর্ড নম্বর (${ref.marksLabel}):</span>
+                  <span style="color:${pct >= 70 ? "var(--green)" : "var(--gold)"};font-size:1.05rem">${estMark} / ${ref.maxMarks} (${pct}%)</span>
+                </div>
+                <div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%"></div></div>
+                <div style="font-size:0.8rem;color:var(--gold);font-weight:600;margin:6px 0">${gradeBadge}</div>
+                <div style="font-size:0.81rem;margin-bottom:6px"><strong style="color:var(--green)">✓ সঠিক মূল পয়েন্ট:</strong> ${matched.length ? escapeHtml(matched.join(", ")) : "কোনো মূল পয়েন্ট মেলেনি"}</div>
+                ${missing.length ? `<div style="font-size:0.81rem;margin-bottom:8px"><strong style="color:var(--pink)">✗ যোগ করলে পূর্ণ নম্বর পাবেন:</strong> ${escapeHtml(missing.join(", "))}</div>` : ""}
+              ` : `<div style="color:var(--cyan);font-size:0.83rem;margin-bottom:8px">📷 ছবি থেকে লেখা পড়তে উপরে 'বাংলা হাতের লেখা পড়ুন (OCR)' বাটনে ক্লিক করুন অথবা নিচের আদর্শ উত্তরের সাথে মিলিয়ে নিন:</div>`}
+              <div style="border-top:1px solid var(--border);padding-top:8px">
+                <strong style="color:var(--gold)">আদর্শ বোর্ড উত্তর (${ref.marksLabel}):</strong>
+                <div style="margin-top:4px;line-height:1.65;font-size:0.83rem">${renderRichText(ref.ideal)}</div>
+              </div>
+            </div>
+          `;
+        });
+
+        // Optional BYO Gemini Vision API for Deep Cursive Bangla Handwriting & Diagram Analysis
+        const GEMINI_KEY_STORE = "ercyan_chem4_gemini_key";
+        const keyInput = document.getElementById("geminiApiKeyInput");
+        const savedKey = safeGet(GEMINI_KEY_STORE, "");
+        if (savedKey) keyInput.value = savedKey;
+
+        document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => {
+          const k = keyInput.value.trim();
+          safeSet(GEMINI_KEY_STORE, k);
+          showToast(k ? "Gemini API Key ব্রাউজারে সেভ হয়েছে" : "API Key মুছে ফেলা হয়েছে");
+        });
+
+        document.getElementById("runVisionBtn").addEventListener("click", async () => {
+          const apiKey = keyInput.value.trim() || safeGet(GEMINI_KEY_STORE, "");
+          const resBox = document.getElementById("checkerResult");
+          if (!apiKey) {
+            resBox.innerHTML = `<div class="check-result-box" style="color:var(--gold)">ডিপ ভিশন ব্যবহারের জন্য আপনার ফ্রি Gemini API Key উপরে লিখে 'সেভ' করুন (Google AI Studio থেকে ফ্রি পাওয়া যায়)।</div>`;
+            return;
+          }
+          if (!currentOriginalDataUrl) {
+            resBox.innerHTML = `<div class="check-result-box" style="color:var(--red)">প্রথমে শিক্ষার্থীর হাতে লেখা খাতার ছবি আপলোড বা ক্যামেরা দিয়ে তুলুন।</div>`;
+            return;
+          }
+          const idx = parseInt(checkerSel.value, 10) || 0;
+          const ref = checkerBank[idx];
+          const visionBtn = document.getElementById("runVisionBtn");
+          visionBtn.disabled = true;
+          visionBtn.textContent = "⏳ ডিপ AI ভিশন খাতা পড়ছে...";
+
+          try {
+            const base64 = currentOriginalDataUrl.split(",")[1];
+            const prompt = `তুমি একজন অভিজ্ঞ বাংলাদেশ HSC রসায়ন (২য় পত্র, অধ্যায় ৪: তড়িৎ রসায়ন) বোর্ড পরীক্ষক। নিচের শিক্ষার্থীর হাতে লেখা খাতার ছবিটি (বাংলা হাতের লেখা, সমীকরণ ও চিত্রসহ) নিখুঁতভাবে পড়ো এবং মূল্যায়ন করো।
+
+প্রশ্ন: ${ref.question}
+পূর্ণমান: ${ref.maxMarks}
+আদর্শ উত্তর: ${ref.ideal}
+
+অনুগ্রহ করে বাংলায় সংক্ষেপে এই ৪টি অংশে উত্তর দাও:
+১) খাতায় যা লেখা আছে (হাতের লেখার পাঠোদ্ধার)
+২) প্রাপ্ত বোর্ড নম্বর (যেমন: ${ref.maxMarks} এর মধ্যে কত)
+৩) সঠিক অংশসমূহ
+৪) ভুল/বাদ পড়া পয়েন্ট ও উন্নতির পরামর্শ`;
+
+            const resp = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{
+                    parts: [
+                      { text: prompt },
+                      { inline_data: { mime_type: "image/jpeg", data: base64 } }
+                    ]
+                  }]
+                })
+              }
+            );
+            const data = await resp.json();
+            const aiText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+              ? data.candidates[0].content.parts.map(p => p.text || "").join("\n")
+              : "";
+            if (!aiText) {
+              const errMsg = (data && data.error && data.error.message) ? data.error.message : "API থেকে উত্তর পাওয়া যায়নি।";
+              throw new Error(errMsg);
+            }
+            resBox.innerHTML = `
+              <div class="check-result-box" style="border-color:var(--pink)">
+                <div style="color:var(--pink);font-weight:700;margin-bottom:6px">🤖 ডিপ AI ভিশন — বাংলা হাতের লেখা মূল্যায়ন</div>
+                <div style="white-space:pre-line;font-size:0.84rem;line-height:1.55">${escapeHtml(aiText)}</div>
+              </div>
+            `;
+            showToast("ডিপ AI ভিশন মূল্যায়ন সম্পন্ন!");
+          } catch (err) {
+            resBox.innerHTML = `<div class="check-result-box" style="color:var(--red)">ডিপ ভিশন ত্রুটি: ${escapeHtml(err.message || "সংযোগ ব্যর্থ হয়েছে")}</div>`;
+          } finally {
+            visionBtn.disabled = false;
+            visionBtn.textContent = "🤖 ডিপ AI ভিশন দিয়ে খাতার ছবি মূল্যায়ন করুন";
+          }
+        });
+
+        // Teach notes form
+        document.getElementById("teachForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const k = document.getElementById("teachKey").value.trim();
+          const v = document.getElementById("teachVal").value.trim();
+          if (!k || !v) {
+            showToast("কীওয়ার্ড এবং ব্যাখ্যা দুটিই লিখুন");
+            return;
+          }
+          customNotes.unshift({ key: k, val: v });
+          safeSet(STORE_KEYS.customNotes, customNotes);
+          document.getElementById("teachKey").value = "";
+          document.getElementById("teachVal").value = "";
+          renderSavedNotes();
+          showToast("নোট AI মেমোরিতে সেভ হয়েছে!");
+        });
+
+        renderSavedNotes();
+      }
+
+      // ============================================================
+      // ABOUT MODAL
+      // ============================================================
+      function initAboutModal() {
+        const modal = document.getElementById("aboutModal");
+        document.getElementById("openAboutBtn").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("closeAboutBtn").addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+      }
+
+      // ============================================================
+      // BOOTSTRAP
+      // ============================================================
+      document.addEventListener("DOMContentLoaded", () => {
+        if (META.title) document.getElementById("heroTitle").textContent = META.title;
+        if (META.subtitle) document.getElementById("heroSubtitle").textContent = META.subtitle;
+        initLockScreen();
+        initNav();
+        initNotes();
+        initVideos();
+        initSq();
+        initCq();
+        initMcq();
+        initModelTest();
+        initAiAssistant();
+        initAboutModal();
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            document.getElementById("aiDrawer").classList.remove("open");
+            document.getElementById("aboutModal").classList.remove("open");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
