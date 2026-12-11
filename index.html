@@ -1974,17 +1974,36 @@
       <button type="button" id="closeAiBtn" class="secondary-btn">✕ বন্ধ</button>
     </div>
 
-    <div class="ai-tabs">
-      <button type="button" class="ai-tab active" data-ai-tab="qa">💬 প্রশ্নোত্তর</button>
-      <button type="button" class="ai-tab" data-ai-tab="checker">📷 ছবি / উত্তর যাচাই</button>
-      <button type="button" class="ai-tab" data-ai-tab="teach">🧠 নোট শেখান</button>
+    <div class="ai-tabs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
+      <button type="button" class="ai-tab active" data-ai-tab="qa" style="font-size:0.75rem;padding:7px 4px">💬 প্রশ্নোত্তর</button>
+      <button type="button" class="ai-tab" data-ai-tab="checker" style="font-size:0.75rem;padding:7px 4px">📷 খাতা যাচাই</button>
+      <button type="button" class="ai-tab" data-ai-tab="gen" style="font-size:0.75rem;padding:7px 4px">✨ প্রশ্ন তৈরি</button>
+      <button type="button" class="ai-tab" data-ai-tab="teach" style="font-size:0.75rem;padding:7px 4px">🧠 নোট</button>
     </div>
 
     <div class="ai-body">
       <!-- AI TAB 1: Q&A -->
       <div id="ai-panel-qa" class="ai-panel active">
+        <details id="liveAiConfigBox" style="background:rgba(34,211,238,0.07);border:1px solid rgba(34,211,238,0.28);border-radius:10px;padding:8px 10px">
+          <summary style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.8rem;font-weight:700;color:var(--cyan);list-style:none">
+            <span id="liveAiStatusBadge">⚡ অফলাইন স্মার্ট ব্রেন (বাংলা + Banglish)</span>
+            <span style="font-size:0.74rem;color:var(--gold);text-decoration:underline">🌐 লাইভ AI সেটআপ</span>
+          </summary>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:7px">
+            <p style="font-size:0.75rem;color:var(--text-3);margin:0;line-height:1.45">যেকোনো প্রশ্ন, অঙ্ক, কাস্টম CQ/MCQ তৈরি ও হাতে লেখা খাতা সরাসরি ইন্টারনেট AI (Gemini 2.5) দিয়ে যাচাই করতে আপনার ফ্রি Google AI Studio Key দিন (শুধু আপনার ব্রাউজারে সেভ থাকবে):</p>
+            <div style="display:flex;gap:6px">
+              <input id="liveAiKeyInput" class="ai-input" type="password" placeholder="AIzaSy... (ফ্রি Gemini API Key)" style="flex:1;font-size:0.8rem" />
+              <button type="button" id="saveLiveAiKeyBtn" class="primary-btn" style="padding:7px 11px;font-size:0.78rem">সংযুক্ত</button>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:0.76rem;color:var(--text-2);cursor:pointer">
+              <input id="liveAiWebSearchToggle" type="checkbox" checked style="accent-color:var(--cyan)" />
+              <span>🌍 ইন্টারনেট সার্চ গ্রাউন্ডিং (Google Search যুক্ত)</span>
+            </label>
+          </div>
+        </details>
+
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <span style="font-size:0.82rem;color:var(--text-3)">দ্রুত প্রশ্ন বাছুন বা নিচে লিখুন:</span>
+          <span style="font-size:0.82rem;color:var(--text-3)">বাংলা, English বা Banglish-এ প্রশ্ন করুন:</span>
           <button type="button" id="ttsToggleBtn" class="secondary-btn">🔊 অডিও: বন্ধ</button>
         </div>
         <div class="chip-row" id="aiQuickChips">
@@ -2069,6 +2088,56 @@
         </details>
 
         <div id="checkerResult"></div>
+      </div>
+
+      <!-- AI TAB 3: CUSTOM SIMILAR CQ / MCQ / SQ GENERATOR -->
+      <div id="ai-panel-gen" class="ai-panel">
+        <div style="background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.3);border-radius:10px;padding:9px 11px;font-size:0.79rem;color:var(--text-2);line-height:1.45">
+          <strong style="color:var(--gold)">✨ কাস্টম অনুরূপ CQ / MCQ / SQ জেনারেটর:</strong> যেকোনো টপিক বেছে নতুন মান ও উদ্দীপকসহ অনুরূপ বোর্ড/এডমিশন প্রশ্ন ও সম্পূর্ণ সমাধান তৈরি করুন (অফলাইন ও লাইভ AI উভয় মোডেই কাজ করে)।
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div>
+            <label for="genTypeSel" style="font-size:0.8rem;color:var(--text-2);font-weight:600;display:block;margin-bottom:4px">প্রশ্নের ধরন:</label>
+            <select id="genTypeSel" class="ai-select">
+              <option value="cq">📄 সৃজনশীল (CQ — গ ও ঘ)</option>
+              <option value="mcq">✅ ৫টি MCQ প্র্যাকটিস সেট</option>
+              <option value="sq">📝 ক ও খ (SQ সেট)</option>
+            </select>
+          </div>
+          <div>
+            <label for="genLevelSel" style="font-size:0.8rem;color:var(--text-2);font-weight:600;display:block;margin-bottom:4px">কঠিন্যের মান:</label>
+            <select id="genLevelSel" class="ai-select">
+              <option value="HSC বোর্ড স্ট্যান্ডার্ড">HSC বোর্ড স্ট্যান্ডার্ড</option>
+              <option value="মেডিকেল ভর্তি">মেডিকেল ভর্তি</option>
+              <option value="BUET ও ইঞ্জিনিয়ারিং">BUET ও ইঞ্জিনিয়ারিং</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="genTopicSel" style="font-size:0.8rem;color:var(--text-2);font-weight:600;display:block;margin-bottom:4px">টপিক নির্বাচন:</label>
+          <select id="genTopicSel" class="ai-select">
+            <option value="faraday">ফ্যারাডের সূত্র ও পরিবর্তিত ঘনমাত্রা</option>
+            <option value="nernst">নার্নস্ট সমীকরণ ও কোষ বিভব (Ecell)</option>
+            <option value="vessel">পাত্রে দ্রবণ সংরক্ষণ ও স্বতঃস্ফূর্ততা</option>
+            <option value="conductance">তড়িৎ পরিবাহিতা ও কোষ ধ্রুবক</option>
+            <option value="battery">ব্যাটারি ও ফুয়েল সেল</option>
+            <option value="electrolysis">সক্রিয়তা সিরিজ, ব্রাইন ও ব্লিস্টার কপার</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="genCustomPrompt" style="font-size:0.8rem;color:var(--text-2);font-weight:600;display:block;margin-bottom:4px">অতিরিক্ত নির্দেশনা (ঐচ্ছিক):</label>
+          <input id="genCustomPrompt" class="ai-input" type="text" placeholder="যেমন: AgNO3 দিয়ে অঙ্ক দাও / Li-ion ব্যাটারি নিয়ে কঠিন প্রশ্ন..." />
+        </div>
+
+        <div style="display:flex;gap:8px">
+          <button type="button" id="runGenBtn" class="primary-btn" style="flex:1">✨ নতুন অনুরূপ প্রশ্ন তৈরি করুন</button>
+          <button type="button" id="copyGenBtn" class="secondary-btn" style="display:none;padding:8px 11px">📋 কপি</button>
+        </div>
+
+        <div id="genResultBox"></div>
       </div>
 
       <!-- AI TAB 3: TEACH NOTES -->
@@ -2862,6 +2931,53 @@
         log.scrollTop = log.scrollHeight;
       }
 
+      const BANGLISH_MAP = [
+        { keys: ["lithium", "li-ion", "liion", "lib", "ayon", "lithium battery", "lithium ayon", "লিথিয়াম"], tags: ["লিথিয়াম-আয়ন", "লিথিয়াম", "LiCoO₂", "LiPF₆", "ব্যাটারি"] },
+        { keys: ["intercalation", "ইন্টারক্যালেশন"], tags: ["ইন্টারক্যালেশন", "লিথিয়াম-আয়ন"] },
+        { keys: ["lead", "storage", "pbso4", "pbo2", "lead acid", "লেড"], tags: ["লেড-স্টোরেজ", "লেড-এসিড", "ডিসচার্জিং", "রিচার্জিং", "H₂SO₄"] },
+        { keys: ["fuel", "fuel cell", "pemfc", "sofc", "afc", "green cell", "poribesh", "bandhob", "ফুয়েল"], tags: ["ফুয়েল সেল", "পরিবেশবান্ধব", "হাইড্রোজেন ফুয়েল"] },
+        { keys: ["dry cell", "dry", "leclanche", "প্রাইমারি", "ড্রাই"], tags: ["ড্রাই সেল", "প্রাইমারি", "MnO₂"] },
+        { keys: ["battery", "batteries", "secondary", "primary", "ব্যাটারি"], tags: ["ব্যাটারি", "লিথিয়াম-আয়ন", "লেড-স্টোরেজ", "ফুয়েল সেল"] },
+        { keys: ["faraday", "farad", "1st law", "2nd law", "first law", "second law", "electroplating", "prolep", "tullyanko", "coulomb", "96500", "ফ্যারাডে"], tags: ["ফ্যারাডের", "তড়িৎ রাসায়নিক তুল্যাঙ্ক", "১ ফ্যারাডে", "তড়িৎ প্রলেপন"] },
+        { keys: ["nernst", "emf", "ecell", "e0cell", "potential", "bibhov", "নার্নস্ট", "কোষ বিভব"], tags: ["নার্নস্ট", "কোষ বিভব", "E°cell", "0.0591"] },
+        { keys: ["vessel", "patro", "patre", "songrokkhon", "store", "rakha", "পাত্রে", "সংরক্ষণ"], tags: ["পাত্রে সংরক্ষণ", "স্বতঃস্ফূর্ত", "E°cell"] },
+        { keys: ["gibbs", "free energy", "mukto shokti", "delta g", "kc", "equilibrium", "সাম্যধ্রুবক"], tags: ["মুক্ত শক্তি", "ΔG°", "সাম্যধ্রুবক", "স্বতঃস্ফূর্ত"] },
+        { keys: ["salt bridge", "salt", "bridge", "lobon", "setu", "ljp", "junction", "agar", "kcl", "kno3", "লবণ সেতু"], tags: ["লবণ সেতু", "তরল সংযোগ বিভব", "আগার-আগার"] },
+        { keys: ["calomel", "kalomel", "hg2cl2", "ক্যালোমেল"], tags: ["ক্যালোমেল", "নির্দেশক তড়িৎদ্বার", "0.2435"] },
+        { keys: ["she", "hydrogen electrode", "reference", "nirdeshok", "নির্দেশক"], tags: ["নির্দেশক তড়িৎদ্বার", "প্রমাণ হাইড্রোজেন", "ক্যালোমেল"] },
+        { keys: ["glass", "ph meter", "ph", "গ্লাস"], tags: ["গ্লাস তড়িৎদ্বার", "pH মিটার", "ক্যালোমেল"] },
+        { keys: ["blister", "copper", "anode mud", "mud", "refining", "shodhon", "ব্লিস্টার"], tags: ["ব্লিস্টার কপার", "অ্যানোড মাড", "৯৯.৯৫%"] },
+        { keys: ["superconductor", "super", "tc", "sondhi", "সুপার"], tags: ["সুপার কন্ডাক্টর", "সন্ধি তাপমাত্রা"] },
+        { keys: ["conductor", "poribahi", "insulator", "oporibahi", "semiconductor", "electrolyte", "strong", "weak", "পরিবাহী"], tags: ["তড়িৎ পরিবাহী", "ইলেকট্রনীয়", "তড়িৎ বিশ্লেষ্য", "অপরিবাহী"] },
+        { keys: ["electrolysis", "bishleshon", "brine", "preferential", "ogradhikar", "discharge", "বিশ্লেষণ"], tags: ["তড়িৎ বিশ্লেষণ", "অগ্রাধিকার চার্জমুক্তি", "ব্রাইন", "জারণ-বিজারণ"] },
+        { keys: ["reactivity", "series", "sokriota", "nascbio", "সক্রিয়তা"], tags: ["সক্রিয়তা সিরিজ", "বিজারক", "জারক"] },
+        { keys: ["conductance", "poribahita", "specific", "apekkhik", "molar", "equivalent", "tullyo", "cell constant", "kosh dhrubok", "dhrubok", "kohlrausch", "পরিবাহিতা"], tags: ["পরিবাহিতা", "কোষ ধ্রুবক", "আপেক্ষিক পরিবাহিতা", "মোলার পরিবাহিতা", "তুল্য পরিবাহিতা", "কোহলরাশ"] },
+        { keys: ["anode", "cathode", "oxidation", "reduction", "jaron", "bijaron", "redox", "galvanic", "daniell", "daniel", "loan"], tags: ["অ্যানোড", "ক্যাথোড", "জারণ", "বিজারণ", "গ্যালভানিক", "ড্যানিয়েল"] },
+        { keys: ["concentration", "ghonomatra", "change", "poriborton", "ঘনমাত্রা"], tags: ["ঘনমাত্রা পরিবর্তন", "পরিবর্তিত ঘনমাত্রা"] },
+        { keys: ["suggestion", "board", "important", "qna", "সাজেশন"], tags: ["QNA বোর্ড সাজেশন", "বোর্ড ট্রেন্ড"] }
+      ];
+
+      const FILLER_WORDS = new Set([
+        "ki", "kake", "bole", "bolo", "bol", "what", "is", "are", "the", "a", "an", "of", "in", "to", "for",
+        "how", "why", "explain", "define", "about", "tell", "me", "please", "pls", "er", "kaj", "keno",
+        "kivabe", "koto", "hoy", "hobe", "koro", "dao", "somporke", "niye", "bujhao", "solve", "math",
+        "কী", "কি", "কাকে", "বলে", "কেন", "কিভাবে", "কত", "হয়", "ব্যাখ্যা", "করো", "দাও", "বলো", "সম্পর্কে", "এর", "কাজ"
+      ]);
+
+      function expandQueryTerms(rawQuery) {
+        const clean = String(rawQuery || "").toLowerCase().replace(/[?!।,.:;"'()]/g, " ").replace(/\s+/g, " ").trim();
+        const baseTokens = clean.split(" ").filter(w => w.length >= 2 && !FILLER_WORDS.has(w));
+        const expanded = new Set(baseTokens);
+        BANGLISH_MAP.forEach(entry => {
+          const hit = entry.keys.some(k => {
+            if (k.includes(" ")) return clean.includes(k);
+            return baseTokens.some(t => t === k || (t.length >= 4 && (t.includes(k) || k.includes(t))));
+          });
+          if (hit) entry.tags.forEach(tg => expanded.add(tg.toLowerCase()));
+        });
+        return { clean, baseTokens, expanded: Array.from(expanded) };
+      }
+
       function answerQuery(rawQuery) {
         const q = rawQuery.trim().toLowerCase();
         if (!q) return "অনুগ্রহ করে একটি প্রশ্ন বা কীওয়ার্ড লিখুন।";
@@ -2873,45 +2989,113 @@
           }
         }
 
-        // 2. Check SQ_DATA
-        const sqMatch = SQ_DATA.find(s =>
-          (s.q + " " + s.topic + " " + s.a).toLowerCase().includes(q)
-        );
-        if (sqMatch) {
-          return `📝 ${sqMatch.q}\n\nউত্তর (${sqMatch.board}):\n${sqMatch.a}`;
-        }
+        const { clean, baseTokens, expanded } = expandQueryTerms(rawQuery);
+        const searchTerms = expanded.length ? expanded : [clean];
+        const wantsMath = /math|cq|solve|নির্ণয়|অঙ্ক|সৃজনশীল|ম্যাথ|গ\)|ঘ\)/.test(clean);
 
-        // 3. Check CHAPTER_TOPICS & sections
-        const tokens = q.split(/\s+/).filter(w => w.length >= 2);
-        let bestScore = 0;
-        let bestReply = "";
+        // Score SQ_DATA
+        let bestSq = null, bestSqScore = 0;
+        SQ_DATA.forEach(s => {
+          const hay = (s.q + " " + s.topic + " " + s.a).toLowerCase();
+          let score = 0;
+          if (clean.length >= 3 && hay.includes(clean)) score += 10;
+          searchTerms.forEach(tk => {
+            if (s.q.toLowerCase().includes(tk)) score += 7;
+            else if (hay.includes(tk)) score += 2.5;
+          });
+          if (score > bestSqScore) { bestSqScore = score; bestSq = s; }
+        });
 
+        // Score CHAPTER_TOPICS sections
+        let bestSec = null, bestSecScore = 0;
         TOPICS.forEach(t => {
           (t.sections || []).forEach(sec => {
-            const hay = [t.title, t.enTitle, sec.heading, ...(sec.points || []), ...(sec.formulas || [])].join(" ").toLowerCase();
+            const tblText = sec.table && sec.table.rows ? sec.table.rows.map(r => r.join(" ")).join(" ") : "";
+            const hay = [t.title, t.enTitle, t.summary, sec.heading, ...(sec.points || []), ...(sec.formulas || []), tblText].join(" ").toLowerCase();
             let score = 0;
-            if (hay.includes(q)) score += 6;
-            tokens.forEach(tk => { if (hay.includes(tk)) score += 2; });
-            if (score > bestScore) {
-              bestScore = score;
-              const lines = [];
-              lines.push(`📘 ${t.title} — ${sec.heading}`);
-              if (sec.formulas && sec.formulas.length) {
-                lines.push("মূল সূত্র:\n" + sec.formulas.slice(0, 3).map(f => "• " + stripHtml(f)).join("\n"));
-              }
-              if (sec.points && sec.points.length) {
-                lines.push("গুরুত্বপূর্ণ তথ্য:\n" + sec.points.slice(0, 4).map(p => "• " + p).join("\n"));
-              }
-              bestReply = lines.join("\n\n");
-            }
+            if (clean.length >= 3 && hay.includes(clean)) score += 10;
+            searchTerms.forEach(tk => {
+              if ((sec.heading + " " + t.title + " " + (t.enTitle || "")).toLowerCase().includes(tk)) score += 5;
+              else if (hay.includes(tk)) score += 2.5;
+            });
+            if (score > bestSecScore) { bestSecScore = score; bestSec = { t, sec }; }
           });
         });
 
-        if (bestScore >= 2 && bestReply) return bestReply;
+        // Score CQ_DATA
+        let bestCq = null, bestCqScore = 0;
+        CQ_DATA.forEach(c => {
+          const hay = (c.title + " " + c.topic + " " + c.stem + " " + c.gaQ + " " + c.ghaQ).toLowerCase();
+          let score = 0;
+          searchTerms.forEach(tk => {
+            if (c.title.toLowerCase().includes(tk)) score += 5;
+            else if (hay.includes(tk)) score += 2;
+          });
+          if (wantsMath && score > 0) score += 6;
+          if (score > bestCqScore) { bestCqScore = score; bestCq = c; }
+        });
 
-        return "এই প্রশ্নের সরাসরি মিল পাওয়া যায়নি। নিচের কীওয়ার্ডগুলো চেষ্টা করুন: ফ্যারাডের সূত্র, নার্নস্ট সমীকরণ, লবণ সেতু, লেড-এসিড ব্যাটারি, লিথিয়াম-আয়ন, সক্রিয়তা সিরিজ, কোষ ধ্রুবক — অথবা 'নোট শেখান' ট্যাবে নিজের নোট যুক্ত করুন।";
+        // Score MCQ_DATA (great for concise facts / values / lithium / fuel cell / calomel)
+        const matchedMcqs = [];
+        MCQ_DATA.forEach(m => {
+          const hay = (m.q + " " + m.exp + " " + m.topic).toLowerCase();
+          let score = 0;
+          searchTerms.forEach(tk => {
+            if (m.q.toLowerCase().includes(tk)) score += 4;
+            else if (hay.includes(tk)) score += 2;
+          });
+          if (score >= 4) matchedMcqs.push({ m, score });
+        });
+        matchedMcqs.sort((a, b) => b.score - a.score);
+
+        // Pick best rich answer
+        if (wantsMath && bestCq && bestCqScore >= 6) {
+          return `📄 বোর্ড সৃজনশীল সমাধান (${bestCq.board}) — ${bestCq.title}\n\nউদ্দীপক: ${stripHtml(bestCq.stem)}\n\n${bestCq.gaQ}\n${stripHtml(bestCq.gaA).slice(0, 550)}`;
+        }
+
+        const outParts = [];
+        if (bestSecScore >= bestSqScore && bestSec && bestSecScore >= 4) {
+          const { t, sec } = bestSec;
+          outParts.push(`📘 ${t.title} — ${sec.heading}`);
+          if (sec.formulas && sec.formulas.length) {
+            outParts.push("মূল সূত্র:\n" + sec.formulas.slice(0, 4).map(f => "• " + stripHtml(f)).join("\n"));
+          }
+          if (sec.points && sec.points.length) {
+            // Prioritize points that match the query terms
+            const scoredPts = sec.points.map(p => {
+              const pl = p.toLowerCase();
+              const hits = searchTerms.reduce((acc, tk) => acc + (pl.includes(tk) ? 1 : 0), 0);
+              return { p, hits };
+            }).sort((a, b) => b.hits - a.hits);
+            outParts.push("বিস্তারিত তথ্য:\n" + scoredPts.slice(0, 4).map(x => "• " + stripHtml(x.p)).join("\n"));
+          }
+          if (sec.table && sec.table.rows && sec.table.rows.length && (!sec.points || !sec.points.length)) {
+            outParts.push("সারসংক্ষেপ:\n" + sec.table.rows.slice(0, 4).map(r => "• " + r.map(stripHtml).join(" — ")).join("\n"));
+          }
+          if (bestSq && bestSqScore >= 5) {
+            outParts.push(`📝 সম্পর্কিত বোর্ড প্রশ্ন: ${bestSq.q}\nউত্তর: ${bestSq.a}`);
+          }
+          return outParts.join("\n\n");
+        }
+
+        if (bestSq && bestSqScore >= 4) {
+          outParts.push(`📝 ${bestSq.q}\n\nউত্তর (${bestSq.board}):\n${bestSq.a}`);
+          if (matchedMcqs.length) {
+            const topM = matchedMcqs[0].m;
+            outParts.push(`✅ সম্পর্কিত বোর্ড MCQ টিপস (${topM.board}):\n${topM.q}\nসঠিক উত্তর: ${topM.options[topM.ans]} — ${topM.exp}`);
+          }
+          return outParts.join("\n\n");
+        }
+
+        if (matchedMcqs.length) {
+          const top2 = matchedMcqs.slice(0, 2).map(({ m }) =>
+            `• ${m.q}\n  উত্তর: ${m.options[m.ans]} (${m.exp})`
+          ).join("\n\n");
+          return `✅ অধ্যায় ৪-এর বোর্ড MCQ ব্যাংক থেকে প্রাপ্ত উত্তর:\n\n${top2}`;
+        }
+
+        return "এই প্রশ্নের সরাসরি তথ্য অফলাইন নোটব্যাংকে মেলেনি। আপনি বাংলা, English বা Banglish-এ প্রশ্ন করতে পারেন (যেমন: 'Lithium battery ki', 'Faraday 1st law', 'Lobon setu er kaj', 'Blister copper') — অথবা উপরের '🌐 লাইভ AI' চালু করে অধ্যায়ের যেকোনো অজানা প্রশ্ন জিজ্ঞাসা করুন!";
       }
-
       function renderSavedNotes() {
         const box = document.getElementById("savedNotesList");
         if (!customNotes.length) {
@@ -3388,14 +3572,133 @@
           showToast(ttsEnabled ? "বাংলা অডিও পাঠ চালু হয়েছে" : "অডিও বন্ধ করা হয়েছে");
         });
 
+        // Unified Live Internet AI (Gemini 2.5 Flash) Helper
+        const GEMINI_KEY_STORE_SHARED = "ercyan_chem4_gemini_key";
+        let aiChatHistory = [];
+
+        function getSharedGeminiKey() {
+          const liveInp = document.getElementById("liveAiKeyInput");
+          const visInp = document.getElementById("geminiApiKeyInput");
+          return ((liveInp && liveInp.value.trim()) || (visInp && visInp.value.trim()) || safeGet(GEMINI_KEY_STORE_SHARED, "")).trim();
+        }
+
+        function syncLiveAiBadge() {
+          const k = getSharedGeminiKey();
+          const badge = document.getElementById("liveAiStatusBadge");
+          const liveInp = document.getElementById("liveAiKeyInput");
+          const visInp = document.getElementById("geminiApiKeyInput");
+          if (liveInp && liveInp.value.trim() !== k) liveInp.value = k;
+          if (visInp && visInp.value.trim() !== k) visInp.value = k;
+          if (badge) {
+            badge.textContent = k
+              ? "🌐 লাইভ ইন্টারনেট AI চালু (Gemini 2.5 + Search)"
+              : "⚡ অফলাইন স্মার্ট ব্রেন (বাংলা + Banglish)";
+            badge.style.color = k ? "var(--green)" : "var(--cyan)";
+          }
+        }
+
+        const initSavedKey = safeGet(GEMINI_KEY_STORE_SHARED, "");
+        if (initSavedKey) {
+          const li = document.getElementById("liveAiKeyInput");
+          if (li) li.value = initSavedKey;
+        }
+        syncLiveAiBadge();
+
+        document.getElementById("saveLiveAiKeyBtn").addEventListener("click", () => {
+          const k = document.getElementById("liveAiKeyInput").value.trim();
+          safeSet(GEMINI_KEY_STORE_SHARED, k);
+          syncLiveAiBadge();
+          showToast(k ? "🌐 লাইভ ইন্টারনেট AI সংযুক্ত হয়েছে!" : "অফলাইন স্মার্ট ব্রেন মোডে ফিরে গেছেন");
+        });
+
+        async function callGeminiLive(promptText, useWebSearch, imageBase64) {
+          const apiKey = getSharedGeminiKey();
+          if (!apiKey) return null;
+          const parts = [{ text: promptText }];
+          if (imageBase64) {
+            parts.push({ inline_data: { mime_type: "image/jpeg", data: imageBase64 } });
+          }
+          const payload = {
+            contents: [{ role: "user", parts }]
+          };
+          if (useWebSearch) {
+            payload.tools = [{ google_search: {} }];
+          }
+          const resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            }
+          );
+          const data = await resp.json();
+          if (!resp.ok || data.error) {
+            throw new Error((data && data.error && data.error.message) || "Gemini API error");
+          }
+          const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+            ? data.candidates[0].content.parts.map(p => p.text || "").join("\n").trim()
+            : "";
+          return text || null;
+        }
+
+        async function handleAiQuestion(userText) {
+          appendChat("user", userText);
+          const offlineAns = answerQuery(userText);
+          const apiKey = getSharedGeminiKey();
+
+          if (!apiKey) {
+            appendChat("bot", offlineAns);
+            speakBangla(offlineAns);
+            return;
+          }
+
+          // Show typing indicator
+          const log = document.getElementById("aiChatLog");
+          const typingDiv = document.createElement("div");
+          typingDiv.className = "chat-msg bot";
+          typingDiv.textContent = "🌐 লাইভ AI উত্তর তৈরি করছে...";
+          log.appendChild(typingDiv);
+          log.scrollTop = log.scrollHeight;
+
+          try {
+            const historySnippet = aiChatHistory.slice(-6).map(h => `${h.role === "user" ? "শিক্ষার্থী" : "শিক্ষক"}: ${h.text}`).join("\n");
+            const useSearch = !!(document.getElementById("liveAiWebSearchToggle") && document.getElementById("liveAiWebSearchToggle").checked);
+            const fullPrompt = `তুমি 'ERC-YAN শিক্ষক AI' — বাংলাদেশের HSC রসায়ন ২য় পত্র, অধ্যায় ৪ (তড়িৎ রসায়ন / Electrochemistry)-এর একজন অভিজ্ঞ বোর্ড ও মেডিকেল শিক্ষক।
+শিক্ষার্থী বাংলা, English বা Banglish যে ভাষাতেই প্রশ্ন করুক না কেন, তুমি পরিষ্কার, সহজ ও বোর্ড-মানসম্মত বাংলায় (প্রয়োজনীয় ইংরেজি বৈজ্ঞানিক পরিভাষা ও সূত্রসহ) উত্তর দাও।
+
+অ্যাপের নোটব্যাংক থেকে প্রাসঙ্গিক তথ্য (যদি থাকে):
+${offlineAns.slice(0, 1200)}
+
+${historySnippet ? "আগের কথোপকথন:\n" + historySnippet + "\n\n" : ""}শিক্ষার্থীর বর্তমান প্রশ্ন: ${userText}
+
+নির্দেশনা:
+- সরাসরি মূল উত্তর, বিক্রিয়া ও সূত্র দাও।
+- গাণিতিক প্রশ্ন হলে ধাপে ধাপে সমাধান দেখাও।
+- অযথা লম্বা ভূমিকা না লিখে স্পষ্টভাবে বোঝাও।`;
+
+            const liveReply = await callGeminiLive(fullPrompt, useSearch, null);
+            if (liveReply) {
+              typingDiv.textContent = liveReply;
+              aiChatHistory.push({ role: "user", text: userText });
+              aiChatHistory.push({ role: "bot", text: liveReply.slice(0, 600) });
+              if (aiChatHistory.length > 10) aiChatHistory = aiChatHistory.slice(-10);
+              speakBangla(liveReply);
+            } else {
+              typingDiv.textContent = offlineAns;
+              speakBangla(offlineAns);
+            }
+          } catch (err) {
+            typingDiv.textContent = `⚠️ লাইভ AI সংযোগ ব্যর্থ (${err.message || "অফলাইন"}) — নিচে অফলাইন স্মার্ট ব্রেনের উত্তর:\n\n${offlineAns}`;
+            speakBangla(offlineAns);
+          }
+          log.scrollTop = log.scrollHeight;
+        }
+
         // Quick chips
         document.querySelectorAll("#aiQuickChips .quick-chip").forEach(chip => {
           chip.addEventListener("click", () => {
-            const text = chip.textContent;
-            appendChat("user", text);
-            const ans = answerQuery(text);
-            appendChat("bot", ans);
-            speakBangla(ans);
+            handleAiQuestion(chip.textContent);
           });
         });
 
@@ -3406,10 +3709,7 @@
           const q = inp.value.trim();
           if (!q) return;
           inp.value = "";
-          appendChat("user", q);
-          const ans = answerQuery(q);
-          appendChat("bot", ans);
-          speakBangla(ans);
+          handleAiQuestion(q);
         });
 
         // Checker Topic Dropdown (All 34 SQs + All 30 CQs)
@@ -3716,7 +4016,8 @@
         document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => {
           const k = keyInput.value.trim();
           safeSet(GEMINI_KEY_STORE, k);
-          showToast(k ? "Gemini API Key ব্রাউজারে সেভ হয়েছে" : "API Key মুছে ফেলা হয়েছে");
+          syncLiveAiBadge();
+          showToast(k ? "🌐 Gemini API Key সেভ হয়েছে (চ্যাট + খাতা ভিশন উভয়েই চালু!)" : "API Key মুছে ফেলা হয়েছে");
         });
 
         document.getElementById("runVisionBtn").addEventListener("click", async () => {
@@ -3785,6 +4086,247 @@
           } finally {
             visionBtn.disabled = false;
             visionBtn.textContent = "🤖 ডিপ AI ভিশন দিয়ে খাতার ছবি মূল্যায়ন করুন";
+          }
+        });
+
+        // ============================================================
+        // CUSTOM SIMILAR CQ / MCQ / SQ GENERATOR (OFFLINE PARAMETRIC + LIVE AI)
+        // ============================================================
+        function pickRand(arr) {
+          return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function generateOfflineCustomQuestion(type, topicKey, level) {
+          if (type === "cq") {
+            if (topicKey === "faraday") {
+              const metals = [
+                { sym: "Cu", ion: "Cu²⁺", salt: "CuSO₄", M: 63.5, e: 2, bn: "কপার" },
+                { sym: "Zn", ion: "Zn²⁺", salt: "ZnSO₄", M: 65.4, e: 2, bn: "জিংক" },
+                { sym: "Ni", ion: "Ni²⁺", salt: "Ni(NO₃)₂", M: 58.7, e: 2, bn: "নিকেল" },
+                { sym: "Ag", ion: "Ag⁺", salt: "AgNO₃", M: 108, e: 1, bn: "সিলভার" }
+              ];
+              const m = pickRand(metals);
+              const Vml = pickRand([200, 250, 400, 500]);
+              const S1 = pickRand([0.4, 0.5, 0.6, 0.8]);
+              const I = pickRand([1.5, 2.0, 2.5, 3.0, 4.0]);
+              const tMin = pickRand([30, 40, 45, 60]);
+              const tSec = tMin * 60;
+              const W = (m.M * I * tSec) / (m.e * 96500);
+              const nInit = (Vml / 1000) * S1;
+              const nDep = (I * tSec) / (m.e * 96500);
+              const nRem = Math.max(0, nInit - nDep);
+              const S2 = nRem / (Vml / 1000);
+              return (
+                `📄 কাস্টম অনুরূপ সৃজনশীল (${level} — নতুন মান)\n\n` +
+                `উদ্দীপক: একটি তড়িৎ বিশ্লেষ্য কোষে ${Vml} mL ${S1} M ${m.salt} দ্রবণ নিয়ে নিষ্ক্রিয় প্ল্যাটিনাম (Pt) তড়িৎদ্বারের সাহায্যে ${I} amp বিদ্যুৎ ${tMin} মিনিট যাবৎ চালনা করা হলো। [${m.sym} = ${m.M}]\n\n` +
+                `গ) ক্যাথোডে সঞ্চিত ${m.bn} (${m.sym})-এর ভর নির্ণয় করো।\n` +
+                `সমাধান (গ):\n` +
+                `• ক্যাথোড বিক্রিয়া: ${m.ion} + ${m.e}e⁻ → ${m.sym} (তুল্যসংখ্যা e = ${m.e})\n` +
+                `• প্রদত্ত: I = ${I} A, t = ${tMin} × 60 = ${tSec} s, M = ${m.M}, F = 96500 C\n` +
+                `• W = (M × I × t) / (e × F) = (${m.M} × ${I} × ${tSec}) / (${m.e} × 96500) = ${W.toFixed(3)} g ${m.sym} (উত্তর)।\n\n` +
+                `ঘ) তড়িৎ বিশ্লেষণ শেষে দ্রবণটির পরিবর্তিত মোলার ঘনমাত্রা গাণিতিকভাবে নির্ণয় করো।\n` +
+                `সমাধান (ঘ):\n` +
+                `• প্রাথমিক মোল, n₁ = (${Vml}/1000) × ${S1} = ${nInit.toFixed(4)} mol\n` +
+                `• সঞ্চিত মোল, n_dep = (${I} × ${tSec}) / (${m.e} × 96500) = ${nDep.toFixed(5)} mol\n` +
+                `• নিষ্ক্রিয় তড়িৎদ্বার হওয়ায় অবশিষ্ট মোল, n₂ = ${nInit.toFixed(4)} − ${nDep.toFixed(5)} = ${nRem.toFixed(5)} mol\n` +
+                `• পরিবর্তিত ঘনমাত্রা, S₂ = ${nRem.toFixed(5)} / ${Vml / 1000} = ${S2.toFixed(4)} M (উত্তর)।`
+              );
+            }
+
+            if (topicKey === "nernst") {
+              const pairs = [
+                { a: "Zn", aIon: "Zn²⁺", ea: -0.76, c: "Cu", cIon: "Cu²⁺", ec: 0.34, n: 2, pA: 1, pC: 1 },
+                { a: "Fe", aIon: "Fe²⁺", ea: -0.44, c: "Cu", cIon: "Cu²⁺", ec: 0.34, n: 2, pA: 1, pC: 1 },
+                { a: "Zn", aIon: "Zn²⁺", ea: -0.76, c: "Ag", cIon: "Ag⁺", ec: 0.80, n: 2, pA: 1, pC: 2 },
+                { a: "Co", aIon: "Co²⁺", ea: -0.28, c: "Ag", cIon: "Ag⁺", ec: 0.80, n: 2, pA: 1, pC: 2 },
+                { a: "Mg", aIon: "Mg²⁺", ea: -2.37, c: "Fe", cIon: "Fe²⁺", ec: -0.44, n: 2, pA: 1, pC: 1 }
+              ];
+              const pr = pickRand(pairs);
+              const cA = pickRand([0.01, 0.02, 0.05, 0.1, 0.2]);
+              const cC = pickRand([0.05, 0.1, 0.2, 0.5]);
+              const e0 = pr.ec - pr.ea;
+              const Q = Math.pow(cA, pr.pA) / Math.pow(cC, pr.pC);
+              const eCell = e0 - (0.0591 / pr.n) * Math.log10(Q);
+              const dG = -(pr.n * 96500 * eCell) / 1000;
+              return (
+                `📄 কাস্টম অনুরূপ সৃজনশীল (${level} — নার্নস্ট ও EMF)\n\n` +
+                `উদ্দীপক: 25°C তাপমাত্রায় গঠিত একটি গ্যালভানিক কোষ: ${pr.a}(s) | ${pr.aIon}(${cA} M) || ${pr.cIon}(${cC} M) | ${pr.c}(s)। দেওয়া আছে: E°(${pr.aIon}/${pr.a}) = ${pr.ea} V এবং E°(${pr.cIon}/${pr.c}) = ${pr.ec > 0 ? "+" : ""}${pr.ec} V।\n\n` +
+                `গ) কোষটির সামগ্রিক বিক্রিয়া ও প্রমাণ কোষ বিভব (E°cell) নির্ণয় করো।\n` +
+                `সমাধান (গ):\n` +
+                `• অ্যানোড: ${pr.a} → ${pr.aIon} + 2e⁻ | ক্যাথোড: ${pr.pC === 2 ? "2" : ""}${pr.cIon} + 2e⁻ → ${pr.pC === 2 ? "2" : ""}${pr.c} (n = ${pr.n})\n` +
+                `• E°cell = E°(cathode) − E°(anode) = (${pr.ec}) − (${pr.ea}) = +${e0.toFixed(2)} V (উত্তর)।\n\n` +
+                `ঘ) 25°C তাপমাত্রায় কোষটির প্রকৃত EMF (Ecell) ও মুক্ত শক্তি (ΔG) নির্ণয় করে স্বতঃস্ফূর্ততা বিশ্লেষণ করো।\n` +
+                `সমাধান (ঘ):\n` +
+                `• Q = [${pr.aIon}] / [${pr.cIon}]${pr.pC === 2 ? "²" : ""} = ${cA} / ${cC}${pr.pC === 2 ? "²" : ""} = ${Q.toFixed(4)}\n` +
+                `• Ecell = ${e0.toFixed(2)} − (0.0591 / ${pr.n}) × log(${Q.toFixed(4)}) = +${eCell.toFixed(4)} V\n` +
+                `• ΔG = −nFEcell = −${pr.n} × 96500 × ${eCell.toFixed(4)} J = ${dG.toFixed(2)} kJ/mol\n` +
+                `• সিদ্ধান্ত: Ecell > 0 এবং ΔG < 0 হওয়ায় বিক্রিয়াটি স্বতঃস্ফূর্তভাবে ঘটবে।`
+              );
+            }
+
+            if (topicKey === "vessel") {
+              const cases = [
+                { v: "Cu", ev: 0.34, s: "ZnSO₄", ion: "Zn²⁺", es: -0.76 },
+                { v: "Zn", ev: -0.76, s: "CuSO₄", ion: "Cu²⁺", es: 0.34 },
+                { v: "Ag", ev: 0.80, s: "FeSO₄", ion: "Fe²⁺", es: -0.44 },
+                { v: "Fe", ev: -0.44, s: "AgNO₃", ion: "Ag⁺", es: 0.80 },
+                { v: "Sn", ev: -0.14, s: "NiSO₄", ion: "Ni²⁺", es: -0.25 }
+              ];
+              const cs = pickRand(cases);
+              const eCell = (-cs.ev) + cs.es;
+              const safe = eCell < 0;
+              return (
+                `📄 কাস্টম অনুরূপ সৃজনশীল (${level} — পাত্রে সংরক্ষণ)\n\n` +
+                `উদ্দীপক: ল্যাবরেটরিতে ${cs.v} ধাতুর তৈরি একটি পাত্রে ${cs.s} দ্রবণ সংরক্ষণ করার প্রস্তাব করা হলো। দেওয়া আছে: E°(${cs.v}ⁿ⁺/${cs.v}) = ${cs.ev > 0 ? "+" : ""}${cs.ev} V এবং E°(${cs.ion}/ধাতু) = ${cs.es > 0 ? "+" : ""}${cs.es} V।\n\n` +
+                `গ) পাত্র ও দ্রবণের মধ্যে সম্ভাব্য কোষের প্রমাণ বিভব (E°cell) নির্ণয় করো।\n` +
+                `সমাধান (গ):\n` +
+                `• পাত্র সংরক্ষণের নিয়ম অনুযায়ী পাত্র (${cs.v}) অ্যানোড এবং দ্রবণ (${cs.ion}) ক্যাথোড:\n` +
+                `• E°ox(পাত্র) = ${(-cs.ev) > 0 ? "+" : ""}${(-cs.ev).toFixed(2)} V\n` +
+                `• E°cell = E°ox(পাত্র) + E°red(দ্রবণ) = (${(-cs.ev).toFixed(2)}) + (${cs.es.toFixed(2)}) = ${eCell > 0 ? "+" : ""}${eCell.toFixed(2)} V (উত্তর)।\n\n` +
+                `ঘ) ${cs.v} পাত্রে ${cs.s} দ্রবণটি দীর্ঘদিন সংরক্ষণ করা যাবে কি না গাণিতিকভাবে বিশ্লেষণ করো।\n` +
+                `সমাধান (ঘ):\n` +
+                `• যেহেতু E°cell = ${eCell > 0 ? "+" : ""}${eCell.toFixed(2)} V (${safe ? "ঋণাত্মক < 0" : "ধনাত্মক > 0"}), তাই ΔG° ${safe ? "ধনাত্মক (> 0)" : "ঋণাত্মক (< 0)"}।\n` +
+                `• সিদ্ধান্ত: ${safe ? `কোনো স্বতঃস্ফূর্ত বিক্রিয়া ঘটবে না, তাই ${cs.v} পাত্রে ${cs.s} দ্রবণ নিরাপদে সংরক্ষণ করা যাবে।` : `স্বতঃস্ফূর্ত বিক্রিয়া ঘটে ${cs.v} পাত্রটি ক্ষয় হয়ে ছিদ্র হয়ে যাবে, তাই সংরক্ষণ করা যাবে না।`}`
+              );
+            }
+
+            if (topicKey === "conductance") {
+              const l = pickRand([1.0, 1.2, 1.5, 2.0]);
+              const A = pickRand([2.0, 2.5, 4.0]);
+              const R = pickRand([25, 40, 50, 80, 100]);
+              const S = pickRand([0.05, 0.1, 0.2]);
+              const sigma = l / A;
+              const kappa = sigma / R;
+              const lm = (kappa * 1000) / S;
+              return (
+                `📄 কাস্টম অনুরূপ সৃজনশীল (${level} — পরিবাহিতা ও কোষ ধ্রুবক)\n\n` +
+                `উদ্দীপক: 25°C তাপমাত্রায় একটি পরিবাহিতা কোষের তড়িৎদ্বারদ্বয়ের দূরত্ব ${l} cm এবং ক্ষেত্রফল ${A} cm²। কোষটিকে ${S} M KCl দ্রবণ দ্বারা পূর্ণ করলে রোধ ${R} Ω পাওয়া যায়।\n\n` +
+                `গ) কোষটির কোষ ধ্রুবক (σ) ও আপেক্ষিক পরিবাহিতা (κ) নির্ণয় করো।\n` +
+                `সমাধান (গ):\n` +
+                `• কোষ ধ্রুবক, σ = l / A = ${l} / ${A} = ${sigma.toFixed(3)} cm⁻¹\n` +
+                `• আপেক্ষিক পরিবাহিতা, κ = σ / R = ${sigma.toFixed(3)} / ${R} = ${kappa.toFixed(5)} Ω⁻¹cm⁻¹ (উত্তর)।\n\n` +
+                `ঘ) দ্রবণটির মোলার পরিবাহিতা (Λm) ও তুল্য পরিবাহিতা (Λe) নির্ণয় করো।\n` +
+                `সমাধান (ঘ):\n` +
+                `• Λm = (κ × 1000) / S = (${kappa.toFixed(5)} × 1000) / ${S} = ${lm.toFixed(2)} Ω⁻¹cm²mol⁻¹\n` +
+                `• KCl-এর তুল্যসংখ্যা e = 1 হওয়ায় Λe = Λm / 1 = ${lm.toFixed(2)} Ω⁻¹cm²(g-eq)⁻¹ (উত্তর)।`
+              );
+            }
+
+            // Battery or Electrolysis -> pick relevant rich CQ from CQ_DATA
+            const mapTopic = topicKey === "battery" ? "ব্যাটারি" : "তড়িৎ বিশ্লেষণ";
+            const pool = CQ_DATA.filter(c => (c.topic + " " + c.title).includes(mapTopic));
+            const chosen = pickRand(pool.length ? pool : CQ_DATA);
+            return `📄 অনুরূপ বোর্ড সৃজনশীল (${chosen.board})\n\nউদ্দীপক: ${stripHtml(chosen.stem)}\n\n${chosen.gaQ}\n${stripHtml(chosen.gaA)}\n\n${chosen.ghaQ}\n${stripHtml(chosen.ghaA)}`;
+          }
+
+          if (type === "mcq") {
+            const topicKeywordMap = {
+              faraday: "ফ্যারাডের সূত্র",
+              nernst: "কোষ বিভব ও নার্নস্ট",
+              vessel: "কোষ বিভব ও নার্নস্ট",
+              conductance: "পরিবাহিতা",
+              battery: "ব্যাটারি",
+              electrolysis: "তড়িৎ বিশ্লেষণ"
+            };
+            const target = topicKeywordMap[topicKey] || "";
+            const pool = MCQ_DATA.filter(m => !target || m.topic === target).slice();
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            const picked = pool.slice(0, 5);
+            const labels = ["ক", "খ", "গ", "ঘ"];
+            return (
+              `✅ কাস্টম ৫টি MCQ প্র্যাকটিস সেট (${level})\n\n` +
+              picked.map((m, idx) =>
+                `${idx + 1}. ${m.q} [${m.board}]\n` +
+                m.options.map((o, oi) => `   (${labels[oi]}) ${o}`).join("\n") +
+                `\n   ✓ সঠিক উত্তর: (${labels[m.ans]}) ${m.options[m.ans]} — ${m.exp}`
+              ).join("\n\n")
+            );
+          }
+
+          // SQ set (2 ক + 2 খ)
+          const sqPool = SQ_DATA.slice();
+          for (let i = sqPool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [sqPool[i], sqPool[j]] = [sqPool[j], sqPool[i]];
+          }
+          const pickedSq = sqPool.slice(0, 3);
+          return (
+            `📝 কাস্টম ক ও খ (SQ) প্র্যাকটিস সেট (${level})\n\n` +
+            pickedSq.map((s, idx) =>
+              `${idx + 1}. [${s.type}] ${s.q} (${s.board})\nউত্তর: ${s.a}`
+            ).join("\n\n")
+          );
+        }
+
+        let lastGeneratedText = "";
+        document.getElementById("runGenBtn").addEventListener("click", async () => {
+          const type = document.getElementById("genTypeSel").value;
+          const level = document.getElementById("genLevelSel").value;
+          const topicKey = document.getElementById("genTopicSel").value;
+          const topicLabel = document.getElementById("genTopicSel").selectedOptions[0].textContent;
+          const customNote = document.getElementById("genCustomPrompt").value.trim();
+          const outBox = document.getElementById("genResultBox");
+          const btn = document.getElementById("runGenBtn");
+          const copyBtn = document.getElementById("copyGenBtn");
+
+          const apiKey = getSharedGeminiKey();
+          if (!apiKey) {
+            const offlineText = generateOfflineCustomQuestion(type, topicKey, level);
+            lastGeneratedText = offlineText;
+            outBox.innerHTML = `<div class="check-result-box" style="white-space:pre-line;line-height:1.65;font-size:0.83rem">${escapeHtml(offlineText)}</div>`;
+            copyBtn.style.display = "inline-block";
+            showToast("✨ অফলাইন জেনারেটর দিয়ে নতুন অনুরূপ প্রশ্ন তৈরি হয়েছে!");
+            return;
+          }
+
+          btn.disabled = true;
+          btn.textContent = "⏳ লাইভ AI প্রশ্ন তৈরি করছে...";
+          outBox.innerHTML = `<div class="check-result-box" style="color:var(--cyan)">🌐 Gemini 2.5 AI নতুন অনুরূপ ${type.toUpperCase()} ও সমাধান তৈরি করছে...</div>`;
+
+          try {
+            const typeDesc = type === "cq"
+              ? "১টি সম্পূর্ণ নতুন সৃজনশীল প্রশ্ন (উদ্দীপক + গ ও ঘ প্রশ্ন + ধাপে ধাপে গাণিতিক/ব্যাখ্যামূলক বোর্ড সমাধান)"
+              : type === "mcq"
+                ? "৫টি সম্পূর্ণ নতুন বহুনির্বাচনী (MCQ) প্রশ্ন (৪টি অপশন ক/খ/গ/ঘ + সঠিক উত্তর + সংক্ষিপ্ত ব্যাখ্যাসহ)"
+                : "৩টি সম্পূর্ণ নতুন জ্ঞানমূলক (ক) ও অনুধাবনমূলক (খ) প্রশ্ন ও আদর্শ বোর্ড উত্তর";
+
+            const genPrompt = `তুমি বাংলাদেশের HSC রসায়ন ২য় পত্র, অধ্যায় ৪ (তড়িৎ রসায়ন / Electrochemistry)-এর একজন অভিজ্ঞ বোর্ড প্রশ্নকর্তা।
+নিচের শর্ত অনুযায়ী বাংলায় ${typeDesc} তৈরি করো:
+• টপিক: ${topicLabel}
+• কঠিন্যের মান: ${level}
+${customNote ? "• শিক্ষার্থীর বিশেষ নির্দেশনা: " + customNote : ""}
+
+নির্দেশনা:
+- প্রতিটি গাণিতিক হিসাব ১০০% নির্ভুল হতে হবে।
+- পরিষ্কার বাংলায় সহজবোধ্য ও পরীক্ষা-উপযোগী ফরম্যাটে উত্তর দাও।`;
+
+            const liveOut = await callGeminiLive(genPrompt, false, null);
+            const finalTxt = liveOut || generateOfflineCustomQuestion(type, topicKey, level);
+            lastGeneratedText = finalTxt;
+            outBox.innerHTML = `<div class="check-result-box" style="border-color:var(--gold);white-space:pre-line;line-height:1.65;font-size:0.83rem">${escapeHtml(finalTxt)}</div>`;
+            copyBtn.style.display = "inline-block";
+            showToast("✨ লাইভ AI নতুন কাস্টম প্রশ্ন তৈরি করেছে!");
+          } catch (err) {
+            const fallback = generateOfflineCustomQuestion(type, topicKey, level);
+            lastGeneratedText = fallback;
+            outBox.innerHTML = `<div class="check-result-box" style="white-space:pre-line;line-height:1.65;font-size:0.83rem"><div style="color:var(--gold);margin-bottom:6px">⚠️ লাইভ AI ব্যস্ত — অফলাইন জেনারেটর দিয়ে তৈরি করা হয়েছে:</div>${escapeHtml(fallback)}</div>`;
+            copyBtn.style.display = "inline-block";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "✨ নতুন অনুরূপ প্রশ্ন তৈরি করুন";
+          }
+        });
+
+        document.getElementById("copyGenBtn").addEventListener("click", async () => {
+          if (!lastGeneratedText) return;
+          try {
+            await navigator.clipboard.writeText(lastGeneratedText);
+            showToast("📋 তৈরি করা প্রশ্ন ও সমাধান কপি হয়েছে!");
+          } catch (_) {
+            showToast("কপি করতে টেক্সট সিলেক্ট করে Ctrl+C চাপুন");
           }
         });
 
